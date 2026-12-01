@@ -16,12 +16,12 @@ end.
 
 ## The rule this page lives or dies by
 
-**The system tells the owner. It does not message customers.** In the EC Blinds build, when a job
-is finished with money still owed, the assistant reminds the owner and puts it at the top of the
-list. It never sends a payment reminder to a customer. That matches the rule on every other page
-(nothing reaches a customer unless you send it), and it is the first thing an owner worries about
-when software touches money and customers at once. **Any line implying the system chases
-customers is inaccurate.** See [CONFIRM 1].
+**Nothing reaches a customer unless the owner sends it.** In the EC Blinds build, when a job is
+finished with money still owed, the assistant reminds the owner and puts it at the top of the
+list. A build can also draft a payment reminder for the customer (Fredrick, 30 Nov 2026), but the
+owner checks it and sends it, exactly as with quotes. That is the first thing an owner worries
+about when software touches money and customers at once. **Any line implying the system contacts
+customers by itself is inaccurate.**
 
 ---
 
@@ -151,7 +151,7 @@ distinction. **Do not widen step 2 to "every payment is matched automatically".*
 
 > **It never changes anything on a guess.** When a payment could belong to more than one job, or a customer it doesn't know, it asks you first.
 
-> **It reminds you, not your customers.** When money is still owed on a finished job, it goes to the top of your list. What you say to the customer, and when, is your call.
+> **Nothing goes to a customer without you.** When money is still owed on a finished job, it goes to the top of your list. If you want, it can draft a reminder for the customer, which you check and send yourself.
 
 > **Every payment is on a job.** Nothing floats unmatched. If it can't tell where a payment belongs, it says so instead of leaving it.
 
@@ -202,7 +202,8 @@ follows what the business already uses.
 
 **Build note:** no figures from the engagement on this page. None of the five approved figures is
 a payment figure. "In Metro Vancouver" is the scoped exception for sentences about the client. The
-client is never named. Points at `/quotes` until `/our-one-build` exists. See [CONFIRM 2].
+client is never named. Points at `/quotes` until `/our-one-build` exists. **Present tense is
+accurate:** the client's payment tracking is running (confirmed 30 Nov 2026).
 
 ---
 
@@ -237,14 +238,13 @@ client is never named. Points at `/quotes` until `/our-one-build` exists. See [C
 ## Section 8 — Before you book
 
 **Does it chase my customers for me?**
-> No. It tells you who owes what, and reminds you when a finished job still has money owing. What you say to the customer, and when, stays with you.
-
-`[CONFIRM 1]`
+> Only if you want it to, and never on its own. It tells you who owes what, and reminds you when a finished job still has money owing. If you'd like, it can draft a reminder for the customer, which you check and send yourself.
 
 **Does it need my bank login?**
-> No. E-transfer notices already come to your email, and that's what it reads. Cash and cheques, you tell it.
+> No. We don't touch bank logins. E-transfer notices already come to your email, and that's what it reads. Cash and cheques, you tell it.
 
-`[CONFIRM 3]`
+**Build note:** a standing rule for every build (Fredrick, 30 Nov 2026), worded the same as on
+`/bookkeeping`.
 
 **What if two customers have the same name?**
 > It tells them apart by phone number or email. When it still isn't sure, it asks you.
@@ -317,7 +317,7 @@ names and amounts inside the badged panel only; that the blinds company tracks i
 way (§6), with no figures.
 
 **Never claimed:** money recovered, faster payment, fewer late payers, hours saved, any figure
-from the engagement, that it contacts customers, bank connections, compatibility with any named
+from the engagement, that it contacts customers by itself, bank connections, compatibility with any named
 invoicing or accounting product, client name, any detail of the client's suppliers or payment
 arrangements.
 
@@ -325,13 +325,11 @@ arrangements.
 
 ## [CONFIRM] — Fredrick's to answer before this is approved
 
-1. **Does any build message customers about payments?** In the EC Blinds build it never does: it
-   reminds the owner. This page states that as a rule in three places (the rule above, section 4,
-   and the first FAQ answer). If you'd offer another client drafted payment reminders that the
-   owner approves and sends, the FAQ answer becomes "Only if you want it to: it can draft a
-   reminder for you to check and send." Until a build has done that, the answer stays "No".
-2. **Is the EC Blinds payment tracking live?** On 8 Nov you told Eldo the payment tracker was
-   done. §6 says the business "tracks its payments this way too", present tense. If it isn't
-   running for him yet, §6 comes out until it is.
-3. **"Does it need my bank login? No."** The same question as on `/bookkeeping`, and the answer
-   has to be the same on both pages. True of the EC Blinds build. Is it a rule for every build?
+**None open on this page.**
+
+### Settled by Fredrick, 30 Nov 2026
+
+- **Payment reminders to customers can be drafted, never sent by the system.** The owner checks and
+  sends, as with quotes. The rule, section 4 and the first FAQ answer all say so.
+- **The client's payment tracking is live**, so §6's present tense stands.
+- **No bank logins, on any build.** Same wording as `/bookkeeping`.

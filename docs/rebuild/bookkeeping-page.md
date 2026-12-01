@@ -137,9 +137,8 @@ homepage. Several sources arriving in one place and coming out as a categorised 
 
 **Build note — the panel moves, the badge moves with it, and the badge goes ON the panel.** It
 is what licenses the sample figures inside it ($482.10 and the rest). Without it the panel
-carries no figures at all. **The current component says "Real system · Sample data"; the copy
-here says "Working system · Sample data", which is what `/accounting`'s panel and the handoff
-say.** One wording across the site. See [CONFIRM 1].
+carries no figures at all. **"Working system · Sample data" is the one wording across the site**
+(Fredrick, 30 Nov 2026). The homepage component was changed to match the same day.
 
 **Build note — step 3 is the hybrid rule, and this page must never contradict it.** Posts
 automatically when the category is clear, asks when it isn't (the Aug 24 decision; the EC Blinds
@@ -163,7 +162,7 @@ Do not widen it to "every receipt, wherever it comes from".
 
 **Four blocks**
 
-> **You decide what files by itself.** Some suppliers and categories can go straight through. Others can always stop and ask. You set the line, and you can move it.
+> **It files by your rules.** We set the rules up with you: which suppliers and categories go straight through. Anything that doesn't fit a rule, it asks you about. When you want a rule changed, it's changed.
 
 > **It asks instead of guessing.** A receipt it can't read, a supplier it hasn't seen, a purchase that could be two things: it checks with you first.
 
@@ -178,8 +177,10 @@ Do not widen it to "every receipt, wherever it comes from".
 person's, and never say review makes it more accurate. The claim is that the owner decides where
 the line sits, and every entry can be traced and corrected.
 
-**Build note — "You decide what files by itself"** is the approved line restated for this page,
-and it matches the hybrid design. See [CONFIRM 2] on how that line is set in practice.
+**Build note — "It files by your rules"** is how the hybrid design works in practice (Fredrick,
+30 Nov 2026): the rules are set up with the owner, receipts that fit them file on their own, and
+anything outside them always becomes a question. It does not say the owner edits the rules
+themselves, and it must not.
 
 ---
 
@@ -231,7 +232,8 @@ on `/payment-tracking`, which this section links to once it exists.
 
 **Build note — "in Metro Vancouver"** is the scoped exception: location is allowed in sentences
 about the client only. The client is never named. The link points at `/quotes` until
-`/our-one-build` exists. See [CONFIRM 3].
+`/our-one-build` exists. **Present tense is accurate:** the client's bookkeeping is running
+(confirmed 30 Nov 2026).
 
 ---
 
@@ -276,9 +278,10 @@ trim the right-hand column.
 > No. That's your decision, and we build around it. Some businesses keep the software they have and want the receipts and bills fed into it for them. Some prefer a set of records they own in a spreadsheet. Either way works.
 
 **Does it need my bank login?**
-> No. It works from the receipts, bills and payment emails you already get, and from what you tell it.
+> No. We don't touch bank logins. It works from the receipts, bills and payment emails you already get, and from what you tell it.
 
-`[CONFIRM 4]`
+**Build note:** a standing rule for every build, not just the first (Fredrick, 30 Nov 2026). The
+answer on `/payment-tracking` must say the same thing.
 
 **What about paper receipts?**
 > Take a photo and send it in the chat. That's the only step left for paper.
@@ -367,20 +370,12 @@ client name, compatibility with any named accounting product, bank connections.
 
 ## [CONFIRM] — Fredrick's to answer before this is approved
 
-1. **One badge wording across the site.** The homepage panel says "Real system · Sample data";
-   `/accounting` and the handoff say "Working system · Sample data". This draft uses "Working
-   system". Change the homepage component to match when the panel moves?
-2. **Who sets "what files by itself", and how?** Section 4 says the owner decides which suppliers
-   and categories go straight through and can move the line. True in principle under the hybrid
-   design. Is that something the owner can change by telling the assistant, or something we set
-   up and change for them? The copy works either way only if it doesn't say "in one message".
-   It doesn't.
-3. **Is the EC Blinds bookkeeping live?** On 8 Nov you told Eldo the payment tracker and
-   bookkeeping were done, and his guide describes receipts, dealer bills and the monthly pack. §6
-   says the business "files its receipts and supplier bills this way too", present tense. If
-   bookkeeping is not running for him yet, §6 comes out until it is.
-4. **"Does it need my bank login? No."** True of the EC Blinds build, which reads payment emails
-   and never connects to a bank. Is that a standing rule for every build? If a future client wants
-   bank or card feeds through their accounting software, this answer becomes "Not from us. If your
-   accounting software already has your bank feed, we work with what's there." Settle it before
-   the page ships; a security-minded reader will hold you to the "No".
+**None open on this page.**
+
+### Settled by Fredrick, 30 Nov 2026
+
+- **"Working system · Sample data" everywhere.** The homepage panel component was changed to match.
+- **Filing follows rules set up with the owner.** What fits a rule files on its own; anything that
+  doesn't always becomes a question. Section 4's first block says so.
+- **The client's bookkeeping is live**, so §6's present tense stands.
+- **No bank logins, on any build.**
