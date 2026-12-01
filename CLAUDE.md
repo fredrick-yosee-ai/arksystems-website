@@ -264,6 +264,27 @@ pinned in `.nvmrc`.
 `/accounting` is built and rebuilt — see below. All cold outbound points there, never at
 the homepage.
 
+## Decided Nov 30 2026 — no prices anywhere on the site
+
+Fredrick's instruction. **This supersedes every line further down this file that defends a
+published figure** — "from CAD $4,000" on `/accounting`, "from CAD $1,000" and "from CAD
+$4,000" on `/workshop`, the "from is load-bearing" notes, and `/terms` section 3's job of
+covering them. The reason: what a build costs depends mostly on how many systems it connects
+to (email, files and a chat for one business; accounting software, a CRM or a mailing tool for
+another), so any published number is wrong for most readers.
+
+- `/accounting` section 6 and meta: the figure is gone. The page still says the price is fixed
+  and agreed before work starts — a commitment about how we price, not a price.
+- `/workshop` section 5: the H2 is now "The fee follows the scope, and half of it is credited
+  if you build." The credit stays. Both meta descriptions lost their figures.
+- `/terms` section 3 is now "Prices" and says the site publishes none. **This changed legal text
+  after it was drafted; the privacy/legal review must see it.** The section and its number stay,
+  because the document cross-references by number.
+- The copy files `docs/accounting-page.md` and `docs/workshop-page.md` still contain the figures.
+  The built pages are the record; do not rebuild from those files without removing them.
+
+**Do not publish a figure on any page, in any meta description, or in schema.**
+
 ## Decided Aug 24 2026 — these were open, they are not any more
 
 Fredrick's instruction outranks this file. Where these contradict an earlier line here

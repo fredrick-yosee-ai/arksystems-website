@@ -4,15 +4,11 @@ import BookingButton from "../../common/BookingButton.astro";
 /*
  * Section 5 — what it costs.
  *
- * THE WORD "FROM" IS LOAD-BEARING ON BOTH FIGURES, and the copy file says so in as many
- * words. It sets a floor without promising a ceiling, which is the only reason a number
- * can be published here at all. "CAD $1,000" flat is a different and worse claim — it
- * promises a price before anyone has seen the scope. Do not tidy "from" out of either
- * sentence, and do not move the figures higher up the page.
- *
- * THIS PAGE IS ALLOWED A PRICE. The value-before-cost rule in CLAUDE.md is scoped to the
- * homepage; the workshop page has always been the exception that carries its own. What
- * is still never published is the payment schedule.
+ * NO FIGURES, BY INSTRUCTION (Fredrick, 30 Nov 2026). This section published "from CAD
+ * $1,000" for the workshop and "from CAD $4,000" for implementation. Prices came off the
+ * whole site, because what work costs depends on its scope and on how many systems it
+ * connects to. The section keeps its job — how the fee is set, that it is agreed before
+ * booking and does not change, and the credit — without a number. Do not put one back.
  *
  * THE CREDIT IS STATED, THE WINDOW IS NOT. "Half the workshop fee comes off the build
  * price" is approved copy and ships as written. The copy file's own [CONFIRM] list flags
@@ -20,9 +16,8 @@ import BookingButton from "../../common/BookingButton.astro";
  * belongs in the proposal rather than on this page, and this section should not grow a
  * caveat. Delete a line rather than caveat it; that rule applies here too.
  *
- * THE SECOND SUB-BODY POINTS AT /accounting's PRICE, and the two must agree. Both say
- * implementation starts from CAD $4,000. If one changes, the other is wrong the same
- * day — there is no shared constant for it because it is a sentence, not a token.
+ * THE SECOND NOTE AND /accounting's SECTION 6 MUST AGREE: implementation is priced on
+ * what the work involves, fixed and agreed before it starts. Neither carries a figure.
  */
 ---
 
@@ -30,11 +25,11 @@ import BookingButton from "../../common/BookingButton.astro";
   <div class="container cost__inner">
     <div class="section__head cost__head">
       <h2 class="section__title cost__title">
-        From CAD $1,000, half of it credited if you build.
+        The fee follows the scope, and half of it is credited if you build.
       </h2>
       <p class="section__lede">
-        The fee follows the scope &mdash; how much of the operation we&rsquo;re examining
-        and how many workflows are involved. It&rsquo;s agreed before the day is booked
+        It depends on how much of the operation we&rsquo;re examining and how many
+        workflows are involved. It&rsquo;s agreed before the day is booked
         and doesn&rsquo;t change afterwards. If you go ahead with an implementation, half
         the workshop fee comes off the build price.
       </p>
@@ -47,8 +42,8 @@ import BookingButton from "../../common/BookingButton.astro";
         commit rather than after.
       </p>
       <p class="cost__note">
-        Implementation starts from CAD $4,000, depending on what the work involves &mdash;
-        which is precisely what the workshop establishes.
+        Implementation is priced the same way, on what the work involves &mdash; which is
+        precisely what the workshop establishes.
       </p>
     </div>
 
