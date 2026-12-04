@@ -1,0 +1,78 @@
+---
+/*
+ * Section 8 — the close, as an orbit, and the footer.
+ *
+ * Picking a job on the ring changes the button label and the line under it, and focuses
+ * the orbit higher up the page too: one shared idea of "your job" across the hero tabs,
+ * the job cards, the orbit chips and here. Every button still books the same 20-minute
+ * call; the label only tells the reader what to bring.
+ *
+ * On tablet and phone the three jobs stack as full-width buttons under the headline.
+ *
+ * Footer: the address is plain text, not a mailto: — the one place that carries a mailto:
+ * is /contact, by a scoped decision. No location line, standing rule.
+ */
+import Cta from "./Cta.astro";
+import Icon from "./Icon.astro";
+import Mark from "./Mark.astro";
+import { CLOSE } from "../../lib/home-demo";
+
+const nodes = [
+  { key: "q", label: "Quotes", icon: "doc", x: "-370px", y: "0px" },
+  { key: "b", label: "Bookkeeping", icon: "book", x: "370px", y: "0px" },
+  { key: "p", label: "Payment tracking", icon: "card", x: "0px", y: "362px" },
+  /* Added 1 Dec 2026: the three built jobs are not the whole offer. */
+  { key: "x", label: "Something else", icon: "help", x: "0px", y: "-362px" },
+] as const;
+const foot = [
+  { label: "The workshop", href: "/workshop" },
+  { label: "For accounting firms", href: "/accounting" },
+  { label: "About", href: "/about" },
+  { label: "Contact", href: "/contact" },
+  { label: "Privacy", href: "/privacy" },
+  { label: "Terms", href: "/terms" },
+  { label: "Data handling", href: "/data-handling" },
+];
+---
+
+<section class="final band rule-top" id="book">
+  <div class="wrap">
+    <div class="finalstage">
+      <div class="fring fring-b" aria-hidden="true"></div>
+      <div class="fring fring-a" aria-hidden="true"></div>
+      <div class="fring fring-c" aria-hidden="true"><span class="orbiter"></span></div>
+      <div class="fcenter">
+        <p class="eyebrow rv">Twenty minutes</p>
+        <h2 class="h2 rv">Pick the work you'd most like to stop doing.</h2>
+        <p class="lede rv2" style="text-align: center">
+          Tell us how it works today, and we'll tell you whether a system would do it well and
+          what building it would involve.
+        </p>
+        <Cta location="closing"><span data-close-cta>{CLOSE.none.cta}</span></Cta>
+        <p class="fbring" aria-live="polite" data-close-bring>{CLOSE.none.bring}</p>
+        <p class="mono small" style="letter-spacing: .08em">Think AI, Think Ark.</p>
+      </div>
+      <div class="jnodes" role="group" aria-label="Pick a job">
+        {nodes.map((n) => (
+          <button type="button" class="jnode" style={`--x: ${n.x}; --y: ${n.y}`} data-focus={n.key} aria-pressed="false">
+            <span class="nic"><Icon name={n.icon} /></span>{n.label}
+          </button>
+        ))}
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="wrap">
+  <footer class="foot">
+    <span class="brand" style="font-size: 15px"><Mark size={20} />ArkSystems</span>
+    <nav class="footlinks" aria-label="Footer">
+      {foot.map((l) => <a href={l.href}>{l.label}</a>)}
+    </nav>
+    <span>hello@arksystems.ca</span>
+  </footer>
+</div>
+
+<div class="mbar">
+  <Cta location="mobile-bar">Book 20 minutes</Cta>
+</div>

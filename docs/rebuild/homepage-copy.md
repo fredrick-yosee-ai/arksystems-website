@@ -1,5 +1,24 @@
 # Homepage — copy (DRAFT, for review)
 
+> **Revised 1 Dec 2026 — read this first.** After testing the first build, Fredrick found the
+> page read as three products, and "handled in one chat on your phone" read as "we build a
+> chat app". The built page on `feat/redesign-home` now differs from this file as follows, and
+> **the build is the current record** until this file is rewritten to match:
+>
+> - **H1:** "Your business runs on routine work. We build the systems that handle it." The
+>   subhead is one paragraph of examples (inquiries, pricing jobs, chasing payments, filing
+>   receipts, following up, the spreadsheet), not a three-job list. "One chat" is gone from
+>   the hero and every heading; the chat appears only in "How it works", as how the system
+>   checks with you.
+> - **New section, "Where the time goes":** eight problems we start from. They are where we
+>   start, never claimed as built.
+> - **"What we build" became "Already built":** the three jobs, framed as proof, with the
+>   blinds-company card folded in.
+> - **Generic, not one trade:** "sizes, quantities" is gone; the hero demo runs four stories
+>   from different kinds of business, including a follow-up.
+> - **The close** gained a fourth option, "Something else".
+> - **CTA label** `jobs` became `problems`.
+
 **Page:** `/`
 **Status:** draft, 30 Nov 2026. Not approved. When approved, it replaces `docs/homepage-copy.md`
 (Aug 25 2026), which describes the assessment-first page that is live today.

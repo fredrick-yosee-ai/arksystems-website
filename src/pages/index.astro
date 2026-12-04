@@ -1,60 +1,50 @@
 ---
+/*
+ * The homepage, redesigned December 2026.
+ *
+ * Copy: docs/rebuild/homepage-copy.md (draft, with Fredrick's 30 Nov answers applied).
+ * Design: the light finish of the "ArkSystems Design — Light and Dark" canvas, chosen by
+ * Fredrick. Nothing from the earlier design system carries over except the brand mark;
+ * the styles are src/styles/redesign.css, scoped under .ark, imported only here.
+ *
+ * The page brings its own header and footer (BaseLayout `chrome={false}`). Head, consent
+ * and the Cal.com embed still come from the layout, so analytics and booking behave
+ * exactly as on every other page.
+ *
+ * Order, and why:
+ *   Hero               the problem: routine work, with a live demo across four stories
+ *   The problem        recognition, no CTA. Blames the work, not the owner
+ *   Where the time goes  eight problems we start from: the capability layer
+ *   Already built      the three running systems and the client, as proof
+ *   How it connects    the orbit: it works with the tools you already have
+ *   How it works       the rules, as mechanism. Human-in-the-loop is the lever
+ *   How we work        a couple of conversations, then we build
+ *   Who you're with    the founder, immediately before the objections
+
+ * Restructured 1 Dec 2026 on Fredrick's read of the first build: problems first, then
+ * what's built as evidence, so the firm does not read as three products.
+ *   Before you book    the objections, data first
+ *   Close              pick a job, book
+ *
+ * Schema: Organization and Service. No LocalBusiness (needs a street address), no
+ * FAQPage (Google stopped showing FAQ rich results in May 2026).
+ */
 import BaseLayout from "../layouts/BaseLayout.astro";
 import { SITE, BOOKING_URL } from "../consts";
+import "@fontsource-variable/geist";
+import "@fontsource-variable/geist-mono";
+import "../styles/redesign.css";
 
-import HeroSection from "../components/sections/home/HeroSection.astro";
-import ProblemSection from "../components/sections/home/ProblemSection.astro";
-import WhereAiPaysSection from "../components/sections/home/WhereAiPaysSection.astro";
-import HowWeFindItSection from "../components/sections/home/HowWeFindItSection.astro";
-import OneWeBuiltSection from "../components/sections/home/OneWeBuiltSection.astro";
-import StartWithOneSection from "../components/sections/home/StartWithOneSection.astro";
-import FounderStripSection from "../components/sections/home/FounderStripSection.astro";
-import FaqSection from "../components/sections/home/FaqSection.astro";
-import ClosingSection from "../components/sections/home/ClosingSection.astro";
-
-/*
- * The homepage, rebuilt Aug 25 2026 against docs/homepage-copy.md.
- *
- * This is a repositioning, not a restyle. The previous page sold "we find the one job
- * that gives you back the most time". This one sells an AI consulting firm that assesses
- * where AI produces a return, quantifies it, and builds it. Three sections of the old
- * page had no equivalent and were deleted: "Is this you?", "What happens when you book",
- * and the long "Who you're working with" — the last of which survives, condensed, as the
- * founder strip.
- *
- * Eight approved sections plus the founder strip, in this order:
- *
- *   1  Hero                 the promise
- *   2  The problem          why AI spending fails. No CTA — recognition only
- *   3  Where AI actually pays   six places. The reader self-identifies
- *   4  How we find it       assessment, business case, build only if it holds
- *   5  One we built         the demonstration
- *   6  Start with one       the pause
- *      Founder strip        who you are dealing with, immediately before the questions
- *   7  Before you book      the objections
- *   8  Close                the ask
- *
- * Section order is load-bearing:
- *
- * - 3 and 4 carry the argument and get the most space. 5 deliberately does not — it is
- *   evidence for a case that has already been made, and a demonstration given before
- *   the argument is a product demo.
- * - 2 must precede 3. "Where AI pays" only means something to a reader who has just
- *   accepted that they cannot tell where it pays in their own business.
- * - 6 sits between the demonstration and the questions because it is the only section
- *   that asks nothing of the reader. Four sections of input in a row read as a pitch.
- * - The founder strip sits after 6 and before 7: credibility immediately before
- *   objections, where it costs the least attention and does the most work.
- *
- * Four CTAs, all the same booking link: hero, section 3, section 5, close — the
- * cta_hero / cta_where / cta_proof / cta_close of the copy file, plus the nav button.
- * Section 2 has none, by instruction.
- *
- * Schema: FAQPage is emitted by the FAQ component, beside the questions it describes,
- * so the two cannot drift. Organization and Service are below. LocalBusiness is named in
- * the copy file but is NOT emitted — it needs a real street address and real hours, and
- * inventing either would be a false claim. It is Fredrick's to supply.
- */
+import HomeHeader from "../components/home/HomeHeader.astro";
+import HomeHero from "../components/home/HomeHero.astro";
+import HomeProblem from "../components/home/HomeProblem.astro";
+import HomeWhere from "../components/home/HomeWhere.astro";
+import HomeJobs from "../components/home/HomeJobs.astro";
+import HomeConnect from "../components/home/HomeConnect.astro";
+import HomeHow from "../components/home/HomeHow.astro";
+import HomeProof from "../components/home/HomeProof.astro";
+import HomeFaq from "../components/home/HomeFaq.astro";
+import HomeClose from "../components/home/HomeClose.astro";
 
 const organizationSchema = {
   "@context": "https://schema.org",
@@ -62,71 +52,56 @@ const organizationSchema = {
   name: SITE.name,
   url: SITE.url,
   description:
-    "AI consulting firm. We assess where AI produces a measurable return in a business, quantify it, and build it.",
-  areaServed: {
-    "@type": "AdministrativeArea",
-    name: "Canada",
-  },
-  /* sameAs is specified in the copy file as pointing at LinkedIn. The URL is not in the
-   * repo, and a guessed profile URL is worse than none — it is a claim about identity.
-   * Add the real one here when it is supplied. */
+    "We build an assistant that handles a small business's quotes, bookkeeping and payment tracking in one chat on the owner's phone, then stay on to run it with them.",
+  areaServed: { "@type": "AdministrativeArea", name: "Canada" },
+  /* sameAs: add the LinkedIn company page when it exists. A guessed URL is a claim about
+   * identity, so none is written here. */
 };
 
 const serviceSchema = {
   "@context": "https://schema.org",
   "@type": "Service",
-  name: "AI opportunity assessment and implementation",
-  serviceType: "AI consulting",
+  name: "Quotes, bookkeeping and payment tracking for small businesses",
+  serviceType: "Business process automation",
   description:
-    "We map one business process end to end, quantify what the opportunity is worth from your own figures, recommend the lowest-cost option that works, and build it for a fixed fee agreed in advance.",
-  provider: {
-    "@type": "Organization",
-    name: SITE.name,
-    url: SITE.url,
-  },
-  areaServed: {
-    "@type": "AdministrativeArea",
-    name: "Canada",
-  },
+    "An assistant built around the business's own tools: it reads inquiries and works out quotes for the owner to send, files receipts and supplier bills, and matches payments to jobs. The owner sets every price and sends every quote.",
+  provider: { "@type": "Organization", name: SITE.name, url: SITE.url },
+  areaServed: { "@type": "AdministrativeArea", name: "Canada" },
   url: `${SITE.url}/`,
-  potentialAction: {
-    "@type": "ReserveAction",
-    name: "Book 20 minutes",
-    target: BOOKING_URL,
-  },
+  potentialAction: { "@type": "ReserveAction", name: "Book 20 minutes", target: BOOKING_URL },
 };
 ---
 
-{/*
-  Title and description are the approved strings from the copy file, used character for
-  character — including its pipe separator, which differs from the site's em dash
-  pattern, so this page passes titleOverride rather than title alone.
-*/}
 <BaseLayout
   title={SITE.name}
-  titleOverride="ArkSystems — AI Consulting for Businesses | Vancouver BC"
-  description="We assess where AI produces a measurable return in your business, quantify it, and build it. Book twenty minutes."
+  titleOverride="Quotes, Bookkeeping and Payments | ArkSystems Vancouver"
+  description="We build an assistant that handles your quotes, bookkeeping and payments in one chat on your phone. You set every price and send every quote. Book 20 minutes."
+  chrome={false}
 >
   <Fragment slot="head">
-    <script
-      type="application/ld+json"
-      set:html={JSON.stringify(organizationSchema)}
-      is:inline
-    />
-    <script
-      type="application/ld+json"
-      set:html={JSON.stringify(serviceSchema)}
-      is:inline
-    />
+    <script type="application/ld+json" set:html={JSON.stringify(organizationSchema)} is:inline />
+    <script type="application/ld+json" set:html={JSON.stringify(serviceSchema)} is:inline />
   </Fragment>
 
-  <HeroSection />
-  <ProblemSection />
-  <WhereAiPaysSection />
-  <HowWeFindItSection />
-  <OneWeBuiltSection />
-  <StartWithOneSection />
-  <FounderStripSection />
-  <FaqSection />
-  <ClosingSection />
+  <div class="ark">
+    <div class="gridbg" aria-hidden="true"></div>
+    <div class="orb" aria-hidden="true"></div>
+
+    <div class="wrap">
+      <HomeHeader />
+      <HomeHero />
+    </div>
+    <HomeProblem />
+    <HomeWhere />
+    <HomeJobs />
+    <HomeConnect />
+    <HomeHow />
+    <HomeProof />
+    <HomeFaq />
+    <HomeClose />
+  </div>
 </BaseLayout>
+
+<script>
+  import "../scripts/home.ts";
+</script>

@@ -69,16 +69,19 @@ export const SITE = {
  * spellings that do not match the ones below, which would make this list stop being the
  * record of what the site's own buttons are called. See the note in `lib/analytics.ts`.
  *
- * The homepage names come from the approved copy, which specifies `cta_hero`,
- * `cta_where`, `cta_proof` and `cta_close`. They replace the previous set — "demo" and
- * "what-happens" named sections that the rebuilt page no longer has.
+ * The homepage set changed with the December 2026 redesign: `where` and `proof` named
+ * sections ("Where AI actually pays", "One we built") that no longer exist, so they are
+ * gone. `problems` is the button under "Where the time goes" (it was `jobs`, under
+ * the three job cards, until those were reframed as proof on 1 Dec 2026), and
+ * `mobile-bar` is the booking bar pinned to the bottom of the screen on a phone. Old GA4 data under the retired
+ * labels stays where it is; the values simply stop appearing.
  */
 export type CtaLocation =
   | "hero"
-  | "where"
-  | "proof"
+  | "problems"
   | "closing"
   | "nav"
+  | "mobile-bar"
   /* /accounting. Prefixed so the two pages' CTAs never merge into one number — the
    * whole reason for naming them is to learn which block converts, and "hero" meaning
    * two different heroes would destroy that.
@@ -156,9 +159,11 @@ export const INDUSTRY_LINKS: readonly NavItem[] = [
  * from /accounting they go home and land on the section rather than doing nothing.
  */
 export const NAV_LINKS: readonly NavItem[] = [
-  { label: "The problem", href: "/#the-problem" },
-  { label: "Where AI pays", href: "/#where-ai-pays" },
-  { label: "How we find it", href: "/#how-we-find-it" },
+  /* Repointed with the December 2026 homepage redesign: the old three anchors named
+   * stages of an argument ("The problem", "Where AI pays", "How we find it") and those
+   * sections no longer exist. */
+  { label: "What we build", href: "/#build" },
+  { label: "How it works", href: "/#how" },
   { label: "Industries", children: INDUSTRY_LINKS },
   /* Added when /workshop shipped. The copy file's audience is a reader who has finished
    * another page and still cannot name one problem to start with — which is a reader
@@ -175,8 +180,8 @@ export const NAV_LINKS: readonly NavItem[] = [
 ] as const;
 
 export const FOOTER_EXPLORE: readonly NavItem[] = [
-  { label: "Where AI pays", href: "/#where-ai-pays" },
-  { label: "One we built", href: "/#one-we-built" },
+  { label: "What we build", href: "/#build" },
+  { label: "How it connects", href: "/#connect" },
   { label: "The workshop", href: "/workshop" },
   { label: "About", href: "/about" },
 ] as const;

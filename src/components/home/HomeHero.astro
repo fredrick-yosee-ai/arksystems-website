@@ -1,0 +1,116 @@
+---
+/*
+ * Section 1 — the hero. Copy from docs/rebuild/homepage-copy.md, verbatim.
+ *
+ * Rewritten 1 Dec 2026 on Fredrick's read of the first build. The old headline ("Your
+ * quotes, bookkeeping and payments, handled in one chat on your phone") made the firm
+ * look like three products, and "one chat" read as "we build a chat app". The headline
+ * now names the problem; the subhead keeps concrete examples, because owners recognise
+ * themselves in examples, not labels, but they read as examples, not the full list.
+ * The chat is an implementation detail and lives in "How it works", not here.
+ *
+ * THE DEMO PANEL. A chat that acts out one job: a notice arrives, the assistant asks one
+ * question, the owner answers in a line, the result lands. Three tabs pick the job;
+ * scripts/home.ts runs the sequence, cycles the tabs, and focuses the orbit further down
+ * the page on the same job.
+ *
+ * Without JavaScript the Quotes story renders complete, so the panel still reads.
+ *
+ * The badge "Working system · Sample data" sits ON the panel at every width. It licenses
+ * the names and amounts inside; without it the panel would carry none. Every name and
+ * figure in SCENES is invented for the demo. None comes from the first client's system.
+ */
+import Cta from "./Cta.astro";
+import Icon from "./Icon.astro";
+import Mark from "./Mark.astro";
+import { SCENES } from "../../lib/home-demo";
+
+const first = SCENES[0];
+const minis = [
+  { key: "mail", icon: "mail", angle: 205 },
+  { key: "rec", icon: "receipt", angle: 325 },
+  { key: "card", icon: "card", angle: 80 },
+  { key: "chat", icon: "chat", angle: 140 },
+] as const;
+---
+
+<section class="hero" id="top">
+  <div class="hero-copy">
+    <p class="eyebrow in1">Office work, handled</p>
+    <h1 class="h1 in2">
+      Your business runs on <span class="hl">routine work</span>. We build the systems that handle it.
+    </h1>
+    <p class="lede in3">
+      Answering inquiries, pricing jobs, chasing payments, filing receipts, following up,
+      keeping the spreadsheet current. We find where your time goes, build around the tools you
+      already use, and stay on to run it with you. You stay in charge of every decision.
+    </p>
+    <div class="stack in4">
+      <div class="under">
+        <Cta location="hero">Book 20 minutes</Cta>
+        <a class="btn btn-ghost" href="#where">See where we start</a>
+      </div>
+      <p class="small">Twenty minutes. Bring the work you'd most like to stop doing yourself.</p>
+    </div>
+  </div>
+
+  <div class="demo in5">
+    <div class="hero-orbit" aria-hidden="true">
+      <div class="hring hring-b"></div>
+      <div class="hring hring-a">
+        {minis.map((m) => (
+          <div class="arm" style={`transform: rotate(${m.angle}deg)`}>
+            <div class="pos" style={`transform: translateX(300px) rotate(-${m.angle}deg)`}>
+              <div class="keep keep-h">
+                <span class:list={["mini", { "is-on": m.key === "mail" }]} data-mini={m.key}>
+                  <Icon name={m.icon} />
+                </span>
+              </div>
+            </div>
+          </div>
+        ))}
+      </div>
+    </div>
+
+    <div class="panel">
+      <p class="badge">Working system · Sample data</p>
+      <div class="phead">
+        <span class="who-bot"><span class="avatar"><Mark size={16} /></span>Your assistant</span>
+        <span class="live">Working</span>
+      </div>
+      <div class="feed" aria-live="polite" data-feed>
+        <div class="notice" data-step="note">
+          <span class="nicon" data-icon>
+            <span data-ico="mail"><Icon name="mail" size={18} stroke={2} /></span>
+            <span data-ico="doc" hidden><Icon name="doc" size={18} stroke={2} /></span>
+            <span data-ico="pay" hidden><Icon name="card" size={18} stroke={2} /></span>
+            <span data-ico="chat" hidden><Icon name="chat" size={18} stroke={2} /></span>
+          </span>
+          <div>
+            <p class="ntop" data-f="head">{first.head}</p>
+            <p class="nwho" data-f="who">{first.who}</p>
+            <p class="nwhat" data-f="what">{first.what}</p>
+          </div>
+        </div>
+        <div class="bub bub-a" data-step="bot">
+          <span data-f="bot">{first.bot}</span><br /><span class="ask" data-f="ask">{first.ask}</span>
+        </div>
+        <div class="bub bub-me" data-step="me">
+          <span data-f="reply">{first.reply}</span><span class="caret" hidden data-caret></span>
+        </div>
+        <div class="bub bub-done" data-step="done">
+          <span class="tick"><Icon name="check" size={11} stroke={3} /></span>
+          <span data-f="done">{first.done}</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="tabs" role="group" aria-label="Choose a job to watch">
+      {SCENES.map((s, i) => (
+        <button type="button" class="tab" aria-pressed={i === 0 ? "true" : "false"} data-scene={i}>
+          <span class="n">0{i + 1}</span>{s.label}<span class="bar" aria-hidden="true"></span>
+        </button>
+      ))}
+    </div>
+  </div>
+</section>

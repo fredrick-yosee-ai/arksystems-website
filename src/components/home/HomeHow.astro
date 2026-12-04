@@ -1,0 +1,77 @@
+---
+/*
+ * Section 4 — how it works, then section 5 — how we work with you.
+ *
+ * Section 4 is the human-in-the-loop lever, stated as mechanism. Two honesty limits:
+ * never say review makes the system more accurate, and the record is framed as what
+ * happens when something goes wrong. The closing line is the approved FAQ line, word
+ * for word.
+ *
+ * "Make it 1950, install included" is an example of how you talk to it, set in a chat
+ * bubble. It is not a figure from the engagement.
+ *
+ * Section 5 replaced the assessment-first "How we find it" (Nov 2026). No timeline
+ * anywhere: "a couple of conversations" counts meetings, not days.
+ */
+import Icon from "./Icon.astro";
+
+const rules = [
+  { icon: "tag", accent: true, title: "You set every price.", body: "It works out your cost and asks you. It never adds a markup of its own." },
+  { icon: "shield", title: "Nothing goes to a customer unless you send it.", body: "Email replies wait as drafts in your inbox. Quotes for texted inquiries come to you ready to forward." },
+  { icon: "help", title: "It asks instead of guessing.", body: "A size that doesn't make sense, an item that isn't on your price list, a receipt it can't place: it stops and checks with you." },
+  { icon: "history", title: "Every step is recorded.", body: "When something looks wrong, you can see what it did, and put it right in one message." },
+] as const;
+
+const steps = [
+  { icon: "chat", title: "We talk for 20 minutes.", body: "You tell us where your time goes. We tell you plainly whether it's worth building." },
+  { icon: "clipboard", title: "We learn how you do it now.", body: "Your price list, your spreadsheets, the way you write a quote. The system is built around how you already work, not the other way round." },
+  { icon: "play", title: "You use it on real work.", body: "We build one thing first, and you run real work through it with us." },
+  { icon: "refresh", title: "We stay on.", body: "When something doesn't fit the way you work, send us a message and we change it. When the first one is running well, we add the next." },
+] as const;
+---
+
+<section class="sec band rule-top" id="how">
+  <div class="wrap">
+    <div class="how">
+      <div class="conn-copy">
+        <p class="eyebrow rv">How it works</p>
+        <h2 class="h2 rv">It checks with you, and you stay in charge.</h2>
+        <p class="body rv2">There's no new dashboard to learn. When the system needs a decision, it asks you in a message on your phone, and you answer the way you'd answer a person.</p>
+        <p class="sayit rv2">Make it 1950, install included.</p>
+      </div>
+      <div class="rules">
+        {rules.map((r, i) => (
+          <article class:list={["card", i % 2 ? "rv2" : "rv"]}>
+            <div class="chead"><span class:list={["ico", { "ico-a": "accent" in r }]}><Icon name={r.icon} /></span><p class="cnum">0{i + 1}</p></div>
+            <h3 class="h3">{r.title}</h3>
+            <p class="body body-sm">{r.body}</p>
+          </article>
+        ))}
+      </div>
+    </div>
+    <p class="quote rv">You determine what runs automatically and what stops for review, <span>and every step is recorded either way.</span></p>
+  </div>
+</section>
+
+<section class="sec rule-top" id="work-with-you">
+  <div class="wrap">
+    <div class="head2">
+      <div class="headcol">
+        <p class="eyebrow rv">How we work with you</p>
+        <h2 class="h2 rv">A couple of conversations, then we build.</h2>
+      </div>
+      <p class="body rv2">We would rather tell you something isn't worth building than build it.</p>
+    </div>
+    <ol class="steps">
+      <li class="track" aria-hidden="true"><div class="trackfill"></div></li>
+      {steps.map((s, i) => (
+        <li class:list={["step", i % 2 ? "rv2" : "rv"]}>
+          <span class="snum"><Icon name={s.icon} /></span>
+          <p class="slabel">Step {i + 1}</p>
+          <h3 class="h3">{s.title}</h3>
+          <p class="body body-sm">{s.body}</p>
+        </li>
+      ))}
+    </ol>
+  </div>
+</section>

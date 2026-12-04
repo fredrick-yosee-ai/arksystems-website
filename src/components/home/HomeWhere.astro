@@ -1,0 +1,55 @@
+---
+/*
+ * Where the time goes — the capability layer, written as problems, not features.
+ * Added 1 Dec 2026 on Fredrick's read of the first build: the page read as three
+ * products, and the firm solves more than the three it has built.
+ *
+ * HONESTY LINE, and it is not optional: this grid says "this is where we start". It never
+ * claims each item is already built. Only the three in "Already built" (HomeBuilt) are
+ * presented as done. Each card's second line describes what changes, not what exists.
+ * If a line here ever reads as a delivered result, it has crossed into invented proof.
+ *
+ * On a phone this is a plain list, not boxes: the first build felt crowded.
+ */
+import Cta from "./Cta.astro";
+import Icon from "./Icon.astro";
+
+const problems = [
+  { icon: "mail", title: "Inquiries wait until the evening.", body: "They're read as they arrive, and you see straight away what needs you." },
+  { icon: "doc", title: "A quote takes longer than it should.", body: "The numbers are worked out from your own prices. You set the final figure." },
+  { icon: "card", title: "Nobody's sure who still owes you.", body: "Payments are matched to the right job, and what's owed stays in front of you." },
+  { icon: "receipt", title: "Receipts pile up until month-end.", body: "Bills and receipts are filed as they come in, ready for your accountant." },
+  { icon: "history", title: "Follow-ups slip.", body: "A quote with no answer, or a job with money owing, comes back to you on time." },
+  { icon: "chat", title: "The same questions, every week.", body: "Common answers are drafted for you to check and send." },
+  { icon: "layers", title: "Information lives in five places.", body: "It's brought together in one place you can ask, kept in your own accounts." },
+  { icon: "person", title: "Only you know how it's done.", body: "The way the work is done gets written into the system, not kept in your head." },
+] as const;
+---
+
+<section class="sec" id="where">
+  <div class="wrap">
+    <div class="head2">
+      <div class="headcol">
+        <p class="eyebrow rv">Where the time goes</p>
+        <h2 class="h2 rv">If any of these sound familiar, that's where we start.</h2>
+      </div>
+      <p class="body rv2">
+        Every system we build starts from a problem like one of these, in your business, with
+        your tools. These are the ones we hear most.
+      </p>
+    </div>
+    <div class="grid4">
+      {problems.map((pr, i) => (
+        <article class:list={["pcard", i % 2 ? "rv2" : "rv"]}>
+          <span class="ico"><Icon name={pr.icon} /></span>
+          <h3 class="h3 h3-sm">{pr.title}</h3>
+          <p class="body body-xs">{pr.body}</p>
+        </article>
+      ))}
+    </div>
+    <div class="after rv">
+      <p class="closer closer-inline">Yours might be on this list, or something else entirely. We'll tell you plainly whether it's worth building.</p>
+      <Cta location="problems">Book 20 minutes — tell us where your time goes</Cta>
+    </div>
+  </div>
+</section>

@@ -28,6 +28,13 @@ interface Props {
    * page genuinely needs its own.
    */
   ogImage?: string;
+  /**
+   * Whether the layout draws the site header and footer. The redesigned homepage
+   * (Dec 2026) brings its own header and footer, built in the new design system, and
+   * passes `chrome={false}`. Every other page still uses the shared ones until it is
+   * redesigned too. Head, consent and the Cal.com embed are unaffected either way.
+   */
+  chrome?: boolean;
 }
 
 const {
@@ -36,6 +43,7 @@ const {
   description,
   noindex = false,
   ogImage = "/og-card.png",
+  chrome = true,
 } = Astro.props;
 
 const pageTitle =
@@ -108,13 +116,13 @@ const ogImageUrl = new URL(ogImage, Astro.site ?? SITE.url);
   <body>
     <a class="skip-link" href="#main">Skip to content</a>
 
-    <SiteHeader />
+    {chrome && <SiteHeader />}
 
     <main id="main">
       <slot />
     </main>
 
-    <SiteFooter />
+    {chrome && <SiteFooter />}
 
     {/*
       The consent banner, the Cookie settings panel, and the gate that loads tags.

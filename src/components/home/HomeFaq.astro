@@ -1,0 +1,45 @@
+---
+/*
+ * Section 7 — before you book. Copy from docs/rebuild/homepage-copy.md.
+ *
+ * Order follows the research: data security is now the #1 barrier for small business
+ * owners, and that reader does not ask, they read and leave. Mistakes reaching customers
+ * is second, because quoting is customer-facing work.
+ *
+ * No "What does this cost?": no prices anywhere on the site (Fredrick, 30 Nov 2026).
+ * No FAQPage markup: Google stopped showing FAQ rich results in May 2026.
+ *
+ * Native <details>, left to the browser. Do not animate it with ::details-content — on
+ * the old homepage that stopped the answers opening at all.
+ */
+import Icon from "./Icon.astro";
+
+const qa = [
+  ["What happens to my data?", "Your records, files and price list are kept in your own accounts, not on our systems. The assistant reads your inbox, adds a label to what it has dealt with, and never deletes, archives or marks anything as read. We take access to what the work needs and nothing beyond it."],
+  ["What if it gets something wrong?", "Sometimes it will, the way anyone new to your business would. That's why it asks when it isn't sure, why nothing reaches a customer without you, and why every step is recorded. When you spot a mistake, say so in plain words, “no, make it 1900”, and it puts it right and tells you what changed."],
+  ["Will I have to learn a new system?", "Very little. We build around what you already use: your inbox, your spreadsheets, your price list. You talk to the assistant in one chat on your phone, and it works like the messaging apps you already know. Your customers see nothing new."],
+  ["What if I already use software for this?", "Then we can build around it. Keep the software you have and let the routine work around it run by itself, replace it with the system, or move off it. That's your decision, not ours. Every system we build is shaped around the business it's for."],
+  ["Will this replace anyone on my team?", "That isn't what we build it for. It takes the arithmetic and the filing, and leaves the decisions with the people who make them now."],
+  ["Who owns it?", "You do. The system runs in your own accounts, and your records, files and price list are yours from the first day. If we stop working together, all of it stays with you."],
+  ["Is my business too small for this?", "If you're doing the office work yourself, in the evening, you're the size we build for. If you send two quotes a month, it probably isn't worth building, and we'll tell you that."],
+];
+---
+
+<section class="sec rule-top" id="faq">
+  <div class="wrap">
+    <div class="faq">
+      <div class="headcol">
+        <p class="eyebrow rv">Before you book</p>
+        <h2 class="h2 rv">The questions people ask first.</h2>
+      </div>
+      <div class="rv2">
+        {qa.map(([q, a]) => (
+          <details class="qa">
+            <summary>{q}<span class="plus" aria-hidden="true"><Icon name="plus" size={12} stroke={1.8} /></span></summary>
+            <p>{a}</p>
+          </details>
+        ))}
+      </div>
+    </div>
+  </div>
+</section>

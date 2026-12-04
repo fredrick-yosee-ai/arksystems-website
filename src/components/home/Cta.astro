@@ -1,0 +1,37 @@
+---
+/*
+ * A booking button in the redesign. Same contract as common/BookingButton.astro: the
+ * href is BOOKING_URL, so it works if the Cal.com script never loads; data-cal-link
+ * opens the popup when it does; data-cta is the analytics label, required by the type
+ * so a button cannot be added uncounted.
+ *
+ * Kept separate from BookingButton because that component carries the old system's
+ * styles, which the pages not yet redesigned still use.
+ */
+import { BOOKING_URL, BOOKING_CAL_LINK } from "../../consts";
+import type { CtaLocation } from "../../consts";
+import Icon from "./Icon.astro";
+
+interface Props {
+  location: CtaLocation;
+  size?: "md" | "sm";
+  arrow?: boolean;
+  class?: string;
+  /** Set on the close's button, whose label the page script rewrites when a job is picked. */
+  id?: string;
+}
+
+const { location, size = "md", arrow = true, class: className, id } = Astro.props;
+---
+
+<a
+  href={BOOKING_URL}
+  data-cal-link={BOOKING_CAL_LINK}
+  data-cal-config='{"layout":"month_view"}'
+  data-cta={location}
+  class:list={["btn", "btn-amber", { "btn-sm": size === "sm" }, className]}
+  id={id}
+>
+  <slot />
+  {arrow && <Icon name="arrow" size={16} stroke={2} />}
+</a>

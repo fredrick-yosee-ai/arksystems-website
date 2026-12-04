@@ -1,0 +1,49 @@
+---
+/*
+ * The redesigned homepage's own header. The other pages keep layout/SiteHeader until
+ * they are redesigned too; that is what BaseLayout's `chrome={false}` is for.
+ *
+ * The Book button stays visible at every width. Most warm traffic arrives on a phone
+ * after meeting Fredrick, and hiding the call from exactly that reader was a defect in
+ * the old site. On a phone its label shortens to "Book a call" so it fits beside the
+ * menu button.
+ */
+import Cta from "./Cta.astro";
+import Mark from "./Mark.astro";
+
+const links = [
+  { label: "What we build", href: "#build" },
+  { label: "How it works", href: "#how" },
+  { label: "The workshop", href: "/workshop" },
+  { label: "About", href: "/about" },
+  { label: "Contact", href: "/contact" },
+];
+---
+
+<header class="nav in1">
+  <a class="brand" href="/" aria-label="ArkSystems home">
+    <Mark size={24} />
+    <span>ArkSystems</span>
+  </a>
+  <nav class="navlinks" aria-label="Main">
+    {links.map((l) => <a href={l.href}>{l.label}</a>)}
+  </nav>
+  <div class="navend">
+    <Cta location="nav" size="sm" arrow={false}>
+      <span class="full">Book 20 minutes</span><span class="short">Book a call</span>
+    </Cta>
+    <button
+      type="button"
+      class="burger"
+      aria-expanded="false"
+      aria-controls="mdrop"
+      aria-label="Open menu"
+      data-burger
+    >
+      <span></span><span></span>
+    </button>
+  </div>
+</header>
+<nav class="mdrop" id="mdrop" aria-label="Menu" hidden>
+  {links.map((l) => <a href={l.href}>{l.label}</a>)}
+</nav>

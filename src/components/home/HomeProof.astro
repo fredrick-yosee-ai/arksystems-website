@@ -1,0 +1,36 @@
+---
+/*
+ * The founder.
+ *
+ * The proof card that used to sit here moved into HomeJobs ("Already built") on 1 Dec
+ * 2026, to shorten the page on a phone.
+ *
+ * THE FOUNDER text is word for word the founder section on /about. Change one and change
+ * the other the same day; it is prose, so there is no shared constant.
+ */
+import { Image } from "astro:assets";
+import fredPortrait from "../../../assets/fred.jpg";
+
+const chips = ["15+ years engineering", "Two products founded and shipped", "Founder-led delivery"];
+---
+
+<section class="sec band rule-top" id="about">
+  <div class="wrap">
+    <div class="founder rv">
+      {/* fred.jpg is 520×650 with the face in the upper half; object-position 50% 15%
+          keeps the eyes near the circle's upper third. Tied to this photograph. */}
+      <Image class="portrait" src={fredPortrait} alt="Fredrick, founder of ArkSystems" widths={[224, 400]} sizes="(max-width: 640px) 112px, 200px" />
+      <div>
+        <p class="eyebrow">Who you're working with</p>
+        <h2 class="h2" style="margin-top: 18px; font-size: clamp(28px, 3vw, 40px)">You work directly with the people who build your system.</h2>
+        <p class="body" style="margin-top: 16px; max-width: 46rem">
+          ArkSystems is led by its founder, Fredrick, who spent more than fifteen years in
+          software engineering, solution architecture, systems integration and cloud
+          infrastructure, and who founded and shipped two technology products, FoodyGuru and
+          YoseeAI.
+        </p>
+        <div class="chips">{chips.map((c) => <span class="chip">{c}</span>)}</div>
+      </div>
+    </div>
+  </div>
+</section>

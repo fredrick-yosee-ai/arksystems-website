@@ -1,0 +1,88 @@
+---
+/*
+ * Already built — the proof layer. Since 1 Dec 2026 the three jobs are framed as
+ * evidence, not as the offer: three systems built and running, showing what the work
+ * looks like when it's done. The offer is "Where the time goes" above.
+ *
+ * Each card focuses the orbit in "How it connects" on its job and scrolls there. The
+ * service pages (/quotes, /bookkeeping, /payment-tracking) do not exist yet, so nothing
+ * links to them.
+ *
+ * The bookkeeping card says "Your accountant still does the filing." The firm files
+ * nothing with the CRA. Do not cut it to save a line.
+ * The receipts rule is the hybrid one: files when the category is clear, asks when not.
+ *
+ * THE PROOF CARD (merged in from its own section, to shorten the page on a phone)
+ * describes a real business: no badge, NO FIGURES, never named. "In Metro Vancouver" is
+ * the scoped exception to the no-location rule, for sentences about the client only.
+ * Present tense is accurate: all three run for the client (confirmed 30 Nov 2026).
+ *
+ * The previews inside the cards carry no figures, and are hidden on a phone.
+ */
+import Icon from "./Icon.astro";
+
+const jobs = [
+  {
+    key: "q", icon: "doc", num: "Quotes and inquiries", title: "Quotes and inquiries",
+    rows: [["vdot-a", "New inquiry", " by email"], ["", "", "Cost worked out from your price list"], ["vdot-a", "What do you want to charge?", ""]],
+    body: "An inquiry comes in by email or text. The assistant works out your cost from your price list, asks what you want to charge, and has the quote ready for you to send.",
+  },
+  {
+    key: "b", icon: "book", num: "Bookkeeping", title: "Bookkeeping",
+    rows: [["vdot-g", "Receipt filed", " · category clear"], ["vdot-a", "Supplier bill", " · one question for you"], ["", "", "The month, complete for your accountant"]],
+    body: "Receipts and supplier bills are read and filed as they arrive. When the category is clear, it files it. When it isn't, it asks you. Your accountant still does the filing. They just get a complete month.",
+  },
+  {
+    key: "p", icon: "card", num: "Payment tracking", title: "Payment tracking",
+    rows: [["vdot-g", "E-transfer", " matched to its job"], ["vdot-a", "Finished, still owed", " · top of your list"], ["", "", "Every morning, one message"]],
+    body: "Every payment matched to the right job, so you always know who has paid and who still owes you. When a job is finished and money is still due, it reminds you.",
+  },
+] as const;
+---
+
+<section class="sec band rule-top" id="build">
+  <div class="wrap">
+    <div class="head2">
+      <div class="headcol">
+        <p class="eyebrow rv">Already built</p>
+        <h2 class="h2 rv">Three we've built, running for a real business today.</h2>
+      </div>
+      <p class="body rv2">
+        They show what the work looks like when it's done. Yours will be shaped around your
+        business: your tools, your prices, your rules.
+      </p>
+    </div>
+    <div class="cards3 jobs">
+      {jobs.map((j, i) => (
+        <a class:list={["job", i % 2 ? "rv2" : "rv"]} href="#connect" data-job={j.key}>
+          <div class="chead"><p class="cnum">{j.num}</p><span class="ico ico-a"><Icon name={j.icon} /></span></div>
+          <div class="vig" aria-hidden="true">
+            {j.rows.map(([dot, b, rest]) => (
+              <div class="vrow"><span class:list={["vdot", dot]}></span>{b && <b>{b}</b>}{rest}</div>
+            ))}
+          </div>
+          <h3 class="h3">{j.title}</h3>
+          <p class="body body-sm">{j.body}</p>
+          <span class="joblink">See how it connects <Icon name="arrow" size={16} stroke={2} /></span>
+        </a>
+      ))}
+    </div>
+
+    <div class="proofgrid">
+      <div class="proofcopy">
+        <p class="eyebrow rv">Who it's running for</p>
+        <p class="proofline rv">A blinds company in Metro Vancouver runs its quotes, payments and receipts this way today.</p>
+        <p class="body rv2" style="max-width: 32rem">One business, in one trade. Yours will have its own work, its own prices and its own rules, and the system is built around them.</p>
+      </div>
+      <div class="runcard rv">
+        <div class="runhead"><div><b>A blinds company</b><small>Metro Vancouver</small></div><span class="okchip">Running</span></div>
+        {jobs.map((j) => (
+          <a class="runrow" href="#connect" data-job={j.key}>
+            <span class="ico ico-a ico-sm"><Icon name={j.icon} size={18} /></span><span class="t">{j.title}</span><span class="okchip">In use</span>
+          </a>
+        ))}
+        <p class="runfoot"><Icon name="phone" size={16} />The owner answers its questions from a phone.</p>
+      </div>
+    </div>
+  </div>
+</section>

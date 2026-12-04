@@ -1,0 +1,106 @@
+---
+/*
+ * How it connects — the orbit. Added in the December 2026 redesign; not in the approved
+ * copy file, so its copy is Fredrick's to approve.
+ *
+ * Inner ring: what comes in, with amber sparks running inward along the spokes.
+ * Outer ring, turning the other way: where the work ends up. Labels stay upright.
+ *
+ * It is the honest version of the system, and must stay that way: "Drafts, waiting for
+ * you" — nothing goes to a customer on its own.
+ *
+ * FOCUS. Picking a job (here, on a job card, a hero tab or a close node) lights the nodes
+ * that job uses and dims the rest; the hub and the three lines change with it.
+ * scripts/home.ts does it; the mapping is LIT in lib/home-demo.ts.
+ *
+ * Relabelled 1 Dec 2026 around the reader's tools, not around one build, and the heading
+ * no longer says "one chat", which read as "we build a chat app".
+ *
+ * On a phone the orbit is redrawn at phone size with icon-only nodes, not shrunk. Shrunk,
+ * the labels would land near 8px, which is not illustrating anything.
+ */
+import Icon from "./Icon.astro";
+import Mark from "./Mark.astro";
+import { LEGEND } from "../../lib/home-demo";
+
+const outer = [
+  { key: "you", label: "You, on your phone", icon: "phone", angle: -90, accent: true },
+  { key: "files", label: "Your files and sheets", icon: "sheet", angle: 0 },
+  { key: "accountant", label: "Your accountant", icon: "briefcase", angle: 90 },
+  { key: "drafts", label: "Drafts, waiting for you", icon: "draft", angle: 180 },
+] as const;
+const inner = [
+  { key: "inbox", label: "Inbox", icon: "mail", angle: -45, delay: "0s" },
+  { key: "pay", label: "Payments", icon: "card", angle: 45, delay: ".85s" },
+  { key: "receipts", label: "Receipts and bills", icon: "receipt", angle: 135, delay: "1.7s" },
+  { key: "texts", label: "Texts you forward", icon: "chat", angle: 225, delay: "2.55s" },
+] as const;
+const chips = [["Everything", ""], ["Quotes", "q"], ["Bookkeeping", "b"], ["Payments", "p"]];
+---
+
+<section class="sec rule-top" id="connect">
+  <div class="wrap">
+    <div class="conn">
+      <div class="conn-copy">
+        <p class="eyebrow rv">How it connects</p>
+        <h2 class="h2 rv">It works with what you already have.</h2>
+        <p class="body rv2">
+          Your inbox, your spreadsheets, the texts you forward, the payments that land in your
+          email. The system sits in the middle of the tools you already use, does the routine
+          part, and comes to you only for the decisions.
+        </p>
+        <div class="fchips rv2" role="group" aria-label="Focus the diagram on one job">
+          {chips.map(([label, key]) => (
+            <button type="button" class="fchip" data-focus={key} aria-pressed={key === "" ? "true" : "false"}>{label}</button>
+          ))}
+        </div>
+        <ul class="legend rv2" aria-live="polite">
+          <li><span class="ico ico-sm"><Icon name="down" size={18} /></span><span><b>Comes in.</b> <span data-lg="a">{LEGEND.none.a}</span></span></li>
+          <li><span class="ico ico-a ico-sm"><Icon name="phone" size={18} /></span><span><b>Asks you.</b> <span data-lg="b">{LEGEND.none.b}</span></span></li>
+          <li><span class="ico ico-sm"><Icon name="check" size={18} /></span><span><b>Gets done.</b> <span data-lg="c">{LEGEND.none.c}</span></span></li>
+        </ul>
+      </div>
+
+      <div class="orbit-wrap rv">
+        <div
+          class="orbit"
+          data-orbit
+          role="img"
+          aria-label="Diagram: your inbox, the texts you forward, receipts and bills, and payments circle the assistant in the middle. Around them sit you on your phone, your own files and sheets, your accountant, and draft replies that wait for you to send."
+        >
+          <div class="ring ring-out">
+            {outer.map((n) => (
+              <div class="arm" style={`transform: rotate(${n.angle}deg)`}>
+                <div class="pos" style={`transform: translateX(var(--ro)) rotate(${-n.angle}deg)`}>
+                  <div class="keep keep-o">
+                    <div class:list={["node", { "node-a": "accent" in n }]} data-node={n.key}>
+                      <span class="nic"><Icon name={n.icon} size={16} stroke={2} /></span><span class="nl">{n.label}</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            ))}
+          </div>
+          <div class="ring ring-fast"><span class="orbiter"></span></div>
+          <div class="ring ring-in">
+            {inner.map((n) => (
+              <div class="arm" style={`transform: rotate(${n.angle}deg)`}>
+                <span class="spoke" data-spoke={n.key}><i class="spark" style={`animation-delay: ${n.delay}`}></i></span>
+                <div class="pos" style={`transform: translateX(var(--ri)) rotate(${-n.angle}deg)`}>
+                  <div class="keep keep-i">
+                    <div class="node" data-node={n.key}>
+                      <span class="nic"><Icon name={n.icon} size={16} stroke={2} /></span><span class="nl">{n.label}</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            ))}
+          </div>
+          <div class="halo"></div>
+          <div class="halo halo2"></div>
+          <div class="hub"><Mark size={34} /><span>Your assistant</span><small data-hub>Your tools</small></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
