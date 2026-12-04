@@ -7,8 +7,9 @@
  * happens when something goes wrong. The closing line is the approved FAQ line, word
  * for word.
  *
- * "Make it 1950, install included" is an example of how you talk to it, set in a chat
- * bubble. It is not a figure from the engagement.
+ * "My usual rate, materials included" is an example of how you talk to it, set in a chat
+ * bubble. It carries no figure: this section has no Sample data badge. (It read "Make it
+ * 1950, install included" until 4 Dec 2026, which was a number and a trade.)
  *
  * Section 5 replaced the assessment-first "How we find it" (Nov 2026). No timeline
  * anywhere: "a couple of conversations" counts meetings, not days.
@@ -18,7 +19,7 @@ import Icon from "./Icon.astro";
 const rules = [
   { icon: "tag", accent: true, title: "You set every price.", body: "It works out your cost and asks you. It never adds a markup of its own." },
   { icon: "shield", title: "Nothing goes to a customer unless you send it.", body: "Email replies wait as drafts in your inbox. Quotes for texted inquiries come to you ready to forward." },
-  { icon: "help", title: "It asks instead of guessing.", body: "A size that doesn't make sense, an item that isn't on your price list, a receipt it can't place: it stops and checks with you." },
+  { icon: "help", title: "It asks instead of guessing.", body: "A number that doesn't add up, an item that isn't on your price list, a receipt it can't place: it stops and checks with you." },
   { icon: "history", title: "Every step is recorded.", body: "When something looks wrong, you can see what it did, and put it right in one message." },
 ] as const;
 
@@ -37,7 +38,7 @@ const steps = [
         <p class="eyebrow rv">How it works</p>
         <h2 class="h2 rv">It checks with you, and you stay in charge.</h2>
         <p class="body rv2">When it needs a decision, it asks you in a message on your phone, and you answer the way you'd answer a person.</p>
-        <p class="sayit rv2">Make it 1950, install included.</p>
+        <p class="sayit rv2">My usual rate, materials included.</p>
       </div>
       <div class="rules">
         {rules.map((r, i) => (

@@ -9,18 +9,22 @@ import Icon from "./Icon.astro";
 const cards = [
   /* Generic since 1 Dec 2026: "sizes, quantities" read as one trade. */
   { icon: "calc", title: "The doing is the slow part.", body: "Deciding takes a minute. Working out the price, matching the payment and filing the receipt take the rest of the evening." },
-  { icon: "layers", title: "It arrives from everywhere.", body: "Emails, texts, screenshots, a receipt in the truck, a spreadsheet you update by hand. None of it is in one place." },
+  { icon: "layers", title: "It arrives from everywhere.", body: "Emails, texts, screenshots, a receipt in your pocket, a spreadsheet you update by hand. None of it is in one place." },
   { icon: "person", title: "Nobody else can do it.", body: "It needs your prices and your judgement, so it waits until you have time." },
 ] as const;
+/* 4 Dec 2026: the heading moved from "Every job you win brings paperwork with it" to the
+ * success-creates-the-work line, and the lede now says "handled again", so the section
+ * carries the hero's "doing the work twice" without repeating the hero's subhead. */
 ---
 
 <section class="sec rule-top" id="problem">
   <div class="wrap">
     <div class="head2">
-      <h2 class="h2 rv">Every job you win brings paperwork with it.</h2>
+      <h2 class="h2 rv">The busier you get, the more of it lands on you.</h2>
       <p class="body rv2">
-        A customer asks for a price. A supplier sends a bill. A payment lands, or doesn't. In a
-        business your size, the person who sorts it out is usually you.
+        A customer asks for a price. A supplier sends a bill. A payment lands, or doesn't. Each
+        one gets handled, then handled again somewhere else. In a business your size, the
+        person doing it is usually you.
       </p>
     </div>
     <div class="cards3">

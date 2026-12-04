@@ -37,10 +37,11 @@ export const SCENES: Scene[] = [
     mini: "mail",
     head: "New inquiry · email",
     who: "Dana Lee",
-    what: "Could I get a price to retile a 60 sq ft bathroom floor?",
-    bot: "60 sq ft, porcelain, from your price list. Your cost is $1,140.00.",
+    /* Was a bathroom retile until 4 Dec 2026; Fredrick asked for no trade jobs. */
+    what: "Could I get a price for 40 printed welcome packs for our new staff?",
+    bot: "40 packs, from your price list. Your cost is $1,140.00.",
     ask: "What do you want to charge?",
-    reply: "make it 2100, materials included",
+    reply: "make it 2100, delivery included",
     done: "Quote Q-0418 is ready. The reply is waiting in your drafts, for you to send.",
   },
   {
