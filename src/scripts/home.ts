@@ -145,6 +145,12 @@ if (root) {
   root.style.setProperty("--scene", `${SCENE_MS / 1000}s`);
   if (!reduced && tabs.length) playScene(0, true);
 
+  /* ---------- headline comparison (temporary) ---------- */
+  /* ?h=2 shows the second candidate headline. Drop with the markup once one is chosen. */
+  if (new URLSearchParams(location.search).get("h") === "2") {
+    $$("[data-hv]").forEach((el) => (el.hidden = el.dataset.hv !== "2"));
+  }
+
   /* ---------- phone menu ---------- */
 
   const burger = $<HTMLButtonElement>("[data-burger]");
