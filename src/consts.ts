@@ -2,15 +2,11 @@
  * Site-wide constants.
  *
  * BOOKING_URL is the one that matters. Every CTA on every page points here, so it
- * changes in exactly one place. The Cal.com event is configured for 20 minutes, which
- * is the only reason the page is allowed to say "20 minutes" — if that event length
- * ever changes, the copy is making a false claim and has to change with it.
+ * changes in exactly one place. Since 4 Dec 2026 that is the contact form: we no longer
+ * take 20-minute calendar bookings, so no page may promise a call of a set length.
+ * The name is kept so the components that import it did not all have to change.
  */
-export const BOOKING_URL =
-  "https://cal.com/fredrick-arksystems/ark-discovery-call";
-
-/** Cal.com link identifier, for the embed's popup mode. */
-export const BOOKING_CAL_LINK = "fredrick-arksystems/ark-discovery-call";
+export const BOOKING_URL = "/contact";
 
 /**
  * Measurement identifiers.

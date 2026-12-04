@@ -4,8 +4,8 @@
  *
  * Picking a job on the ring changes the button label and the line under it, and focuses
  * the orbit higher up the page too: one shared idea of "your job" across the hero tabs,
- * the job cards, the orbit chips and here. Every button still books the same 20-minute
- * call; the label only tells the reader what to bring.
+ * the job cards, the orbit chips and here. Every button goes to the same contact form
+ * (no calendar bookings since 4 Dec 2026); the label only tells the reader what to send.
  *
  * On tablet and phone the three jobs stack as full-width buttons under the headline.
  *
@@ -35,18 +35,18 @@ const foot = [
 ];
 ---
 
-<section class="final band rule-top" id="book">
+<section class="final band rule-top" id="contact">
   <div class="wrap">
     <div class="finalstage">
       <div class="fring fring-b" aria-hidden="true"></div>
       <div class="fring fring-a" aria-hidden="true"></div>
       <div class="fring fring-c" aria-hidden="true"><span class="orbiter"></span></div>
       <div class="fcenter">
-        <p class="eyebrow rv">Twenty minutes</p>
+        <p class="eyebrow rv">Get in touch</p>
         <h2 class="h2 rv">Pick the work you'd most like to stop doing.</h2>
         <p class="lede rv2" style="text-align: center">
-          Tell us how it works today, and we'll tell you whether a system would do it well and
-          what building it would involve.
+          Tell us how it works today. We'll write back and tell you whether a system would do it
+          well and what building it would involve.
         </p>
         <Cta location="closing"><span data-close-cta>{CLOSE.none.cta}</span></Cta>
         <p class="fbring" aria-live="polite" data-close-bring>{CLOSE.none.bring}</p>
@@ -74,5 +74,5 @@ const foot = [
 </div>
 
 <div class="mbar">
-  <Cta location="mobile-bar">Book 20 minutes</Cta>
+  <Cta location="mobile-bar">Get in touch</Cta>
 </div>

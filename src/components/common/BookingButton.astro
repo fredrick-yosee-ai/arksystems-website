@@ -2,12 +2,10 @@
 /**
  * The one CTA. Every instance points at BOOKING_URL, held in `src/consts.ts`.
  *
- * It renders as a plain `<a href>` — a real link that works with JavaScript disabled,
- * with the script blocked, or if Cal.com is down. The embed script in BaseLayout
- * upgrades it to a popup at runtime by finding `[data-cal-link]`; if that never runs,
- * the link still books the call. The fallback is the markup, not a fallback path.
+ * It renders as a plain `<a href>` to the contact form. Until 4 Dec 2026 it opened a
+ * Cal.com booking popup; calendar booking was dropped and the embed removed with it.
  */
-import { BOOKING_URL, BOOKING_CAL_LINK } from "../../consts";
+import { BOOKING_URL } from "../../consts";
 import type { CtaLocation } from "../../consts";
 
 interface Props {
@@ -33,12 +31,10 @@ const {
 
 <a
   href={BOOKING_URL}
-  data-cal-link={BOOKING_CAL_LINK}
-  data-cal-config='{"layout":"month_view"}'
   data-cta={location}
   class:list={["booking-button", `booking-button--${variant}`, { "booking-button--block": block }, className]}
 >
-  <slot>See it working — book 20 minutes</slot>
+  <slot>Get in touch</slot>
 </a>
 
 <style>

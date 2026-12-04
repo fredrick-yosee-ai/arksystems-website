@@ -1,6 +1,6 @@
 ---
 import BaseLayout from "../layouts/BaseLayout.astro";
-import { SITE, BOOKING_URL } from "../consts";
+import { SITE } from "../consts";
 
 import HeroSection from "../components/sections/workshop/HeroSection.astro";
 import ProblemStatementSection from "../components/sections/workshop/ProblemStatementSection.astro";
@@ -138,11 +138,6 @@ const serviceSchema = {
     name: "Canada",
   },
   url: `${SITE.url}/workshop`,
-  potentialAction: {
-    "@type": "ReserveAction",
-    name: "Book your free 20-minute call",
-    target: BOOKING_URL,
-  },
 };
 ---
 

@@ -10,12 +10,12 @@
  *  3. The phone menu.
  *
  * Everything degrades: without this script the hero shows the Quotes story complete,
- * the orbit shows everything lit, and the close reads "Book 20 minutes".
+ * the orbit shows everything lit, and the close reads "Get in touch".
  * With reduced motion, the demo shows each story complete and never cycles.
  */
 import { SCENES, LIT, HUB, LEGEND, CLOSE, type JobKey, type CloseKey } from "../lib/home-demo";
 
-const SCENE_MS = 11500;
+const SCENE_MS = 8500;
 const root = document.querySelector<HTMLElement>(".ark");
 
 if (root) {
@@ -114,22 +114,22 @@ if (root) {
 
     Object.values(steps).forEach((el) => el && (el.hidden = true));
     if (reply) reply.textContent = "";
-    later(100, () => show(steps.note));
-    later(1000, () => show(steps.bot));
-    later(2400, () => {
+    later(50, () => show(steps.note));
+    later(450, () => show(steps.bot));
+    later(1100, () => {
       show(steps.me);
       if (caret) caret.hidden = false;
       let n = 0;
       const type = () => {
         n += 1;
         if (reply) reply.textContent = s.reply.slice(0, n);
-        if (n < s.reply.length) later(62, type);
+        if (n < s.reply.length) later(30, type);
         else {
           if (caret) caret.hidden = true;
-          later(650, () => show(steps.done));
+          later(300, () => show(steps.done));
         }
       };
-      later(400, type);
+      later(200, type);
     });
     if (autoplay) later(SCENE_MS, () => playScene((current + 1) % SCENES.length, true));
   }

@@ -128,18 +128,18 @@ const hasCurrentChild = (item: (typeof NAV_LINKS)[number]) =>
 
     <div class="header__actions">
       {/*
-        The Book button sits outside the collapsible menu on purpose. Most warm traffic
+        The contact button sits outside the collapsible menu on purpose. Most warm traffic
         arrives on a phone after meeting Fredrick in person, and the previous site hid
         the CTA from exactly that visitor. It stays in the bar at every width.
       */}
       <BookingButton location="nav" class="header__cta">
         {/*
-          Two labels, one link. The approved mobile mockup shortens this to "Book 20 min"
+          Two labels, one link. The short label is "Contact"
           so the button and the menu toggle both fit in a 375px bar. `display: none`
           keeps the hidden one out of the accessibility tree, so it is never read twice.
         */}
-        <span class="header__cta-long">Book 20 minutes</span>
-        <span class="header__cta-short">Book 20 min</span>
+        <span class="header__cta-long">Get in touch</span>
+        <span class="header__cta-short">Contact</span>
       </BookingButton>
 
       <button

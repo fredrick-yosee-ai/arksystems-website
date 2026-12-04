@@ -8,7 +8,7 @@
  * the styles are src/styles/redesign.css, scoped under .ark, imported only here.
  *
  * The page brings its own header and footer (BaseLayout `chrome={false}`). Head, consent
- * and the Cal.com embed still come from the layout, so analytics and booking behave
+ * still come from the layout, so analytics behaves
  * exactly as on every other page.
  *
  * Order, and why:
@@ -23,14 +23,14 @@
 
  * Restructured 1 Dec 2026 on Fredrick's read of the first build: problems first, then
  * what's built as evidence, so the firm does not read as three products.
- *   Before you book    the objections, data first
- *   Close              pick a job, book
+ *   Before you write   the objections, data first
+ *   Close              pick a job, get in touch
  *
  * Schema: Organization and Service. No LocalBusiness (needs a street address), no
  * FAQPage (Google stopped showing FAQ rich results in May 2026).
  */
 import BaseLayout from "../layouts/BaseLayout.astro";
-import { SITE, BOOKING_URL } from "../consts";
+import { SITE } from "../consts";
 import "@fontsource-variable/geist";
 import "@fontsource-variable/geist-mono";
 import "../styles/redesign.css";
@@ -68,14 +68,13 @@ const serviceSchema = {
   provider: { "@type": "Organization", name: SITE.name, url: SITE.url },
   areaServed: { "@type": "AdministrativeArea", name: "Canada" },
   url: `${SITE.url}/`,
-  potentialAction: { "@type": "ReserveAction", name: "Book 20 minutes", target: BOOKING_URL },
 };
 ---
 
 <BaseLayout
   title={SITE.name}
   titleOverride="Quotes, Bookkeeping and Payments | ArkSystems Vancouver"
-  description="We build an assistant that handles your quotes, bookkeeping and payments in one chat on your phone. You set every price and send every quote. Book 20 minutes."
+  description="We build systems that handle the routine work in your business, around the tools you already use. You stay in charge of every decision. Get in touch."
   chrome={false}
 >
   <Fragment slot="head">

@@ -122,11 +122,11 @@ export const LEGEND: Record<JobKey | "none", { a: string; b: string; c: string }
   },
 };
 
-/* The close: the booking button's label and the line under it, per pick. */
+/* The close: the contact button's label and the line under it, per pick. */
 export const CLOSE: Record<CloseKey | "none", { cta: string; bring: string }> = {
-  none: { cta: "Book 20 minutes", bring: "Pick one on the ring, or just book." },
-  q: { cta: "Book 20 minutes about quotes", bring: "Bring a recent inquiry, and tell us how you price it." },
-  b: { cta: "Book 20 minutes about bookkeeping", bring: "Tell us how bills and receipts reach you now." },
-  p: { cta: "Book 20 minutes about payments", bring: "Tell us how customers pay you, and how you keep track." },
-  x: { cta: "Book 20 minutes", bring: "Tell us where your time goes. Most of what we build starts there." },
+  none: { cta: "Get in touch", bring: "Pick one on the ring, or just write to us." },
+  q: { cta: "Ask us about quotes", bring: "Tell us how inquiries reach you, and how you price a job." },
+  b: { cta: "Ask us about bookkeeping", bring: "Tell us how bills and receipts reach you now." },
+  p: { cta: "Ask us about payments", bring: "Tell us how customers pay you, and how you keep track." },
+  x: { cta: "Get in touch", bring: "Tell us where your time goes. Most of what we build starts there." },
 };

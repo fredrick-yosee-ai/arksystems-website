@@ -3,10 +3,10 @@
  * The redesigned homepage's own header. The other pages keep layout/SiteHeader until
  * they are redesigned too; that is what BaseLayout's `chrome={false}` is for.
  *
- * The Book button stays visible at every width. Most warm traffic arrives on a phone
- * after meeting Fredrick, and hiding the call from exactly that reader was a defect in
- * the old site. On a phone its label shortens to "Book a call" so it fits beside the
- * menu button.
+ * The contact button stays visible at every width. Most warm traffic arrives on a phone
+ * after meeting Fredrick, and hiding the way in from exactly that reader was a defect in
+ * the old site. It goes to /contact, so the nav carries no separate Contact link. On a
+ * phone its label shortens to "Contact" so it fits beside the menu button.
  */
 import Cta from "./Cta.astro";
 import Mark from "./Mark.astro";
@@ -16,7 +16,6 @@ const links = [
   { label: "How it works", href: "#how" },
   { label: "The workshop", href: "/workshop" },
   { label: "About", href: "/about" },
-  { label: "Contact", href: "/contact" },
 ];
 ---
 
@@ -30,7 +29,7 @@ const links = [
   </nav>
   <div class="navend">
     <Cta location="nav" size="sm" arrow={false}>
-      <span class="full">Book 20 minutes</span><span class="short">Book a call</span>
+      <span class="full">Get in touch</span><span class="short">Contact</span>
     </Cta>
     <button
       type="button"

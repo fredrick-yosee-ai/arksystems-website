@@ -1,6 +1,6 @@
 ---
 import BaseLayout from "../layouts/BaseLayout.astro";
-import { SITE, BOOKING_URL } from "../consts";
+import { SITE } from "../consts";
 
 import HeroSection from "../components/sections/accounting/HeroSection.astro";
 import ProblemSection from "../components/sections/accounting/ProblemSection.astro";
@@ -100,11 +100,6 @@ const serviceSchema = {
     name: "Accounting and bookkeeping firms",
   },
   url: `${SITE.url}/accounting`,
-  potentialAction: {
-    "@type": "ReserveAction",
-    name: "Book 20 minutes",
-    target: BOOKING_URL,
-  },
 };
 ---
 
