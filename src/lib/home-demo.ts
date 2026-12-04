@@ -125,10 +125,10 @@ export const STORIES: Record<JobKey, FlowStory> = {
     label: "Payments",
     from: "pay",
     to: ["files"],
-    ask: "Which job is this payment for?",
-    reply: "The bathroom job.",
+    ask: "This matches two open invoices. Which one?",
+    reply: "The older one.",
     n1: "A payment lands in your account.",
-    n2: "It matches the payment to the job, and asks only when it can’t tell.",
+    n2: "It matches the payment to the right invoice, and asks only when it can’t tell.",
     n3: "Your sheet shows who has paid, and who still owes you.",
   },
 };

@@ -604,15 +604,21 @@
   .foot { flex-direction: column; align-items: flex-start; gap: 16px; }
   /* The flow runs top to bottom on a phone, labels shown: 1 above, 2 beside the centre,
    * 3 below. The script redraws the lines as vertical curves to match. */
-  .flow { grid-template-columns: minmax(0, 1fr); gap: 40px; }
   .fz-in .fnodes { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
   /* Centred on a phone (Fredrick, 4 Dec): every zone label, the centre-and-You pair and
    * the outcomes sit on the page's centre line. */
   .fzl, .fyou .fzl, .fz-out .fzl { justify-content: center; }
   .fz-out .fnodes { align-items: center; }
   .fnode { font-size: 13.5px; padding-right: 12px; }
-  /* The centre circle sits on the page's centre line, with You stacked beneath it. */
-  .fz-mid { flex-direction: column; justify-content: center; align-items: center; gap: 30px; }
+  /* The centre circle sits on the page's centre line. Under it, 2 (You) on the left and
+   * 3 (the outcomes) on the right (Fredrick, 4 Dec). display: contents lifts the circle
+   * and You out of their wrapper so the grid can place them separately. */
+  .flow { grid-template-columns: repeat(2, minmax(0, 1fr)); grid-template-areas: "in in" "hub hub" "you out"; column-gap: 14px; row-gap: 36px; }
+  .fz-in { grid-area: in; }
+  .fz-mid { display: contents; }
+  .fhubwrap { grid-area: hub; justify-self: center; }
+  .fyou { grid-area: you; position: relative; z-index: 2; align-self: start; }
+  .fz-out { grid-area: out; align-self: start; }
   .fhubwrap { order: -1; width: 112px; height: 112px; flex: none; }
   .fhub { width: 100px; height: 100px; font-size: 12.5px; gap: 5px; }
   .xring1 { width: 140px; height: 140px; margin: -70px 0 0 -70px; }
@@ -621,7 +627,7 @@
    * right-hand column cut diagonally across the others. */
   .flow-lines path:not(.is-on) { opacity: 0; }
   .fyou { align-items: center; flex: 0 1 auto; min-width: 0; }
-  .fbub { max-width: 280px; text-align: center; }
+  .fbub { max-width: 100%; text-align: center; }
   .fnarr li { font-size: 15px; }
 }
 
