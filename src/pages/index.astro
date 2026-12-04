@@ -12,11 +12,11 @@
  * exactly as on every other page.
  *
  * Order, and why:
- *   Hero               the problem: routine work, with a live demo across four stories
+ *   Hero               the hook: doing the work twice, with a live demo across four stories
+ *   How it connects    the flow: comes in, asks you, gets done (moved up 4 Dec 2026)
  *   The problem        recognition, no CTA. Blames the work, not the owner
  *   Where the time goes  eight problems we start from: the capability layer
  *   Already built      the three running systems and the client, as proof
- *   How it connects    the orbit: it works with the tools you already have
  *   How it works       the rules, as mechanism. Human-in-the-loop is the lever
  *   How we work        a couple of conversations, then we build
  *   Who you're with    the founder, immediately before the objections
@@ -95,10 +95,13 @@ const serviceSchema = {
     <div class="wrap">
       <HomeHero />
     </div>
+    {/* How it connects moved up to sit straight under the hero (Fredrick, 4 Dec 2026):
+        the flow is the clearest picture of what we do, so it comes second. Bands were
+        re-alternated with it: connect, where, how and proof tinted; the rest plain. */}
+    <HomeConnect />
     <HomeProblem />
     <HomeWhere />
     <HomeJobs />
-    <HomeConnect />
     <HomeHow />
     <HomeProof />
     <HomeFaq />
