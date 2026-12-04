@@ -68,8 +68,9 @@ export const SITE = {
  * The homepage set changed with the December 2026 redesign: `where` and `proof` named
  * sections ("Where AI actually pays", "One we built") that no longer exist, so they are
  * gone. `problems` is the button under "Where the time goes" (it was `jobs`, under
- * the three job cards, until those were reframed as proof on 1 Dec 2026), and
- * `mobile-bar` is the booking bar pinned to the bottom of the screen on a phone. Old GA4 data under the retired
+ * the three job cards, until those were reframed as proof on 1 Dec 2026). `mobile-bar`,
+ * a button pinned to the bottom of the phone screen, was removed on 4 Dec 2026: it took
+ * about 75px of every screen and repeated the header's Contact button. Old GA4 data under the retired
  * labels stays where it is; the values simply stop appearing.
  */
 export type CtaLocation =
@@ -77,7 +78,6 @@ export type CtaLocation =
   | "problems"
   | "closing"
   | "nav"
-  | "mobile-bar"
   /* /accounting. Prefixed so the two pages' CTAs never merge into one number — the
    * whole reason for naming them is to learn which block converts, and "hero" meaning
    * two different heroes would destroy that.

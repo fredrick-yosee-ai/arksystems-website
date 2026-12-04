@@ -44,8 +44,8 @@
   color: var(--ink2);
   -webkit-font-smoothing: antialiased;
   position: relative;
-  /* clip, not hidden: hidden makes .ark a scroll container and breaks the sticky
-   * booking bar on phones. */
+  /* clip, not hidden: hidden would make .ark a scroll container, which breaks any
+   * position: sticky inside it. */
   overflow-x: clip;
 }
 
@@ -115,7 +115,14 @@
 
 /* ---------- header ---------- */
 
-.nav { display: flex; align-items: center; justify-content: space-between; gap: 24px; height: 80px; }
+.topbar {
+  position: sticky; top: 0; z-index: 40;
+  background: rgba(245, 246, 240, .86); -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px);
+  border-bottom: 1px solid var(--line);
+}
+/* Anchor jumps land below the pinned header, not under it. */
+.ark [id] { scroll-margin-top: 84px; }
+.nav { display: flex; align-items: center; justify-content: space-between; gap: 24px; height: 72px; }
 .brand { display: flex; align-items: center; gap: 10px; font-weight: 650; font-size: 18px; letter-spacing: -.02em; color: var(--ink); }
 .navlinks { display: flex; gap: 32px; font-size: 14px; color: var(--ink2); }
 .navlinks a { transition: color .2s; }
@@ -396,7 +403,6 @@
 .foot { display: flex; justify-content: space-between; align-items: center; gap: 20px; flex-wrap: wrap; padding: 28px 0 36px; border-top: 1px solid var(--line); font-size: 13px; color: var(--ink3); }
 .footlinks { display: flex; gap: 22px; flex-wrap: wrap; }
 .footlinks a:hover { color: var(--ink); }
-.mbar { display: none; }
 
 /* ---------- scroll-driven reveals (progressive: no support, no animation) ---------- */
 
@@ -445,7 +451,8 @@
 
 @media (max-width: 640px) {
   .wrap { padding: 0 20px; }
-  .nav { height: 68px; }
+  .nav { height: 60px; }
+  .nav .btn-sm { padding-block: 9px; }
   .brand { font-size: 16px; }
   .full { display: none; }
   .short { display: inline; }
@@ -525,12 +532,6 @@
   .final { padding: 104px 0 64px; }
   .fcenter .h2 { font-size: 34px; }
   .foot { flex-direction: column; align-items: flex-start; gap: 16px; }
-  .mbar {
-    display: block; position: sticky; bottom: 0; z-index: 30;
-    padding: 12px 20px calc(12px + env(safe-area-inset-bottom, 0px));
-    background: rgba(245, 246, 240, .88); -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px); border-top: 1px solid var(--line);
-  }
-  .mbar .btn { width: 100%; }
 }
 
 @media (prefers-reduced-motion: reduce) {

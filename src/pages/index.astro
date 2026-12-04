@@ -86,8 +86,13 @@ const serviceSchema = {
     <div class="gridbg" aria-hidden="true"></div>
     <div class="orb" aria-hidden="true"></div>
 
+    {/* The header is pinned at the top, Punchcard-style, so Contact is one tap away at any
+        scroll depth. It replaced the floating bottom bar on 4 Dec 2026, which took more of
+        the screen and repeated the same button. */}
+    <div class="topbar">
+      <div class="wrap"><HomeHeader /></div>
+    </div>
     <div class="wrap">
-      <HomeHeader />
       <HomeHero />
     </div>
     <HomeProblem />
