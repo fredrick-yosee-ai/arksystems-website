@@ -611,7 +611,8 @@
   .fzl, .fyou .fzl, .fz-out .fzl { justify-content: center; }
   .fz-out .fnodes { align-items: center; }
   .fnode { font-size: 13.5px; padding-right: 12px; }
-  .fz-mid { flex-direction: row; justify-content: center; align-items: center; gap: 18px; }
+  /* The centre circle sits on the page's centre line, with You stacked beneath it. */
+  .fz-mid { flex-direction: column; justify-content: center; align-items: center; gap: 30px; }
   .fhubwrap { order: -1; width: 112px; height: 112px; flex: none; }
   .fhub { width: 100px; height: 100px; font-size: 12.5px; gap: 5px; }
   .xring1 { width: 140px; height: 140px; margin: -70px 0 0 -70px; }
@@ -620,7 +621,7 @@
    * right-hand column cut diagonally across the others. */
   .flow-lines path:not(.is-on) { opacity: 0; }
   .fyou { align-items: center; flex: 0 1 auto; min-width: 0; }
-  .fbub { max-width: 100%; text-align: center; }
+  .fbub { max-width: 280px; text-align: center; }
   .fnarr li { font-size: 15px; }
 }
 
