@@ -39,9 +39,12 @@ export const SCENES: Scene[] = [
     who: "Dana Lee",
     /* Was a bathroom retile until 4 Dec 2026; Fredrick asked for no trade jobs. */
     what: "Could I get a price for 40 printed welcome packs for our new staff?",
-    bot: "40 packs, from your price list. Your cost is $1,140.00.",
-    ask: "What do you want to charge?",
-    reply: "make it 2100, delivery included",
+    /* 4 Dec 2026: the quote is priced from the business's own list and margins. The owner
+     * is asked only about an exception, never "what do you want to charge?" (that was the
+     * first client's habit, not the product). */
+    bot: "40 packs, priced from your list with your usual margin: $2,100.00.",
+    ask: "They need it by Friday. Add your rush fee?",
+    reply: "yes, add it",
     done: "Quote Q-0418 is ready. The reply is waiting in your drafts, for you to send.",
   },
   {
@@ -106,10 +109,10 @@ export const STORIES: Record<JobKey, FlowStory> = {
     label: "Quotes",
     from: "inbox",
     to: ["drafts", "files"],
-    ask: "What do you want to charge?",
-    reply: "My usual rate, materials included.",
+    ask: "They need it by Friday. Add your rush fee?",
+    reply: "Yes, add it.",
     n1: "A customer emails asking for a price.",
-    n2: "It works out your cost from your own price list, and asks you what to charge.",
+    n2: "It prices the quote from your price list and margins, and asks only when something falls outside your rules.",
     n3: "The quote is filed, and the reply waits in your drafts for you to send.",
   },
   b: {

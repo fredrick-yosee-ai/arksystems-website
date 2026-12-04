@@ -8,7 +8,9 @@ local organic factor and #2 AI-visibility factor.
 **Why this page first:** the one delivered engagement *is* a quoting engagement, so this is the
 page that can carry real proof. It also absorbs inquiry handling and follow-up for now.
 **Sources:** the EC Blinds project folder in Drive, `docs/REBUILD-HANDOFF.md`, the research
-report. Every step on this page is something that system does.
+report. Every step describes what we build. One difference from the first client's system:
+there the owner sets a price on every quote by choice; the page describes the general case,
+priced automatically from the business's own list and margins (Fredrick, 4 Dec 2026).
 
 **How to read this file:** blockquoted text is page copy, verbatim. **Bold labels** name
 elements. **Build note:** lines never appear on the page.
@@ -33,8 +35,8 @@ elements. **Build note:** lines never appear on the page.
 **Title tag** (52 chars)
 > Automate Quotes and Inquiries | ArkSystems Vancouver
 
-**Meta description** (150 chars)
-> Inquiries read, your cost worked out from your own price list, and the quote drafted for you to send. You set every price. Built around your tools.
+**Meta description** (151 chars)
+> Quotes you don't have to prepare. Every inquiry priced from your own price list and margins, and ready for you to send. Built around the tools you use.
 
 **Target queries**
 
@@ -61,10 +63,10 @@ in running text; the homepage diagram calls the centre "Your system", and both a
 > Quotes and inquiries
 
 **H1**
-> Quote every inquiry without working it out twice.
+> Quotes you don't have to prepare.
 
 **Subhead**
-> An inquiry comes in. The assistant reads it, works out your cost from your own price list, and asks you one thing: what do you want to charge? You answer in your own words. It writes the quote, files it, and has it ready for you to send.
+> When an inquiry comes in, the quote is prepared for you: priced from your own price list and the margins you've set, written the way you write it, and waiting for you to send. It checks with you only when something falls outside your rules.
 
 **CTA**
 > Get in touch
@@ -72,9 +74,11 @@ in running text; the homepage diagram calls the centre "Your system", and both a
 **Line under CTA**
 > Tell us how you quote now. We'll show you how it runs in a business that already uses it.
 
-**Build note — H1 alternatives considered:** "Price it once. Send the quote when you're ready."
-and "Your price, your quote, without the arithmetic." The chosen line keeps the homepage's hook,
-names the job in the first word, and is eight words.
+**Build note — the H1 is Fredrick's (4 Dec 2026).** The feeling is that the quote gets prepared
+for you; you never sit down to make it. Pricing is automatic, from the business's own price list
+and configured margins. **Do not bring back "what do you want to charge?"** anywhere on the page:
+that was the first client's habit (he sets a price on every quote), not how the product works.
+The owner is asked only about exceptions.
 
 **Build note:** the hero carries **no figures**. The worked example with numbers is the panel in
 section 3, which carries the badge.
@@ -91,14 +95,14 @@ section 3, which carries the badge.
 
 **Three blocks**
 
-> **A quote is the first thing a customer sees from you.** You set every price on it, because the price depends on things only you know: the customer, the work, the distance, whether you want the job.
+> **A quote is the first thing a customer sees from you.** So it's priced the way you'd price it: from your price list, with your margins, your minimums and your extras, every time.
 
-> **The slow part is the arithmetic.** The details arrive in an email, a text or a screenshot, in whatever form the customer used. Working out the cost takes longer than deciding the price.
+> **The slow part is putting it together.** The details arrive in an email, a text or a screenshot, in whatever form the customer used. Turning that into a priced, tidy quote takes longer than it should.
 
 > **The quote looks the way you want it.** One total or line by line, extras in or out, your payment terms, your wording. The details you need to do the work stay with you, and the customer only sees what you choose to show.
 
-**Build note — the first block is the page's core rule:** the system works out cost and asks,
-and **never invents a markup**. Do not let an edit turn this into "it prices your quotes".
+**Build note — the first block is the page's core rule:** prices come from the business's own
+list and margins, and the system **never makes up a price of its own**.
 
 **Build note — the third block stays generic on purpose.** What the client keeps off the
 customer's copy, and why, is the client's trade knowledge. Describe the capability only.
@@ -118,11 +122,11 @@ customer's copy, and why, is the client's trade knowledge. Describe the capabili
 **Step 1 — The inquiry comes in**
 > Emails are picked up as they arrive, and the assistant tells you. For a call or a text, send it the details yourself, typed or as a screenshot.
 
-**Step 2 — It works out your cost**
-> From your price list, with your own rules for rounding and minimums. If something isn't on your list, it asks you for the price, and adds your answer to the list.
+**Step 2 — It prices the quote**
+> From your price list, with your margins and your own rules for rounding, minimums and extras. The quote is written the way you write yours.
 
-**Step 3 — You set the price**
-> Tell it the way you'd tell a person: a rate, an amount on top of your cost, or a final total. "My usual rate, materials included."
+**Step 3 — It checks with you when something doesn't fit**
+> An item that isn't on your list, a rush request, an order bigger than usual: it asks you, the way you'd ask a colleague. "They need it by Friday. Add your rush fee?" Anything it learns from your answer goes into your price list, where you can see it.
 
 **Step 4 — It's ready to send**
 > For an email, a reply waits in your drafts, in the same thread, with the quote attached. For a text, you get the quote and a message ready to copy. The quote is also filed in that customer's folder.
@@ -140,9 +144,9 @@ illustrating anything.
 
 **Build note — mobile order.** Head, panel, steps. On a phone the demonstration comes first.
 
-**Build note — step 2's last clause.** "Adds your answer to the list" is precise: the price is
-written to the list where the owner can see and change it. Do not rewrite it as "it learns your
-prices", and do not explain the mechanism.
+**Build note — step 3's last sentence.** An answer is written to the price list where the owner
+can see and change it. Do not rewrite it as "it learns your prices", and do not explain the
+mechanism.
 
 **Build note — step 3's example carries no figure**, because only the panel carries the badge.
 
@@ -158,7 +162,7 @@ prices", and do not explain the mechanism.
 
 **Five blocks**
 
-> **You set every price.** It works out your cost and asks. It never adds a markup of its own.
+> **Prices follow your rules.** Your price list, your margins, your minimums. It never makes up a price of its own, and you can change any price before you send.
 
 > **Nothing reaches a customer unless you send it.** Email replies wait as drafts. Texted quotes come to you to forward. There is no setting that sends a quote for you.
 
@@ -226,7 +230,7 @@ receipts" and "spread through the day").
 
 > You get several inquiries a week, by email or text.
 
-> Working out the numbers takes you longer than deciding the price.
+> Putting quotes together takes time you'd rather spend on the work.
 
 **It's probably not worth it when**
 
@@ -253,6 +257,9 @@ receipts" and "spread through the day").
 
 **My customers call and text more than they email.**
 > Send the details to the assistant yourself, typed or as a screenshot. From there it works the same way, and you get the quote back with a message ready to forward.
+
+**Can I still change the price?**
+> Yes. Tell it in plain words before you send, and it updates the quote. If you change your margins or your price list, every quote after that follows the new numbers.
 
 **What if I need to change a quote?**
 > Tell it, in plain words. Before you've sent it, it fixes the same quote. After you've sent it, it makes a new version and keeps the first one, so you always have what the customer saw.
@@ -320,8 +327,10 @@ Sections 2, 4, 6 and 7 carry none.
 
 ## Claims
 
-**Allowed:** the five steps and five rules, each a real behaviour of the EC Blinds system; the
-four approved figures in §5, as written; sample figures inside the badged panel only.
+**Allowed:** the five steps and five rules, as descriptions of what we build (automatic pricing
+from the business's own list and margins is the general case; the first client chooses to set a
+price on every quote); the four approved figures in §5, as written; sample figures inside the
+badged panel only.
 
 **Never claimed:** hours saved, response-time effects, win rates, accuracy, any figure not in the
 approved five, client name, owner quotes, delivery timelines, prices, partnership with or
@@ -337,4 +346,8 @@ the whole operation; the platform follows the client ("your own account"); data 
 for every build; never claim "no new app".
 
 **4 Dec 2026:** no calendar bookings, every CTA goes to the contact form; no trade-specific
-wording outside the proof; `/payment-tracking` keeps its name.
+wording outside the proof; `/payment-tracking` keeps its name. **H1 "Quotes you don't have to
+prepare."** **Quotes are priced automatically from the business's own price list and configured
+margins; the owner is asked only about exceptions.** The first client sets a price on every
+quote, but that is his use case, not the product, so "what do you want to charge?" is gone from
+this page and from the homepage. **Still true:** nothing is sent without the owner.
