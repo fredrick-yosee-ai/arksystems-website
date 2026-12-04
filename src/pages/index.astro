@@ -52,7 +52,7 @@ const organizationSchema = {
   name: SITE.name,
   url: SITE.url,
   description:
-    "We build an assistant that handles a small business's quotes, bookkeeping and payment tracking in one chat on the owner's phone, then stay on to run it with them.",
+    "We build systems for owner-run companies that handle repeated office work around the tools the business already uses, then stay on to run them with the owner, who makes every decision.",
   areaServed: { "@type": "AdministrativeArea", name: "Canada" },
   /* sameAs: add the LinkedIn company page when it exists. A guessed URL is a claim about
    * identity, so none is written here. */
@@ -61,10 +61,10 @@ const organizationSchema = {
 const serviceSchema = {
   "@context": "https://schema.org",
   "@type": "Service",
-  name: "Quotes, bookkeeping and payment tracking for small businesses",
+  name: "Business systems for owner-run companies",
   serviceType: "Business process automation",
   description:
-    "An assistant built around the business's own tools: it reads inquiries and works out quotes for the owner to send, files receipts and supplier bills, and matches payments to jobs. The owner sets every price and sends every quote.",
+    "Systems built around a business's own tools that handle work done more than once: inquiries and quotes, receipts and bills, payments and follow-ups. The owner approves every decision.",
   provider: { "@type": "Organization", name: SITE.name, url: SITE.url },
   areaServed: { "@type": "AdministrativeArea", name: "Canada" },
   url: `${SITE.url}/`,
@@ -73,8 +73,8 @@ const serviceSchema = {
 
 <BaseLayout
   title={SITE.name}
-  titleOverride="Quotes, Bookkeeping and Payments | ArkSystems Vancouver"
-  description="We build systems that handle the routine work in your business, around the tools you already use. You stay in charge of every decision. Get in touch."
+  titleOverride="Business Systems for Owner-Run Companies | ArkSystems Vancouver"
+  description="Run your business without doing the work twice. We build systems around the tools you already use, and you still make every decision. Get in touch."
   chrome={false}
 >
   <Fragment slot="head">
