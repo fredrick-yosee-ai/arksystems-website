@@ -360,7 +360,11 @@
 .fnode-you .nic { background: var(--amber); color: var(--on-amber); }
 .fnode.is-live { border-color: var(--amber); box-shadow: 0 0 0 5px rgba(245, 165, 36, .16), 0 16px 30px -16px rgba(30, 40, 25, .45); transform: scale(1.04); }
 .fnode.is-done .nic { background: var(--brand); color: #fff; }
-.flow.is-focused .fnode:not(.is-on) { opacity: .3; filter: grayscale(1); }
+/* Dim the contents, never the box: a see-through box lets the lines behind it show
+ * through, which read as lines running across the labels (seen on a phone, 4 Dec). */
+.flow.is-focused .fnode:not(.is-on) { box-shadow: none; }
+.flow.is-focused .fnode:not(.is-on) > * { opacity: .32; filter: grayscale(1); }
+.flow-lines path.is-off { opacity: 0; }
 .fz-mid { display: flex; flex-direction: column; align-items: center; gap: 30px; }
 .fyou { display: flex; flex-direction: column; align-items: center; }
 .fyou .fzl { justify-content: center; }
@@ -607,8 +611,12 @@
   .fz-mid { flex-direction: row; justify-content: space-between; align-items: center; gap: 14px; }
   .fhubwrap { order: -1; width: 112px; height: 112px; flex: none; }
   .fhub { width: 100px; height: 100px; font-size: 12.5px; gap: 5px; }
-  .xring1 { width: 150px; height: 150px; margin: -75px 0 0 -75px; }
-  .xring2 { width: 200px; height: 200px; margin: -100px 0 0 -100px; }
+  .fhubwrap { margin-left: 14px; }
+  .xring1 { width: 140px; height: 140px; margin: -70px 0 0 -70px; }
+  .xring2 { width: 168px; height: 168px; margin: -84px 0 0 -84px; }
+  /* On a phone only the line in use is drawn. With all eight showing, the ones from the
+   * right-hand column cut diagonally across the others. */
+  .flow-lines path:not(.is-on) { opacity: 0; }
   .fyou { align-items: flex-end; flex: 1 1 auto; min-width: 0; }
   .fyou .fzl { justify-content: flex-end; }
   .fbub { max-width: 100%; text-align: left; }

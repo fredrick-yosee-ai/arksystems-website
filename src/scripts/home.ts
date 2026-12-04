@@ -190,6 +190,7 @@ if (root) {
         const p = document.createElementNS(NS, "path");
         p.setAttribute("d", n.closest(".fz-out") ? curve(h, c) : curve(c, h));
         if (on.has(k)) p.classList.add("is-on");
+        if (focusKey && !LIT[focusKey].includes(k)) p.classList.add("is-off");
         svg!.appendChild(p);
         paths.set(k, p);
       });
@@ -311,6 +312,8 @@ if (root) {
 
     root.addEventListener("ark:focus", (e) => {
       focusKey = (e as CustomEvent<JobKey | null>).detail;
+      /* Lines to nodes the picked job doesn't use are hidden, not just faded. */
+      draw();
       if (reduced) setNarr(focusKey ?? "q", 0);
       else if (visible) play();
     });
