@@ -84,42 +84,60 @@ export const SCENES: Scene[] = [
   },
 ];
 
-/* Which orbit nodes each built job uses. The orbit lights these and dims the rest. */
-export const LIT: Record<JobKey, readonly string[]> = {
-  q: ["inbox", "texts", "you", "drafts", "files"],
-  b: ["inbox", "receipts", "you", "files", "accountant"],
-  p: ["inbox", "pay", "you", "files"],
-};
-
-export const HUB: Record<JobKey | "none", string> = {
-  none: "Your tools",
-  q: "Quotes",
-  b: "Bookkeeping",
-  p: "Payments",
-};
-
-/* The three lines beside the orbit, per job. */
-export const LEGEND: Record<JobKey | "none", { a: string; b: string; c: string }> = {
-  none: {
-    a: "Inquiries, bills, receipts, payments and messages, as they arrive.",
-    b: "Your prices, and anything it isn't sure of. You answer in a line.",
-    c: "The routine part, done and recorded in your own accounts.",
-  },
+/*
+ * "How it connects" — one story per built job, played through the three zones:
+ * ① comes in, ② asks you, ③ gets done. `from` and `to` are node keys in
+ * HomeConnect.astro. The diagram carries no badge, so no story may carry a name, an
+ * amount or any figure: the replies are words, never numbers.
+ */
+export interface FlowStory {
+  label: string;
+  from: string;
+  to: readonly string[];
+  ask: string;
+  reply: string;
+  n1: string;
+  n2: string;
+  n3: string;
+}
+export const STORIES: Record<JobKey, FlowStory> = {
   q: {
-    a: "An inquiry by email, or the details you forward from a text.",
-    b: "What you want to charge. You answer in a line.",
-    c: "The quote filed in the customer’s folder, and the reply waiting in your drafts for you to send.",
+    label: "Quotes",
+    from: "inbox",
+    to: ["drafts", "files"],
+    ask: "What do you want to charge?",
+    reply: "My usual rate, materials included.",
+    n1: "A customer emails asking for a price.",
+    n2: "It works out your cost from your own price list, and asks you what to charge.",
+    n3: "The quote is filed, and the reply waits in your drafts for you to send.",
   },
   b: {
-    a: "Supplier bills in your inbox, and a photo of each paper receipt.",
-    b: "Only when the category isn’t clear.",
-    c: "Filed by month with the original attached, ready for your accountant.",
+    label: "Bookkeeping",
+    from: "receipts",
+    to: ["files", "accountant"],
+    ask: "Supplies or equipment?",
+    reply: "Supplies.",
+    n1: "A supplier bill arrives, or you snap a paper receipt.",
+    n2: "If your rules don’t say where it belongs, it asks you.",
+    n3: "Filed in your sheet with the original attached, ready for your accountant.",
   },
   p: {
-    a: "E-transfer notices from your email. Cash and cheques, you tell it.",
-    b: "When a payment could belong to more than one job.",
-    c: "Every payment on its job, and one message each morning on who still owes you.",
+    label: "Payments",
+    from: "pay",
+    to: ["files"],
+    ask: "Which job is this payment for?",
+    reply: "The bathroom job.",
+    n1: "A payment lands in your account.",
+    n2: "It matches the payment to the job, and asks only when it can’t tell.",
+    n3: "Your sheet shows who has paid, and who still owes you.",
   },
+};
+
+/* Which nodes each job uses: lit while that job is picked, the rest dimmed. */
+export const LIT: Record<JobKey, readonly string[]> = {
+  q: ["inbox", "you", "drafts", "files"],
+  b: ["receipts", "you", "files", "accountant"],
+  p: ["pay", "you", "files"],
 };
 
 /* The close: the contact button's label and the line under it, per pick. */

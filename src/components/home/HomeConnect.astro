@@ -1,41 +1,42 @@
 ---
 /*
- * How it connects — the orbit. Added in the December 2026 redesign; not in the approved
- * copy file, so its copy is Fredrick's to approve.
+ * How it connects. Rebuilt 4 Dec 2026 as a flow, replacing the orbit.
  *
- * Inner ring: what comes in, with amber sparks running inward along the spokes.
- * Outer ring, turning the other way: where the work ends up. Labels stay upright.
+ * Why: Fredrick found the orbit good to look at but unclear. It drew a loop (two rings
+ * turning opposite ways) for something that is a sequence, its rings carried meanings
+ * nothing on the page named, the explanation sat in a list beside it, and on a phone the
+ * labels were hidden. The section has one thing to say: something comes in, it asks
+ * you, it gets done. So the drawing now IS that sentence, in three numbered zones.
  *
- * It is the honest version of the system, and must stay that way: "Drafts, waiting for
- * you" — nothing goes to a customer on its own.
+ * Layout is ordinary CSS grid: three columns on desktop, three rows on a phone. The
+ * connecting lines are drawn by scripts/home.ts from where the nodes actually sit, so
+ * they follow whatever the layout does. One item at a time travels the lines: in from
+ * zone 1, up to you for one question and your answer, out to zone 3. The caption under
+ * the drawing narrates each step. The rings behind the centre still turn slowly: that
+ * is atmosphere, kept because Fredrick liked it, and it carries no meaning.
  *
- * FOCUS. Picking a job (here, on a job card, a hero tab or a close node) lights the nodes
- * that job uses and dims the rest; the hub and the three lines change with it.
- * scripts/home.ts does it; the mapping is LIT in lib/home-demo.ts.
+ * Without JavaScript the zones, labels and the first story's caption still read.
+ * With reduced motion nothing travels; the caption shows all three steps at once.
  *
- * Relabelled 1 Dec 2026 around the reader's tools, not around one build, and the heading
- * no longer says "one chat", which read as "we build a chat app".
- *
- * On a phone the orbit is redrawn at phone size with icon-only nodes, not shrunk. Shrunk,
- * the labels would land near 8px, which is not illustrating anything.
+ * Stories live in STORIES in lib/home-demo.ts. No badge here, so no names or figures.
  */
 import Icon from "./Icon.astro";
 import Mark from "./Mark.astro";
-import { LEGEND } from "../../lib/home-demo";
+import { STORIES } from "../../lib/home-demo";
 
-const outer = [
-  { key: "you", label: "You, on your phone", icon: "phone", angle: -90, accent: true },
-  { key: "files", label: "Your files and sheets", icon: "sheet", angle: 0 },
-  { key: "accountant", label: "Your accountant", icon: "briefcase", angle: 90 },
-  { key: "drafts", label: "Drafts, waiting for you", icon: "draft", angle: 180 },
+const ins = [
+  { key: "inbox", label: "Inbox", icon: "mail" },
+  { key: "texts", label: "Texts you forward", icon: "chat" },
+  { key: "receipts", label: "Receipts and bills", icon: "receipt" },
+  { key: "pay", label: "Payments", icon: "card" },
 ] as const;
-const inner = [
-  { key: "inbox", label: "Inbox", icon: "mail", angle: -45, delay: "0s" },
-  { key: "pay", label: "Payments", icon: "card", angle: 45, delay: ".85s" },
-  { key: "receipts", label: "Receipts and bills", icon: "receipt", angle: 135, delay: "1.7s" },
-  { key: "texts", label: "Texts you forward", icon: "chat", angle: 225, delay: "2.55s" },
+const outs = [
+  { key: "drafts", label: "Drafts, waiting for you", icon: "draft" },
+  { key: "files", label: "Your files and sheets", icon: "sheet" },
+  { key: "accountant", label: "Your accountant", icon: "briefcase" },
 ] as const;
 const chips = [["Everything", ""], ["Quotes", "q"], ["Bookkeeping", "b"], ["Payments", "p"]];
+const first = STORIES.q;
 ---
 
 <section class="sec rule-top" id="connect">
@@ -45,60 +46,59 @@ const chips = [["Everything", ""], ["Quotes", "q"], ["Bookkeeping", "b"], ["Paym
         <p class="eyebrow rv">How it connects</p>
         <h2 class="h2 rv">It works with what you already have.</h2>
         <p class="body rv2">
-          It sits in the middle of your inbox, your spreadsheets and your payments, does the
-          routine part, and comes to you only for the decisions.
+          Work comes in from the places it already arrives. When a decision is needed, it asks
+          you. Then the result lands where it belongs.
         </p>
-        <div class="fchips rv2" role="group" aria-label="Focus the diagram on one job">
+        <div class="fchips rv2" role="group" aria-label="Show one job in the diagram">
           {chips.map(([label, key]) => (
             <button type="button" class="fchip" data-focus={key} aria-pressed={key === "" ? "true" : "false"}>{label}</button>
           ))}
         </div>
-        <ul class="legend rv2" aria-live="polite">
-          <li><span class="ico ico-sm"><Icon name="down" size={18} /></span><span><b>Comes in.</b> <span data-lg="a">{LEGEND.none.a}</span></span></li>
-          <li><span class="ico ico-a ico-sm"><Icon name="phone" size={18} /></span><span><b>Asks you.</b> <span data-lg="b">{LEGEND.none.b}</span></span></li>
-          <li><span class="ico ico-sm"><Icon name="check" size={18} /></span><span><b>Gets done.</b> <span data-lg="c">{LEGEND.none.c}</span></span></li>
-        </ul>
       </div>
 
-      <div class="orbit-wrap rv">
-        <div
-          class="orbit"
-          data-orbit
-          role="img"
-          aria-label="Diagram: your inbox, the texts you forward, receipts and bills, and payments circle the assistant in the middle. Around them sit you on your phone, your own files and sheets, your accountant, and draft replies that wait for you to send."
-        >
-          <div class="ring ring-out">
-            {outer.map((n) => (
-              <div class="arm" style={`transform: rotate(${n.angle}deg)`}>
-                <div class="pos" style={`transform: translateX(var(--ro)) rotate(${-n.angle}deg)`}>
-                  <div class="keep keep-o">
-                    <div class:list={["node", { "node-a": "accent" in n }]} data-node={n.key}>
-                      <span class="nic"><Icon name={n.icon} size={16} stroke={2} /></span><span class="nl">{n.label}</span>
-                    </div>
-                  </div>
-                </div>
-              </div>
-            ))}
+      <div class="flowbox rv">
+        <div class="flow" data-flow data-orbit>
+          <svg class="flow-lines" aria-hidden="true" data-flow-lines></svg>
+
+          <div class="fz fz-in">
+            <p class="fzl"><span class="fzn">1</span>Comes in</p>
+            <div class="fnodes">
+              {ins.map((n) => (
+                <div class="fnode" data-node={n.key}><span class="nic"><Icon name={n.icon} size={16} stroke={2} /></span><span>{n.label}</span></div>
+              ))}
+            </div>
           </div>
-          <div class="ring ring-fast"><span class="orbiter"></span></div>
-          <div class="ring ring-in">
-            {inner.map((n) => (
-              <div class="arm" style={`transform: rotate(${n.angle}deg)`}>
-                <span class="spoke" data-spoke={n.key}><i class="spark" style={`animation-delay: ${n.delay}`}></i></span>
-                <div class="pos" style={`transform: translateX(var(--ri)) rotate(${-n.angle}deg)`}>
-                  <div class="keep keep-i">
-                    <div class="node" data-node={n.key}>
-                      <span class="nic"><Icon name={n.icon} size={16} stroke={2} /></span><span class="nl">{n.label}</span>
-                    </div>
-                  </div>
-                </div>
-              </div>
-            ))}
+
+          <div class="fz fz-mid">
+            <div class="fyou">
+              <p class="fzl"><span class="fzn">2</span>Asks you</p>
+              <div class="fnode fnode-you" data-node="you"><span class="nic"><Icon name="phone" size={16} stroke={2} /></span><span>You, on your phone</span></div>
+              <p class="fbub" data-flow-bub></p>
+            </div>
+            <div class="fhubwrap" aria-hidden="true">
+              <div class="xring xring1"></div>
+              <div class="xring xring2"><span class="orbiter"></span></div>
+              <div class="fhub" data-flow-hub><Mark size={30} /><span>Your system</span></div>
+            </div>
           </div>
-          <div class="halo"></div>
-          <div class="halo halo2"></div>
-          <div class="hub"><Mark size={34} /><span>Your assistant</span><small data-hub>Your tools</small></div>
+
+          <div class="fz fz-out">
+            <p class="fzl"><span class="fzn">3</span>Gets done</p>
+            <div class="fnodes">
+              {outs.map((n) => (
+                <div class="fnode" data-node={n.key}><span class="nic"><Icon name={n.icon} size={16} stroke={2} /></span><span>{n.label}</span></div>
+              ))}
+            </div>
+          </div>
+
+          <span class="fpacket" aria-hidden="true" data-flow-packet></span>
         </div>
+
+        <ol class="fnarr" data-flow-narr>
+          <li data-step="1"><span class="fzn">1</span><span data-n="1">{first.n1}</span></li>
+          <li data-step="2"><span class="fzn">2</span><span data-n="2">{first.n2}</span></li>
+          <li data-step="3"><span class="fzn">3</span><span data-n="3">{first.n3}</span></li>
+        </ol>
       </div>
     </div>
   </div>

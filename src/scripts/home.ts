@@ -2,18 +2,20 @@
  * The homepage's behaviour. Plain DOM, no framework: the site is static and adding one is
  * not an improvement.
  *
- * Three jobs:
+ * Four jobs:
  *  1. The hero demo: plays one job's story, cycles the three, restarts on a tab.
- *  2. Focus: one shared "your job" across the hero tabs, job cards, proof rows, orbit
- *     chips and close nodes. Setting it lights the orbit, rewrites the legend and the
- *     close's button label.
- *  3. The phone menu.
+ *  2. Focus: one shared "your job" across the hero tabs, job cards, the "How it
+ *     connects" chips and the close's nodes. Setting it dims the flow's unused nodes,
+ *     switches the flow's story and rewrites the close's button label.
+ *  3. The "How it connects" flow: draws its lines and plays one item at a time through
+ *     ① comes in, ② asks you, ③ gets done.
+ *  4. The phone menu.
  *
  * Everything degrades: without this script the hero shows the Quotes story complete,
- * the orbit shows everything lit, and the close reads "Get in touch".
- * With reduced motion, the demo shows each story complete and never cycles.
+ * the flow shows its zones with the Quotes steps written out, and the close reads
+ * "Get in touch". With reduced motion nothing travels or cycles.
  */
-import { SCENES, LIT, HUB, LEGEND, CLOSE, type JobKey, type CloseKey } from "../lib/home-demo";
+import { SCENES, LIT, STORIES, CLOSE, type JobKey, type CloseKey } from "../lib/home-demo";
 
 const SCENE_MS = 8500;
 const root = document.querySelector<HTMLElement>(".ark");
@@ -26,21 +28,14 @@ if (root) {
   /* ---------- focus ---------- */
 
   const orbit = $("[data-orbit]");
-  /* "x" is the close's "Something else": it changes the close only. The orbit and the
-   * legend describe the three built jobs, so for "x" they show everything. */
+  /* "x" is the close's "Something else": it changes the close only. The flow describes
+   * the three built jobs, so for "x" it shows everything. */
   function setFocus(pick: CloseKey | null) {
     const k: JobKey | null = pick && pick !== "x" ? pick : null;
     const lit = k ? LIT[k] : [];
     orbit?.classList.toggle("is-focused", !!k);
     $$("[data-node]").forEach((n) => n.classList.toggle("is-on", lit.includes(n.dataset.node!)));
-    $$("[data-spoke]").forEach((s) => s.classList.toggle("is-on", lit.includes(s.dataset.spoke!)));
-    const hub = $("[data-hub]");
-    if (hub) hub.textContent = HUB[k ?? "none"];
-    const lg = LEGEND[k ?? "none"];
-    (["a", "b", "c"] as const).forEach((key) => {
-      const el = $(`[data-lg="${key}"]`);
-      if (el) el.textContent = lg[key];
-    });
+    root!.dispatchEvent(new CustomEvent<JobKey | null>("ark:focus", { detail: k }));
     $$<HTMLButtonElement>("[data-focus]").forEach((b) =>
       b.setAttribute("aria-pressed", String((b.dataset.focus || null) === pick)),
     );
@@ -144,6 +139,182 @@ if (root) {
 
   root.style.setProperty("--scene", `${SCENE_MS / 1000}s`);
   if (!reduced && tabs.length) playScene(0, true);
+
+  /* ---------- how it connects: the flow ---------- */
+
+  const flow = $("[data-flow]");
+  const svg = $<SVGSVGElement>("[data-flow-lines]");
+  const fhub = $("[data-flow-hub]");
+  const packet = $("[data-flow-packet]");
+  const bub = $("[data-flow-bub]");
+  const steps3 = $$("[data-flow-narr] li");
+
+  if (flow && svg && fhub && packet) {
+    const NS = "http://www.w3.org/2000/svg";
+    const paths = new Map<string, SVGPathElement>();
+    const nodeEl = (k: string) => flow.querySelector<HTMLElement>(`[data-node="${k}"]`);
+    let focusKey: JobKey | null = null;
+    let token = 0;
+    let visible = false;
+
+    const centre = (el: Element) => {
+      const f = flow.getBoundingClientRect();
+      const r = el.getBoundingClientRect();
+      return { x: r.left - f.left + r.width / 2, y: r.top - f.top + r.height / 2 };
+    };
+    /* An S-curve that leaves and arrives level when the run is mostly sideways (desktop),
+     * and upright when it is mostly vertical (phone). */
+    const curve = (a: { x: number; y: number }, b: { x: number; y: number }) => {
+      const dx = b.x - a.x;
+      const dy = b.y - a.y;
+      if (Math.abs(dx) >= Math.abs(dy)) {
+        const mx = a.x + dx / 2;
+        return `M${a.x} ${a.y} C${mx} ${a.y} ${mx} ${b.y} ${b.x} ${b.y}`;
+      }
+      const my = a.y + dy / 2;
+      return `M${a.x} ${a.y} C${a.x} ${my} ${b.x} ${my} ${b.x} ${b.y}`;
+    };
+
+    /* Lines run node to centre for zones 1 and 2, centre to node for zone 3, so every
+     * path points the way the work moves. Redrawn whenever the layout changes. */
+    function draw() {
+      const f = flow!.getBoundingClientRect();
+      svg!.setAttribute("viewBox", `0 0 ${f.width} ${f.height}`);
+      const on = new Set([...paths].filter(([, p]) => p.classList.contains("is-on")).map(([k]) => k));
+      svg!.replaceChildren();
+      paths.clear();
+      const h = centre(fhub!);
+      flow!.querySelectorAll<HTMLElement>("[data-node]").forEach((n) => {
+        const k = n.dataset.node!;
+        const c = centre(n);
+        const p = document.createElementNS(NS, "path");
+        p.setAttribute("d", n.closest(".fz-out") ? curve(h, c) : curve(c, h));
+        if (on.has(k)) p.classList.add("is-on");
+        svg!.appendChild(p);
+        paths.set(k, p);
+      });
+    }
+
+    function setNarr(k: JobKey, step: number) {
+      const s = STORIES[k];
+      (["1", "2", "3"] as const).forEach((n) => {
+        const el = flow!.parentElement!.querySelector(`[data-n="${n}"]`);
+        if (el) el.textContent = s[`n${n}` as "n1"];
+      });
+      steps3.forEach((li, i) => {
+        li.classList.toggle("is-now", step === i + 1);
+        li.classList.toggle("is-dim", step > 0 && step !== i + 1);
+      });
+    }
+    function clearStory() {
+      flow!.querySelectorAll(".is-live").forEach((n) => n.classList.remove("is-live", "is-done"));
+      paths.forEach((p) => p.classList.remove("is-on"));
+      packet!.classList.remove("on");
+      bub?.classList.remove("on", "me");
+      fhub!.classList.remove("ping");
+    }
+    const live = (k: string, done = false) => {
+      const n = nodeEl(k);
+      n?.classList.add("is-live");
+      if (done) n?.classList.add("is-done");
+    };
+
+    const wait = (ms: number, my: number) =>
+      new Promise<boolean>((res) => window.setTimeout(() => res(my === token), ms));
+
+    /* Move the dot along one line. Resolves false the moment the story is cancelled. */
+    function travel(k: string, reverse: boolean, ms: number, my: number) {
+      const p = paths.get(k);
+      if (!p) return Promise.resolve(my === token);
+      p.classList.add("is-on");
+      const len = p.getTotalLength();
+      packet!.classList.add("on");
+      return new Promise<boolean>((res) => {
+        const t0 = performance.now();
+        const step = (now: number) => {
+          if (my !== token) return res(false);
+          const t = Math.min(1, (now - t0) / ms);
+          const e = t < 0.5 ? 2 * t * t : 1 - Math.pow(-2 * t + 2, 2) / 2;
+          const pt = p.getPointAtLength(len * (reverse ? 1 - e : e));
+          packet!.style.transform = `translate(${pt.x}px, ${pt.y}px)`;
+          if (t < 1) requestAnimationFrame(step);
+          else res(true);
+        };
+        requestAnimationFrame(step);
+      });
+    }
+
+    async function story(k: JobKey, my: number) {
+      const s = STORIES[k];
+      clearStory();
+      setNarr(k, 1);
+      live(s.from);
+      if (!(await travel(s.from, false, 1100, my))) return;
+      fhub!.classList.add("ping");
+      setNarr(k, 2);
+      if (!(await travel("you", true, 700, my))) return;
+      live("you");
+      if (bub) {
+        bub.textContent = s.ask;
+        bub.classList.remove("me");
+        bub.classList.add("on");
+      }
+      if (!(await wait(1700, my))) return;
+      if (bub) {
+        bub.textContent = s.reply;
+        bub.classList.add("me");
+      }
+      if (!(await wait(1100, my))) return;
+      if (!(await travel("you", false, 600, my))) return;
+      setNarr(k, 3);
+      for (const o of s.to) {
+        if (!(await travel(o, false, 850, my))) return;
+        live(o, true);
+      }
+      packet!.classList.remove("on");
+      await wait(2400, my);
+    }
+
+    async function play() {
+      const my = ++token;
+      const order: JobKey[] = ["q", "b", "p"];
+      let i = 0;
+      while (my === token) {
+        const k = focusKey ?? order[i++ % order.length];
+        await story(k, my);
+        if (my === token) {
+          clearStory();
+          await wait(450, my);
+        }
+      }
+    }
+    function stop() {
+      token += 1;
+      clearStory();
+    }
+
+    draw();
+    new ResizeObserver(() => draw()).observe(flow);
+
+    if (reduced) {
+      setNarr("q", 0);
+    } else {
+      new IntersectionObserver(
+        ([e]) => {
+          visible = e.isIntersecting;
+          if (visible) play();
+          else stop();
+        },
+        { threshold: 0.3 },
+      ).observe(flow);
+    }
+
+    root.addEventListener("ark:focus", (e) => {
+      focusKey = (e as CustomEvent<JobKey | null>).detail;
+      if (reduced) setNarr(focusKey ?? "q", 0);
+      else if (visible) play();
+    });
+  }
 
   /* ---------- phone menu ---------- */
 

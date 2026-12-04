@@ -330,6 +330,72 @@
 .halo2 { animation-delay: 1.9s; }
 @keyframes halo { from { transform: scale(1); opacity: .9; } to { transform: scale(2.2); opacity: 0; } }
 
+/* how it connects: the flow (4 Dec 2026, replaces the orbit above for this section) */
+.flowbox { display: flex; flex-direction: column; gap: 28px; min-width: 0; }
+.flow {
+  position: relative; display: grid; grid-template-columns: auto auto auto; justify-content: space-between; gap: 32px;
+  align-items: center; padding: 8px 0;
+}
+@media (min-width: 641px) { .fnode { white-space: nowrap; } }
+.flow-lines { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; z-index: 0; pointer-events: none; }
+.flow-lines path { fill: none; stroke: rgba(61, 86, 49, .22); stroke-width: 1.5; stroke-dasharray: 4 5; transition: stroke .4s var(--ease); }
+.flow-lines path.is-on { stroke: rgba(245, 165, 36, .9); stroke-dasharray: none; stroke-width: 2; }
+.fz { position: relative; z-index: 2; min-width: 0; }
+.fzl {
+  display: flex; align-items: center; gap: 9px; margin: 0 0 14px; font-family: var(--mono); font-size: 11.5px;
+  letter-spacing: .12em; text-transform: uppercase; color: var(--ink3);
+}
+.fzn {
+  width: 22px; height: 22px; flex: none; border-radius: 50%; display: grid; place-items: center; background: var(--ink); color: var(--bg);
+  font-family: var(--mono); font-size: 11px; letter-spacing: 0;
+}
+.fnodes { display: flex; flex-direction: column; align-items: flex-start; gap: 12px; }
+.fz-out .fnodes, .fz-out .fzl { align-items: flex-end; justify-content: flex-end; }
+.fnode {
+  display: inline-flex; align-items: center; gap: 10px; max-width: 100%; background: var(--surface); border: 1px solid var(--line2);
+  border-radius: 999px; padding: 6px 15px 6px 6px; font-size: 14px; font-weight: 550; line-height: 1.25; color: var(--ink);
+  box-shadow: 0 14px 28px -18px rgba(30, 40, 25, .4);
+  transition: opacity .45s var(--ease), border-color .35s var(--ease), box-shadow .35s var(--ease), transform .35s var(--ease), filter .45s var(--ease);
+}
+.fnode-you .nic { background: var(--amber); color: var(--on-amber); }
+.fnode.is-live { border-color: var(--amber); box-shadow: 0 0 0 5px rgba(245, 165, 36, .16), 0 16px 30px -16px rgba(30, 40, 25, .45); transform: scale(1.04); }
+.fnode.is-done .nic { background: var(--brand); color: #fff; }
+.flow.is-focused .fnode:not(.is-on) { opacity: .3; filter: grayscale(1); }
+.fz-mid { display: flex; flex-direction: column; align-items: center; gap: 30px; }
+.fyou { display: flex; flex-direction: column; align-items: center; }
+.fyou .fzl { justify-content: center; }
+.fbub {
+  margin-top: 12px !important; min-height: 2.5em; max-width: 220px; padding: 9px 13px; border-radius: 16px; border-top-left-radius: 6px;
+  background: var(--surface); border: 1px solid var(--line2); font-size: 13.5px; line-height: 1.35; color: var(--ink); text-align: center;
+  opacity: 0; transform: translateY(6px); transition: opacity .3s var(--ease), transform .3s var(--ease);
+}
+.fbub.on { opacity: 1; transform: none; }
+.fbub.me { background: var(--me); color: var(--on-me); border-color: transparent; border-top-left-radius: 16px; border-top-right-radius: 6px; font-family: var(--mono); font-size: 13px; }
+.fhubwrap { position: relative; width: 150px; height: 150px; display: grid; place-items: center; }
+.xring { position: absolute; left: 50%; top: 50%; border-radius: 50%; pointer-events: none; }
+.xring1 { width: 210px; height: 210px; margin: -105px 0 0 -105px; border: 1px dashed rgba(61, 86, 49, .28); animation: spin 80s linear infinite; }
+.xring2 { width: 290px; height: 290px; margin: -145px 0 0 -145px; border: 1px solid var(--line); animation: spinr 40s linear infinite; }
+.fhub {
+  position: relative; z-index: 1; width: 128px; height: 128px; border-radius: 50%; background: var(--surface); border: 1px solid var(--line2);
+  box-shadow: var(--shadow); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px;
+  font-size: 14px; font-weight: 600; color: var(--ink); transition: border-color .3s var(--ease), box-shadow .3s var(--ease);
+}
+.fhub.ping { border-color: var(--amber); box-shadow: 0 0 0 7px rgba(245, 165, 36, .14), var(--shadow); }
+.fpacket {
+  position: absolute; left: 0; top: 0; width: 12px; height: 12px; margin: -6px 0 0 -6px; border-radius: 50%; z-index: 1;
+  background: var(--amber); box-shadow: 0 0 0 6px rgba(245, 165, 36, .2); opacity: 0; transition: opacity .2s; pointer-events: none;
+}
+.fpacket.on { opacity: 1; }
+.fnarr { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; border-top: 1px solid var(--line); }
+.fnarr li {
+  display: flex; gap: 14px; align-items: flex-start; padding: 14px 0; border-bottom: 1px solid var(--line);
+  font-size: 15.5px; line-height: 1.5; color: var(--ink2); transition: opacity .35s var(--ease), color .35s var(--ease);
+}
+.fnarr li .fzn { margin-top: 1px; }
+.fnarr li.is-now { color: var(--ink); }
+.fnarr li.is-now .fzn { background: var(--amber); color: var(--on-amber); }
+.fnarr li.is-dim { opacity: .42; }
+
 /* how it works */
 .how { display: grid; grid-template-columns: minmax(0, .85fr) minmax(0, 1.15fr); gap: 72px; align-items: start; }
 .sayit { display: inline-flex; align-self: flex-start; background: var(--me); color: var(--on-me); font-family: var(--mono); font-size: 16px; padding: 14px 18px; border-radius: 20px; border-bottom-right-radius: 6px; margin-top: 8px !important; }
@@ -532,6 +598,21 @@
   .final { padding: 104px 0 64px; }
   .fcenter .h2 { font-size: 34px; }
   .foot { flex-direction: column; align-items: flex-start; gap: 16px; }
+  /* The flow runs top to bottom on a phone, labels shown: 1 above, 2 beside the centre,
+   * 3 below. The script redraws the lines as vertical curves to match. */
+  .flow { grid-template-columns: minmax(0, 1fr); gap: 40px; }
+  .fz-in .fnodes { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+  .fz-out .fnodes, .fz-out .fzl { align-items: flex-start; justify-content: flex-start; }
+  .fnode { font-size: 13.5px; padding-right: 12px; }
+  .fz-mid { flex-direction: row; justify-content: space-between; align-items: center; gap: 14px; }
+  .fhubwrap { order: -1; width: 112px; height: 112px; flex: none; }
+  .fhub { width: 100px; height: 100px; font-size: 12.5px; gap: 5px; }
+  .xring1 { width: 150px; height: 150px; margin: -75px 0 0 -75px; }
+  .xring2 { width: 200px; height: 200px; margin: -100px 0 0 -100px; }
+  .fyou { align-items: flex-end; flex: 1 1 auto; min-width: 0; }
+  .fyou .fzl { justify-content: flex-end; }
+  .fbub { max-width: 100%; text-align: left; }
+  .fnarr li { font-size: 15px; }
 }
 
 @media (prefers-reduced-motion: reduce) {
