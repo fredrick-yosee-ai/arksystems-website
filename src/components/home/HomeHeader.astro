@@ -12,13 +12,22 @@ import Cta from "./Cta.astro";
 import Icon from "./Icon.astro";
 import Mark from "./Mark.astro";
 
-/* "What we build" opens a small menu of the three job pages (4 Dec 2026). Before they
- * existed it jumped to the homepage's "Already built" section; that stays as the menu's
- * last link. The page you are on is marked with aria-current. */
+/* "What we build" opens a menu in two groups (4 Dec 2026). "Built and running" lists the
+ * three job pages. "We also build" says the offer is wider than those three (Fredrick:
+ * "we actually build beyond that"): general work drawn from the homepage's "Where the
+ * time goes" list, linking there, and "something else", linking to the contact form.
+ * None of the "also" items claims a build that exists; they are kinds of work we take
+ * on. The page you are on is marked with aria-current. */
 const jobs = [
   { label: "Quotes", sub: "Quotes you don't have to prepare", href: "/quotes", icon: "doc" },
   { label: "Bookkeeping", sub: "Receipts and bills, filed as they arrive", href: "/bookkeeping", icon: "book" },
   { label: "Payment tracking", sub: "Who has paid, and who still owes", href: "/payment-tracking", icon: "card" },
+];
+const also = [
+  { label: "Follow-ups that don't slip", icon: "history" },
+  { label: "Answers to the questions you get every week", icon: "chat" },
+  { label: "Your information in one place", icon: "layers" },
+  { label: "How you do things, written down", icon: "person" },
 ];
 const links = [
   { label: "How it works", href: "/#how" },
@@ -40,13 +49,22 @@ const here = (href: string) => (href === path ? "page" : undefined);
         What we build <Icon name="chev" size={14} stroke={2.2} />
       </button>
       <div class="navdd-panel" id="navdd-panel" hidden data-navdd-panel>
-        {jobs.map((j) => (
-          <a class="navdd-item" href={j.href} aria-current={here(j.href)}>
-            <span class="ico ico-a"><Icon name={j.icon} size={18} /></span>
-            <span><b>{j.label}</b><small>{j.sub}</small></span>
-          </a>
-        ))}
-        <a class="navdd-all" href="/#build">See all three on the homepage <Icon name="arrow" size={14} stroke={2} /></a>
+        <div class="navdd-col">
+          <p class="navdd-k">Built and running</p>
+          {jobs.map((j) => (
+            <a class="navdd-item" href={j.href} aria-current={here(j.href)}>
+              <span class="ico ico-a"><Icon name={j.icon} size={18} /></span>
+              <span><b>{j.label}</b><small>{j.sub}</small></span>
+            </a>
+          ))}
+        </div>
+        <div class="navdd-col navdd-also">
+          <p class="navdd-k">We also build</p>
+          {also.map((x) => (
+            <a class="navdd-alsoi" href="/#where"><Icon name={x.icon} size={16} stroke={2} />{x.label}</a>
+          ))}
+          <a class="navdd-all" href="/contact">Something else? Tell us about it <Icon name="arrow" size={14} stroke={2} /></a>
+        </div>
       </div>
     </div>
     {links.map((l) => <a href={l.href} aria-current={here(l.href)}>{l.label}</a>)}
@@ -68,9 +86,10 @@ const here = (href: string) => (href === path ? "page" : undefined);
   </div>
 </header>
 <nav class="mdrop" id="mdrop" aria-label="Menu" hidden>
-  <p class="mdrop-k">What we build</p>
+  <p class="mdrop-k">Built and running</p>
   {jobs.map((j) => (
     <a class="mdrop-job" href={j.href} aria-current={here(j.href)}><span class="ico ico-a"><Icon name={j.icon} size={18} /></span>{j.label}</a>
   ))}
+  <a class="mdrop-also" href="/#where"><span class="mdrop-also-k">We also build</span>Follow-ups, common questions, your information in one place, and more <Icon name="arrow" size={14} stroke={2} /></a>
   {links.map((l) => <a href={l.href} aria-current={here(l.href)}>{l.label}</a>)}
 </nav>
