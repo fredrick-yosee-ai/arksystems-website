@@ -1,0 +1,32 @@
+---
+/*
+ * Job-page "where this works, and where it doesn't". The page arguing against its own
+ * sale, the same move /workshop makes. The right-hand column is the evidence that the
+ * left-hand one is honest: do not trim it to make the page more persuasive.
+ */
+import Icon from "../home/Icon.astro";
+
+interface Props {
+  good: readonly string[];
+  bad: readonly string[];
+  closing: string;
+}
+const { good, bad, closing } = Astro.props;
+---
+
+<section class="sec band rule-top" id="fit">
+  <div class="wrap">
+    <h2 class="h2 rv">Where this works, and where it doesn't.</h2>
+    <div class="fit">
+      <div class="fitcol rv">
+        <h3 class="fith">It works well when</h3>
+        <ul>{good.map((g) => <li><span class="fiti fiti-y"><Icon name="check" size={14} stroke={2.4} /></span>{g}</li>)}</ul>
+      </div>
+      <div class="fitcol rv2">
+        <h3 class="fith">It's probably not worth it when</h3>
+        <ul>{bad.map((b) => <li><span class="fiti"><Icon name="minus" size={14} stroke={2.4} /></span>{b}</li>)}</ul>
+      </div>
+    </div>
+    <p class="closer rv">{closing}</p>
+  </div>
+</section>

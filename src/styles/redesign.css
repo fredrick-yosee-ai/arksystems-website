@@ -484,6 +484,40 @@
 @keyframes rv { from { opacity: 0; transform: translateY(34px); } to { opacity: 1; transform: none; } }
 @keyframes grow { from { transform: scaleX(0); } to { transform: scaleX(1); } }
 
+/* ---------- job pages (4 Dec 2026): /quotes, then /bookkeeping, /payment-tracking ---------- */
+
+.shero { display: grid; grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr); gap: 48px; align-items: center; padding: 64px 0 112px; }
+.shero-copy { display: flex; flex-direction: column; gap: 28px; }
+.shero-art { min-width: 0; }
+.shero .flow { gap: 24px; }
+.showgrid { display: grid; grid-template-columns: minmax(0, .95fr) minmax(0, 1.05fr); gap: 64px; align-items: start; margin-top: 48px; }
+.showpanel { position: relative; padding-top: 14px; }
+.vsteps { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 30px; }
+.vsteps li { display: grid; grid-template-columns: 40px minmax(0, 1fr); column-gap: 18px; align-items: start; }
+.vsteps li > div { display: flex; flex-direction: column; gap: 8px; }
+.vnum {
+  width: 36px; height: 36px; border-radius: 50%; display: grid; place-items: center; background: var(--ink); color: var(--bg);
+  font-family: var(--mono); font-size: 13px; margin-top: 1px;
+}
+.vsteps .h3 { font-size: 20px; }
+.sproof { max-width: 52rem; display: flex; flex-direction: column; gap: 20px; }
+.sproof .closer { margin-top: 16px !important; }
+.proofbody { font-size: clamp(19px, 1.6vw, 22px); line-height: 1.55; color: var(--ink); letter-spacing: -.01em; }
+.fit { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; margin-top: 44px; }
+.fitcol { background: var(--surface); border: 1px solid var(--line); border-radius: 22px; padding: 28px; }
+.fith { font-family: var(--mono); font-size: 12px; letter-spacing: .12em; text-transform: uppercase; color: var(--ink3); font-weight: 500; margin-bottom: 20px !important; }
+.fitcol ul { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 16px; }
+.fitcol li { display: flex; gap: 12px; align-items: flex-start; font-size: 16.5px; line-height: 1.55; color: var(--ink2); }
+.fiti { width: 24px; height: 24px; flex: none; border-radius: 50%; display: grid; place-items: center; background: var(--surface2); color: var(--ink3); margin-top: 1px; }
+.fiti-y { background: var(--brand); color: #fff; }
+.sclose-in { max-width: 42rem; margin: 0 auto; display: flex; flex-direction: column; align-items: center; gap: 22px; text-align: center; }
+.sclose-in .lede { text-align: center; max-width: 38rem; }
+.sclose { padding-bottom: 120px; }
+
+@media (max-width: 1100px) {
+  .shero { grid-template-columns: minmax(0, 1fr); gap: 56px; padding: 40px 0 88px; }
+}
+
 /* ---------- tablet and below ---------- */
 
 @media (max-width: 980px) {
@@ -602,6 +636,19 @@
   .final { padding: 104px 0 64px; }
   .fcenter .h2 { font-size: 34px; }
   .foot { flex-direction: column; align-items: flex-start; gap: 16px; }
+  /* Job pages on a phone: same hero rhythm as the homepage, the panel before the steps,
+   * the fit columns stacked. */
+  .shero { gap: 48px; padding: 28px 0 80px; }
+  .shero-copy { gap: 24px; }
+  .shero-copy .stack { margin-top: 8px; }
+  .showgrid { grid-template-columns: minmax(0, 1fr); gap: 40px; margin-top: 32px; }
+  .vsteps { gap: 26px; }
+  .vsteps li { grid-template-columns: 34px minmax(0, 1fr); column-gap: 14px; }
+  .vnum { width: 30px; height: 30px; font-size: 12px; }
+  .fit { grid-template-columns: minmax(0, 1fr); margin-top: 32px; }
+  .fitcol { padding: 22px; }
+  .proofbody { font-size: 18px; }
+  .sclose { padding-bottom: 88px; }
   /* The flow runs top to bottom on a phone, labels shown: 1 above, 2 beside the centre,
    * 3 below. The script redraws the lines as vertical curves to match. */
   .fz-in .fnodes { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }

@@ -1,0 +1,175 @@
+---
+/*
+ * /quotes — the first job page. Built 4 Dec 2026 from docs/rebuild/quotes-page.md
+ * (refreshed and approved the same day). The copy file is the record of the reasoning;
+ * this file is the record of what shipped.
+ *
+ * Rules this page lives by:
+ *  - Quotes are priced automatically from the business's own price list and margins.
+ *    The owner is asked only about exceptions. Never "what do you want to charge?":
+ *    that was the first client's habit, not the product (Fredrick, 4 Dec 2026).
+ *  - Nothing reaches a customer unless the owner sends it.
+ *  - The only real figures are the four approved ones in "One we've built", as written.
+ *    Sample figures appear only inside the badged panel.
+ *  - No calendar: every button goes to /contact.
+ *  - No "agent" or "agentic". No product names. No location line about ArkSystems;
+ *    "Metro Vancouver" appears only in a sentence about the client.
+ *
+ * Bands alternate: hero plain, why tinted, how plain, rules tinted, proof plain, fit
+ * tinted, FAQ plain, close tinted.
+ */
+import BaseLayout from "../layouts/BaseLayout.astro";
+import { SITE } from "../consts";
+import "@fontsource-variable/geist";
+import "@fontsource-variable/geist-mono";
+import "../styles/redesign.css";
+
+import HomeHeader from "../components/home/HomeHeader.astro";
+import HomeFooter from "../components/home/HomeFooter.astro";
+import ServiceHero from "../components/service/ServiceHero.astro";
+import ServiceCards from "../components/service/ServiceCards.astro";
+import ServiceHow from "../components/service/ServiceHow.astro";
+import ServiceProof from "../components/service/ServiceProof.astro";
+import ServiceFit from "../components/service/ServiceFit.astro";
+import ServiceFaq from "../components/service/ServiceFaq.astro";
+import ServiceClose from "../components/service/ServiceClose.astro";
+
+const why = [
+  { title: "A quote is the first thing a customer sees from you.", body: "So it's priced the way you'd price it: from your price list, with your margins, your minimums and your extras, every time." },
+  { title: "The slow part is putting it together.", body: "The details arrive in an email, a text or a screenshot, in whatever form the customer used. Turning that into a priced, tidy quote takes longer than it should." },
+  { title: "The quote looks the way you want it.", body: "One total or line by line, extras in or out, your payment terms, your wording. The details you need to do the work stay with you, and the customer only sees what you choose to show." },
+];
+
+const steps = [
+  { title: "The inquiry comes in", body: "Emails are picked up as they arrive, and the assistant tells you. For a call or a text, send it the details yourself, typed or as a screenshot." },
+  { title: "It prices the quote", body: "From your price list, with your margins and your own rules for rounding, minimums and extras. The quote is written the way you write yours." },
+  { title: "It checks with you when something doesn't fit", body: "An item that isn't on your list, a rush request, an order bigger than usual: it asks you, the way you'd ask a colleague. “They need it by Friday. Add your rush fee?” Anything it learns from your answer goes into your price list, where you can see it." },
+  { title: "It's ready to send", body: "For an email, a reply waits in your drafts, in the same thread, with the quote attached. For a text, you get the quote and a message ready to copy. The quote is also filed in that customer's folder." },
+  { title: "It keeps track for you", body: "When the customer replies, it passes the reply to you. When a quote has gone a week with no answer, or reaches its expiry date, it asks you what to do. Every morning, one message lists the quotes still out." },
+];
+
+const rules = [
+  { title: "Prices follow your rules.", body: "Your price list, your margins, your minimums. It never makes up a price of its own, and you can change any price before you send." },
+  { title: "Nothing reaches a customer unless you send it.", body: "Email replies wait as drafts. Texted quotes come to you to forward. There is no setting that sends a quote for you." },
+  { title: "Your numbers come from your price list.", body: "Your cost, the tax and the total are worked out from your own prices, the same way every time." },
+  { title: "It asks instead of guessing.", body: "A number in a format it doesn't expect, an item that isn't on your list, a quantity outside your range: it stops and checks with you." },
+  { title: "Nothing is overwritten.", body: "Change a quote after it's sent and you get a new version, with the first one kept. You always have what the customer actually saw." },
+];
+
+const faq = [
+  ["Can it send quotes without me?", "No. Email replies wait as drafts in your inbox, and quotes for texted inquiries come to you ready to forward. Nothing reaches a customer until you send it."],
+  ["Can I still change the price?", "Yes. Tell it in plain words before you send, and it updates the quote. If you change your margins or your price list, every quote after that follows the new numbers."],
+  ["What if a customer's numbers don't make sense?", "It asks you instead of guessing. A number in a format it doesn't expect, an item that isn't on your price list, a quantity outside your range: it stops and checks with you before working anything out."],
+  ["My customers call and text more than they email.", "Send the details to the assistant yourself, typed or as a screenshot. From there it works the same way, and you get the quote back with a message ready to forward."],
+  ["What if I need to change a quote?", "Tell it, in plain words. Before you've sent it, it fixes the same quote. After you've sent it, it makes a new version and keeps the first one, so you always have what the customer saw."],
+  ["Where is my price list kept?", "In a spreadsheet in your own account. You can change it there, or just tell the assistant."],
+  ["I already use invoicing software. Do I have to give it up?", "No. That's your decision, and we build around it. Some businesses keep the software they have and want the routine work around it done for them. Some would rather stop paying for it and have the system produce their quotes and invoices. Either way works."],
+  ["Is it the same system you built for the blinds company?", "No. That system was built around one business's prices, rules and tools. Yours is built around yours: the software you want to keep, the steps you want automated, and the ones you want to keep doing yourself."],
+  ["What happens to my inbox?", "It looks the same as before. The assistant adds a label to the emails it has dealt with, and never deletes, archives or marks anything as read."],
+] as const;
+
+const serviceSchema = {
+  "@context": "https://schema.org",
+  "@type": "Service",
+  name: "Quotes and inquiry handling",
+  serviceType: "Quoting and inquiry handling",
+  description:
+    "Every inquiry turned into a quote priced from the business's own price list and margins, ready for the owner to send. Nothing reaches a customer without the owner.",
+  provider: { "@type": "Organization", name: SITE.name, url: SITE.url },
+  url: `${SITE.url}/quotes`,
+};
+---
+
+<BaseLayout
+  title="Quotes"
+  titleOverride="Automate Quotes and Inquiries | ArkSystems Vancouver"
+  description="Quotes you don't have to prepare. Every inquiry priced from your own price list and margins, and ready for you to send. Built around the tools you use."
+  chrome={false}
+>
+  <Fragment slot="head">
+    <script type="application/ld+json" set:html={JSON.stringify(serviceSchema)} is:inline />
+  </Fragment>
+
+  <div class="ark">
+    <div class="gridbg" aria-hidden="true"></div>
+    <div class="orb" aria-hidden="true"></div>
+
+    <div class="topbar">
+      <div class="wrap"><HomeHeader /></div>
+    </div>
+    <div class="wrap">
+      <ServiceHero
+        eyebrow="Quotes and inquiries"
+        title="Quotes you don't have to prepare."
+        lede="When an inquiry comes in, the quote is prepared for you: priced from your own price list and the margins you've set, written the way you write it, and waiting for you to send. It checks with you only when something falls outside your rules."
+        note="Tell us how you quote now. We'll show you how it runs in a business that already uses it."
+        job="q"
+        cta="quotes-hero"
+      />
+    </div>
+
+    <ServiceCards
+      id="why"
+      band
+      title="It isn't quoting software. It's your quoting, done in the tools you already use."
+      lede="Quoting software asks you to move your prices, your customers and your habits into it. This works the other way round. It reads the inbox you already have, keeps your records in your own files, and asks you when it needs a decision. Your customers get the same emails, from the same address, sent by you."
+      items={why}
+    />
+
+    <ServiceHow
+      title="From the first message to a quote you can send."
+      job="q"
+      steps={steps}
+      cta="quotes-how"
+      ctaLabel="Get in touch — tell us how you quote now"
+    />
+
+    <ServiceCards
+      id="rules"
+      band
+      cols={2}
+      title="You stay in charge of every quote."
+      items={rules}
+      closing="You determine what runs automatically and what stops for review,"
+      closingAccent="and every step is recorded either way."
+    />
+
+    <ServiceProof
+      title="We built this first for a blinds company in Metro Vancouver."
+      paras={[
+        "Inquiries come in five to ten a day, by email, text and photo. Each quote used to take 20 to 30 minutes by hand. Now it takes minutes.",
+        "The business used to run on five separate apps and a tablet. Now it runs on one chat on a phone. Across quotes, payments and receipts, the owner's office work went from the evenings to about half an hour a day, spread through the day.",
+      ]}
+      reposition="That's one business, in one trade. Your price list and your rules will be different, and the system is built around them."
+      cta="quotes-proof"
+    />
+
+    <ServiceFit
+      good={[
+        "You price from a list: quantities, rates, parts or packages.",
+        "You get several inquiries a week, by email or text.",
+        "Putting quotes together takes time you'd rather spend on the work.",
+      ]}
+      bad={[
+        "Every job is priced from scratch, with no list to start from.",
+        "You send a couple of quotes a month.",
+        "Your quoting already happens inside software you're happy with.",
+      ]}
+      closing="If it isn't worth building for you, we'll tell you when we reply."
+    />
+
+    <ServiceFaq title="What people ask about quotes." items={faq} />
+
+    <ServiceClose
+      title="Tell us how you quote today."
+      body="Tell us how inquiries reach you and how a quote gets made. We'll show you how the system handles the same work in a business that already uses it, and tell you plainly whether it's worth building for you."
+      cta="quotes-closing"
+    />
+
+    <HomeFooter />
+  </div>
+</BaseLayout>
+
+<script>
+  import "../scripts/home.ts";
+</script>

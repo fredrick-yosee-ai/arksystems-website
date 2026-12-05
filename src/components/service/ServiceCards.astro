@@ -1,0 +1,37 @@
+---
+/*
+ * A job-page section of titled blocks: heading, optional lede, then rows of title + text.
+ * Used for "why it piles up" (three blocks) and "you stay in charge" (the rules), with an
+ * optional closing line in the large quote style. Cards on desktop, plain rows with
+ * hairlines on a phone, the same treatment as the homepage.
+ */
+interface Props {
+  id: string;
+  title: string;
+  lede?: string;
+  items: readonly { title: string; body: string }[];
+  closing?: string;
+  closingAccent?: string;
+  band?: boolean;
+  cols?: 2 | 3;
+}
+const { id, title, lede, items, closing, closingAccent, band = false, cols = 3 } = Astro.props;
+---
+
+<section class:list={["sec rule-top", { band }]} id={id}>
+  <div class="wrap">
+    <div class="head2">
+      <h2 class="h2 rv">{title}</h2>
+      {lede && <p class="body rv2">{lede}</p>}
+    </div>
+    <div class={cols === 2 ? "rules" : "cards3"}>
+      {items.map((c, i) => (
+        <article class:list={["card", i % 2 ? "rv2" : "rv"]}>
+          <h3 class="h3">{c.title}</h3>
+          <p class="body body-sm">{c.body}</p>
+        </article>
+      ))}
+    </div>
+    {closing && <p class="quote rv">{closing}{closingAccent && <> <span>{closingAccent}</span></>}</p>}
+  </div>
+</section>

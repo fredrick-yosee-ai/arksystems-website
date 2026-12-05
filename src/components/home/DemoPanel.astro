@@ -1,0 +1,57 @@
+---
+/*
+ * The sample chat panel: a notice arrives, the assistant asks one question, the owner
+ * answers in a line, the result lands. Extracted from HomeHero on 4 Dec 2026 so the job
+ * pages can show one job's story.
+ *
+ * `only` locks the panel to one job's story (the /quotes page uses "q"); scripts/home.ts
+ * then replays that story while the panel is on screen instead of cycling the four. On
+ * the homepage the hero's tabs drive it.
+ *
+ * THE BADGE "Working system · Sample data" sits ON the panel at every width. It licenses
+ * the names and amounts inside; without it the panel would carry none. Every name and
+ * figure in SCENES is invented. None comes from the first client's system.
+ */
+import Icon from "./Icon.astro";
+import Mark from "./Mark.astro";
+import { SCENES, type JobKey } from "../../lib/home-demo";
+
+interface Props {
+  only?: JobKey;
+}
+const { only } = Astro.props;
+const first = (only && SCENES.find((s) => s.key === only)) || SCENES[0];
+---
+
+<div class="panel" data-panel-only={only}>
+  <p class="badge">Working system · Sample data</p>
+  <div class="phead">
+    <span class="who-bot"><span class="avatar"><Mark size={16} /></span>Your assistant</span>
+    <span class="live">Working</span>
+  </div>
+  <div class="feed" aria-live="polite" data-feed>
+    <div class="notice" data-step="note">
+      <span class="nicon" data-icon>
+        <span data-ico="mail" hidden={first.icon !== "mail"}><Icon name="mail" size={18} stroke={2} /></span>
+        <span data-ico="doc" hidden={first.icon !== "doc"}><Icon name="doc" size={18} stroke={2} /></span>
+        <span data-ico="pay" hidden={first.icon !== "pay"}><Icon name="card" size={18} stroke={2} /></span>
+        <span data-ico="chat" hidden={first.icon !== "chat"}><Icon name="chat" size={18} stroke={2} /></span>
+      </span>
+      <div>
+        <p class="ntop" data-f="head">{first.head}</p>
+        <p class="nwho" data-f="who">{first.who}</p>
+        <p class="nwhat" data-f="what">{first.what}</p>
+      </div>
+    </div>
+    <div class="bub bub-a" data-step="bot">
+      <span data-f="bot">{first.bot}</span><br /><span class="ask" data-f="ask">{first.ask}</span>
+    </div>
+    <div class="bub bub-me" data-step="me">
+      <span data-f="reply">{first.reply}</span><span class="caret" hidden data-caret></span>
+    </div>
+    <div class="bub bub-done" data-step="done">
+      <span class="tick"><Icon name="check" size={11} stroke={3} /></span>
+      <span data-f="done">{first.done}</span>
+    </div>
+  </div>
+</div>

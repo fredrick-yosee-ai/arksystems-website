@@ -1,0 +1,28 @@
+---
+/*
+ * Job-page close: one heading, one paragraph, one button, the tagline. A short centred
+ * block, so the centring rule's exception for closes applies. The homepage's orbit close
+ * with its job picker belongs to the homepage; a job page has already picked its job.
+ */
+import Cta from "../home/Cta.astro";
+import type { CtaLocation } from "../../consts";
+
+interface Props {
+  title: string;
+  body: string;
+  cta: CtaLocation;
+}
+const { title, body, cta } = Astro.props;
+---
+
+<section class="sec band rule-top sclose" id="contact">
+  <div class="wrap">
+    <div class="sclose-in">
+      <p class="eyebrow rv">Get in touch</p>
+      <h2 class="h2 rv">{title}</h2>
+      <p class="lede rv2">{body}</p>
+      <div class="rv"><Cta location={cta}>Get in touch</Cta></div>
+      <p class="mono small" style="letter-spacing: .08em">Think AI, Think Ark.</p>
+    </div>
+  </div>
+</section>

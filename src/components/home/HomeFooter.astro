@@ -1,0 +1,30 @@
+---
+/*
+ * The redesign's footer. Extracted from HomeClose on 4 Dec 2026 so the job pages share it.
+ * The address is plain text, not a mailto: (the one page with a mailto: is /contact, by a
+ * scoped decision). No location line, standing rule. Job pages are listed only once they
+ * exist: a link never ships before its page.
+ */
+import Mark from "./Mark.astro";
+
+const foot = [
+  { label: "Quotes", href: "/quotes" },
+  { label: "The workshop", href: "/workshop" },
+  { label: "For accounting firms", href: "/accounting" },
+  { label: "About", href: "/about" },
+  { label: "Contact", href: "/contact" },
+  { label: "Privacy", href: "/privacy" },
+  { label: "Terms", href: "/terms" },
+  { label: "Data handling", href: "/data-handling" },
+];
+---
+
+<div class="wrap">
+  <footer class="foot">
+    <span class="brand" style="font-size: 15px"><Mark size={20} />ArkSystems</span>
+    <nav class="footlinks" aria-label="Footer">
+      {foot.map((l) => <a href={l.href}>{l.label}</a>)}
+    </nav>
+    <span>hello@arksystems.ca</span>
+  </footer>
+</div>

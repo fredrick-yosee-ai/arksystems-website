@@ -18,25 +18,12 @@
  * Without JavaScript the zones, labels and the first story's caption still read.
  * With reduced motion nothing travels; the caption shows all three steps at once.
  *
+ * The drawing itself is FlowDiagram.astro (shared with the job pages since 4 Dec 2026).
  * Stories live in STORIES in lib/home-demo.ts. No badge here, so no names or figures.
  */
-import Icon from "./Icon.astro";
-import Mark from "./Mark.astro";
-import { STORIES } from "../../lib/home-demo";
+import FlowDiagram from "./FlowDiagram.astro";
 
-const ins = [
-  { key: "inbox", label: "Inbox", icon: "mail" },
-  { key: "texts", label: "Texts you forward", icon: "chat" },
-  { key: "receipts", label: "Receipts and bills", icon: "receipt" },
-  { key: "pay", label: "Payments", icon: "card" },
-] as const;
-const outs = [
-  { key: "drafts", label: "Drafts, waiting for you", icon: "draft" },
-  { key: "files", label: "Your files and sheets", icon: "sheet" },
-  { key: "accountant", label: "Your accountant", icon: "briefcase" },
-] as const;
 const chips = [["Everything", ""], ["Quotes", "q"], ["Bookkeeping", "b"], ["Payments", "p"]];
-const first = STORIES.q;
 ---
 
 <section class="sec band rule-top" id="connect">
@@ -58,50 +45,7 @@ const first = STORIES.q;
         </div>
       </div>
 
-      <div class="flowbox rv">
-        <div class="flow" data-flow data-orbit>
-          <svg class="flow-lines" aria-hidden="true" data-flow-lines></svg>
-
-          <div class="fz fz-in">
-            <p class="fzl"><span class="fzn">1</span>Comes in</p>
-            <div class="fnodes">
-              {ins.map((n) => (
-                <div class="fnode" data-node={n.key}><span class="nic"><Icon name={n.icon} size={16} stroke={2} /></span><span>{n.label}</span></div>
-              ))}
-            </div>
-          </div>
-
-          <div class="fz fz-mid">
-            <div class="fyou">
-              <p class="fzl"><span class="fzn">2</span>Asks you</p>
-              <div class="fnode fnode-you" data-node="you"><span class="nic"><Icon name="phone" size={16} stroke={2} /></span><span>You, on your phone</span></div>
-              <p class="fbub" data-flow-bub></p>
-            </div>
-            <div class="fhubwrap" aria-hidden="true">
-              <div class="xring xring1"></div>
-              <div class="xring xring2"><span class="orbiter"></span></div>
-              <div class="fhub" data-flow-hub><Mark size={30} /><span>Your system</span></div>
-            </div>
-          </div>
-
-          <div class="fz fz-out">
-            <p class="fzl"><span class="fzn">3</span>Gets done</p>
-            <div class="fnodes">
-              {outs.map((n) => (
-                <div class="fnode" data-node={n.key}><span class="nic"><Icon name={n.icon} size={16} stroke={2} /></span><span>{n.label}</span></div>
-              ))}
-            </div>
-          </div>
-
-          <span class="fpacket" aria-hidden="true" data-flow-packet></span>
-        </div>
-
-        <ol class="fnarr" data-flow-narr>
-          <li data-step="1"><span class="fzn">1</span><span data-n="1">{first.n1}</span></li>
-          <li data-step="2"><span class="fzn">2</span><span data-n="2">{first.n2}</span></li>
-          <li data-step="3"><span class="fzn">3</span><span data-n="3">{first.n3}</span></li>
-        </ol>
-      </div>
+      <div class="rv" style="min-width: 0"><FlowDiagram /></div>
     </div>
   </div>
 </section>

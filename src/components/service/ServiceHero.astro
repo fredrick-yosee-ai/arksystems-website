@@ -1,0 +1,35 @@
+---
+/*
+ * Job-page hero (4 Dec 2026). Copy left, the flow diagram locked to this job on the right.
+ * The diagram carries no figures, so the hero carries none; the worked example with
+ * numbers is the badged panel further down the page.
+ * Stacks under 980px: copy, then diagram. On a phone the diagram uses its phone layout.
+ */
+import Cta from "../home/Cta.astro";
+import FlowDiagram from "../home/FlowDiagram.astro";
+import type { CtaLocation } from "../../consts";
+import type { JobKey } from "../../lib/home-demo";
+
+interface Props {
+  eyebrow: string;
+  title: string;
+  lede: string;
+  note?: string;
+  job: JobKey;
+  cta: CtaLocation;
+}
+const { eyebrow, title, lede, note, job, cta } = Astro.props;
+---
+
+<section class="shero" id="top">
+  <div class="shero-copy">
+    <p class="eyebrow in1">{eyebrow}</p>
+    <h1 class="h1 in2">{title}</h1>
+    <p class="lede in3">{lede}</p>
+    <div class="stack in4">
+      <div class="under"><Cta location={cta}>Get in touch</Cta></div>
+      {note && <p class="small">{note}</p>}
+    </div>
+  </div>
+  <div class="shero-art in5"><FlowDiagram job={job} narr={false} /></div>
+</section>

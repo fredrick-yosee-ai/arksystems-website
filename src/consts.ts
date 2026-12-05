@@ -85,6 +85,11 @@ export type CtaLocation =
    * Five, matching the rebuilt page. `acc-how-it-runs` is gone with the section it
    * named: the old three-step "how it runs" block is now a single discovery paragraph,
    * so the label would have pointed at something that no longer exists. */
+  /* /quotes (4 Dec 2026). Prefixed for the same reason /accounting's are. */
+  | "quotes-hero"
+  | "quotes-how"
+  | "quotes-proof"
+  | "quotes-closing"
   | "acc-hero"
   | "acc-where"
   | "acc-proof"

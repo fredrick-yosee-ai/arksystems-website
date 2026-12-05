@@ -1,0 +1,45 @@
+---
+/*
+ * Job-page "how it works": the badged sample panel beside numbered steps.
+ *
+ * DOM order is head, panel, steps, so on a phone the demonstration comes first; on
+ * desktop the panel sits left and the steps right. The badge sits on the panel itself
+ * (DemoPanel), never as a caption. The steps carry no figures, because only the panel
+ * carries the badge.
+ */
+import Cta from "../home/Cta.astro";
+import DemoPanel from "../home/DemoPanel.astro";
+import type { CtaLocation } from "../../consts";
+import type { JobKey } from "../../lib/home-demo";
+
+interface Props {
+  title: string;
+  job: JobKey;
+  steps: readonly { title: string; body: string }[];
+  cta: CtaLocation;
+  ctaLabel: string;
+}
+const { title, job, steps, cta, ctaLabel } = Astro.props;
+---
+
+<section class="sec rule-top" id="how">
+  <div class="wrap">
+    <p class="eyebrow rv">How it works</p>
+    <h2 class="h2 rv" style="margin-top: 18px; max-width: 22ch">{title}</h2>
+    <div class="showgrid">
+      <div class="showpanel rv"><DemoPanel only={job} /></div>
+      <ol class="vsteps">
+        {steps.map((s, i) => (
+          <li class:list={[i % 2 ? "rv2" : "rv"]}>
+            <span class="vnum">{i + 1}</span>
+            <div>
+              <h3 class="h3">{s.title}</h3>
+              <p class="body body-sm">{s.body}</p>
+            </div>
+          </li>
+        ))}
+      </ol>
+    </div>
+    <div class="after rv"><Cta location={cta}>{ctaLabel}</Cta></div>
+  </div>
+</section>

@@ -1,0 +1,33 @@
+---
+/*
+ * Job-page FAQ, the same disclosure pattern as the homepage. Left to the browser: do not
+ * animate <details> open with ::details-content (measured: it stops the answers opening).
+ * No FAQPage markup: Google stopped showing FAQ rich results in May 2026.
+ */
+import Icon from "../home/Icon.astro";
+
+interface Props {
+  title: string;
+  items: readonly (readonly [string, string])[];
+}
+const { title, items } = Astro.props;
+---
+
+<section class="sec rule-top" id="faq">
+  <div class="wrap">
+    <div class="faq">
+      <div class="headcol">
+        <p class="eyebrow rv">Before you write</p>
+        <h2 class="h2 rv">{title}</h2>
+      </div>
+      <div class="rv2">
+        {items.map(([q, a]) => (
+          <details class="qa">
+            <summary>{q}<span class="plus" aria-hidden="true"><Icon name="plus" size={12} stroke={1.8} /></span></summary>
+            <p>{a}</p>
+          </details>
+        ))}
+      </div>
+    </div>
+  </div>
+</section>

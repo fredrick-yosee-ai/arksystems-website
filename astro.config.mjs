@@ -26,6 +26,7 @@ import sitemap from "@astrojs/sitemap";
  */
 const PAGE_SOURCES = {
   "/": ["src/pages/index.astro", "src/components/home", "src/lib/home-demo.ts", "src/styles/redesign.css"],
+  "/quotes/": ["src/pages/quotes.astro", "src/components/service", "src/lib/home-demo.ts"],
   "/about/": ["src/pages/about.astro", "src/components/sections/about"],
   "/accounting/": ["src/pages/accounting.astro", "src/components/sections/accounting"],
   "/workshop/": ["src/pages/workshop.astro", "src/components/sections/workshop"],

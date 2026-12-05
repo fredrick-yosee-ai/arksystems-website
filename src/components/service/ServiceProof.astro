@@ -1,0 +1,33 @@
+---
+/*
+ * Job-page proof: the one real build, in plain text.
+ *
+ * NO BADGE here, ever. These are real figures from a real business; the gold "Working
+ * system · Sample data" badge means sample data and must never sit beside them. The
+ * section is plain text on its own band, visually separate from the badged panel, so a
+ * reader cannot confuse real figures with sample ones. Figures are used as written: never
+ * rounded, combined or computed into new ones.
+ */
+import Cta from "../home/Cta.astro";
+import type { CtaLocation } from "../../consts";
+
+interface Props {
+  title: string;
+  paras: readonly string[];
+  reposition: string;
+  cta: CtaLocation;
+}
+const { title, paras, reposition, cta } = Astro.props;
+---
+
+<section class="sec rule-top" id="built">
+  <div class="wrap">
+    <div class="sproof">
+      <p class="eyebrow rv">One we've built</p>
+      <h2 class="h2 rv">{title}</h2>
+      {paras.map((p) => <p class="proofbody rv2">{p}</p>)}
+      <p class="closer rv">{reposition}</p>
+      <div class="rv"><Cta location={cta}>Get in touch</Cta></div>
+    </div>
+  </div>
+</section>

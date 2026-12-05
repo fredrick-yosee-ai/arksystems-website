@@ -22,10 +22,9 @@
  */
 import Cta from "./Cta.astro";
 import Icon from "./Icon.astro";
-import Mark from "./Mark.astro";
+import DemoPanel from "./DemoPanel.astro";
 import { SCENES } from "../../lib/home-demo";
 
-const first = SCENES[0];
 const minis = [
   { key: "mail", icon: "mail", angle: 205 },
   { key: "rec", icon: "receipt", angle: 325 },
@@ -75,38 +74,7 @@ const minis = [
       </div>
     </div>
 
-    <div class="panel">
-      <p class="badge">Working system · Sample data</p>
-      <div class="phead">
-        <span class="who-bot"><span class="avatar"><Mark size={16} /></span>Your assistant</span>
-        <span class="live">Working</span>
-      </div>
-      <div class="feed" aria-live="polite" data-feed>
-        <div class="notice" data-step="note">
-          <span class="nicon" data-icon>
-            <span data-ico="mail"><Icon name="mail" size={18} stroke={2} /></span>
-            <span data-ico="doc" hidden><Icon name="doc" size={18} stroke={2} /></span>
-            <span data-ico="pay" hidden><Icon name="card" size={18} stroke={2} /></span>
-            <span data-ico="chat" hidden><Icon name="chat" size={18} stroke={2} /></span>
-          </span>
-          <div>
-            <p class="ntop" data-f="head">{first.head}</p>
-            <p class="nwho" data-f="who">{first.who}</p>
-            <p class="nwhat" data-f="what">{first.what}</p>
-          </div>
-        </div>
-        <div class="bub bub-a" data-step="bot">
-          <span data-f="bot">{first.bot}</span><br /><span class="ask" data-f="ask">{first.ask}</span>
-        </div>
-        <div class="bub bub-me" data-step="me">
-          <span data-f="reply">{first.reply}</span><span class="caret" hidden data-caret></span>
-        </div>
-        <div class="bub bub-done" data-step="done">
-          <span class="tick"><Icon name="check" size={11} stroke={3} /></span>
-          <span data-f="done">{first.done}</span>
-        </div>
-      </div>
-    </div>
+    <DemoPanel />
 
     <div class="tabs" role="group" aria-label="Choose a job to watch">
       {SCENES.map((s, i) => (

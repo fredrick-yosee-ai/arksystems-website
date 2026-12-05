@@ -67,6 +67,8 @@ if (root) {
   const tabs = $$<HTMLButtonElement>("[data-scene]");
   let timers: number[] = [];
   let current = 0;
+  const onlyKey = $("[data-panel-only]")?.dataset.panelOnly;
+  const onlyIdx = onlyKey ? SCENES.findIndex((s) => s.key === onlyKey) : -1;
 
   const later = (ms: number, fn: () => void) => timers.push(window.setTimeout(fn, ms));
   function show(el: HTMLElement | null) {
@@ -126,7 +128,7 @@ if (root) {
       };
       later(200, type);
     });
-    if (autoplay) later(SCENE_MS, () => playScene((current + 1) % SCENES.length, true));
+    if (autoplay) later(SCENE_MS, () => playScene(onlyIdx >= 0 ? current : (current + 1) % SCENES.length, true));
   }
 
   tabs.forEach((t) =>
@@ -139,6 +141,20 @@ if (root) {
 
   root.style.setProperty("--scene", `${SCENE_MS / 1000}s`);
   if (!reduced && tabs.length) playScene(0, true);
+
+  /* A panel locked to one job (a job page): replay that story while it is on screen. */
+  const onlyPanel = $("[data-panel-only]");
+  if (onlyPanel && onlyIdx >= 0) {
+    if (reduced) playScene(onlyIdx, false);
+    else
+      new IntersectionObserver(([e]) => {
+        if (e.isIntersecting) playScene(onlyIdx, true);
+        else {
+          timers.forEach(clearTimeout);
+          timers = [];
+        }
+      }, { threshold: 0.35 }).observe(onlyPanel);
+  }
 
   /* ---------- how it connects: the flow ---------- */
 
@@ -153,7 +169,8 @@ if (root) {
     const NS = "http://www.w3.org/2000/svg";
     const paths = new Map<string, SVGPathElement>();
     const nodeEl = (k: string) => flow.querySelector<HTMLElement>(`[data-node="${k}"]`);
-    let focusKey: JobKey | null = null;
+    /* A job page locks the diagram to its own story with data-flow-job. */
+    let focusKey: JobKey | null = (flow.dataset.flowJob as JobKey | undefined) ?? null;
     let token = 0;
     let visible = false;
 

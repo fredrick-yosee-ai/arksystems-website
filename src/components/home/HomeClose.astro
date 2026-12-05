@@ -14,7 +14,7 @@
  */
 import Cta from "./Cta.astro";
 import Icon from "./Icon.astro";
-import Mark from "./Mark.astro";
+import HomeFooter from "./HomeFooter.astro";
 import { CLOSE } from "../../lib/home-demo";
 
 const nodes = [
@@ -24,15 +24,6 @@ const nodes = [
   /* Added 1 Dec 2026: the three built jobs are not the whole offer. */
   { key: "x", label: "Something else", icon: "help", x: "0px", y: "-362px" },
 ] as const;
-const foot = [
-  { label: "The workshop", href: "/workshop" },
-  { label: "For accounting firms", href: "/accounting" },
-  { label: "About", href: "/about" },
-  { label: "Contact", href: "/contact" },
-  { label: "Privacy", href: "/privacy" },
-  { label: "Terms", href: "/terms" },
-  { label: "Data handling", href: "/data-handling" },
-];
 ---
 
 <section class="final band rule-top" id="contact">
@@ -63,13 +54,5 @@ const foot = [
   </div>
 </section>
 
-<div class="wrap">
-  <footer class="foot">
-    <span class="brand" style="font-size: 15px"><Mark size={20} />ArkSystems</span>
-    <nav class="footlinks" aria-label="Footer">
-      {foot.map((l) => <a href={l.href}>{l.label}</a>)}
-    </nav>
-    <span>hello@arksystems.ca</span>
-  </footer>
-</div>
+<HomeFooter />
 
