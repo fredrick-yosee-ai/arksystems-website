@@ -410,6 +410,31 @@ if (root) {
   });
   openFaq(location.hash);
 
+  /* ---------- "What we build" menu (desktop header) ---------- */
+  /* Opens on click, closes on Escape, on a click outside, and when focus leaves it. */
+  const dd = $("[data-navdd]");
+  const ddBtn = $<HTMLButtonElement>("[data-navdd-btn]");
+  const ddPanel = $("[data-navdd-panel]");
+  if (dd && ddBtn && ddPanel) {
+    const setDd = (open: boolean) => {
+      ddBtn.setAttribute("aria-expanded", String(open));
+      ddPanel.hidden = !open;
+    };
+    ddBtn.addEventListener("click", () => setDd(ddPanel.hidden));
+    document.addEventListener("click", (e) => {
+      if (!dd.contains(e.target as Node)) setDd(false);
+    });
+    dd.addEventListener("keydown", (e) => {
+      if ((e as KeyboardEvent).key === "Escape" && !ddPanel.hidden) {
+        setDd(false);
+        ddBtn.focus();
+      }
+    });
+    dd.addEventListener("focusout", (e) => {
+      if (!dd.contains((e as FocusEvent).relatedTarget as Node)) setDd(false);
+    });
+  }
+
   /* ---------- phone menu ---------- */
 
   const burger = $<HTMLButtonElement>("[data-burger]");

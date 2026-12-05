@@ -141,6 +141,30 @@
   overflow: hidden; margin: 0 0 12px; box-shadow: var(--shadow); animation: pop .3s var(--ease) both;
 }
 .mdrop[hidden] { display: none; }
+.mdrop-k { padding: 14px 18px 6px; font-family: var(--mono); font-size: 12px; letter-spacing: .12em; text-transform: uppercase; color: var(--ink3); }
+.mdrop a.mdrop-job { display: flex; align-items: center; gap: 12px; padding: 10px 18px; border-bottom: 0; }
+.mdrop a.mdrop-job + a:not(.mdrop-job) { border-top: 1px solid var(--line); margin-top: 6px; }
+.mdrop a[aria-current="page"] { color: var(--accent-ink); }
+
+/* "What we build" menu (desktop) */
+.navdd { position: relative; }
+.navdd-btn { display: inline-flex; align-items: center; gap: 6px; background: none; border: 0; padding: 0; font: inherit; color: inherit; cursor: pointer; }
+.navdd-btn:hover, .navdd-btn[aria-expanded="true"] { color: var(--ink); }
+.navdd-btn svg { transition: transform .25s var(--ease); }
+.navdd-btn[aria-expanded="true"] svg { transform: rotate(180deg); }
+.navdd-panel {
+  position: absolute; top: calc(100% + 18px); left: 50%; transform: translateX(-50%); z-index: 50; width: 340px;
+  display: flex; flex-direction: column; gap: 4px; padding: 10px; background: var(--surface); border: 1px solid var(--line2);
+  border-radius: 20px; box-shadow: var(--shadow); animation: pop .25s var(--ease) both;
+}
+.navdd-panel[hidden] { display: none; }
+.navdd-item { display: grid; grid-template-columns: 40px minmax(0, 1fr); gap: 12px; align-items: center; padding: 10px; border-radius: 14px; color: var(--ink); transition: background .2s; }
+.navdd-item:hover, .navdd-item[aria-current="page"] { background: var(--surface2); }
+.navdd-item b { display: block; font-size: 15px; font-weight: 600; }
+.navdd-item small { display: block; font-size: 13px; color: var(--ink3); margin-top: 2px; }
+.navdd-all { display: flex; align-items: center; gap: 8px; margin-top: 4px; padding: 12px 10px 6px; border-top: 1px solid var(--line); font-size: 13.5px; font-weight: 550; color: var(--ink2); }
+.navdd-all:hover { color: var(--ink); }
+.navlinks a[aria-current="page"] { color: var(--ink); font-weight: 600; }
 .mdrop a { padding: 16px 18px; font-size: 16px; font-weight: 550; color: var(--ink); border-bottom: 1px solid var(--line); }
 .mdrop a:last-child { border-bottom: 0; }
 

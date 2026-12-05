@@ -9,14 +9,24 @@
  * phone its label shortens to "Contact" so it fits beside the menu button.
  */
 import Cta from "./Cta.astro";
+import Icon from "./Icon.astro";
 import Mark from "./Mark.astro";
 
+/* "What we build" opens a small menu of the three job pages (4 Dec 2026). Before they
+ * existed it jumped to the homepage's "Already built" section; that stays as the menu's
+ * last link. The page you are on is marked with aria-current. */
+const jobs = [
+  { label: "Quotes", sub: "Quotes you don't have to prepare", href: "/quotes", icon: "doc" },
+  { label: "Bookkeeping", sub: "Receipts and bills, filed as they arrive", href: "/bookkeeping", icon: "book" },
+  { label: "Payment tracking", sub: "Who has paid, and who still owes", href: "/payment-tracking", icon: "card" },
+];
 const links = [
-  { label: "What we build", href: "/#build" },
   { label: "How it works", href: "/#how" },
   { label: "The workshop", href: "/workshop" },
   { label: "About", href: "/about" },
 ];
+const path = Astro.url.pathname.replace(/\/+$/, "") || "/";
+const here = (href: string) => (href === path ? "page" : undefined);
 ---
 
 <header class="nav in1">
@@ -25,7 +35,21 @@ const links = [
     <span>ArkSystems</span>
   </a>
   <nav class="navlinks" aria-label="Main">
-    {links.map((l) => <a href={l.href}>{l.label}</a>)}
+    <div class="navdd" data-navdd>
+      <button type="button" class="navdd-btn" aria-expanded="false" aria-controls="navdd-panel" data-navdd-btn>
+        What we build <Icon name="chev" size={14} stroke={2.2} />
+      </button>
+      <div class="navdd-panel" id="navdd-panel" hidden data-navdd-panel>
+        {jobs.map((j) => (
+          <a class="navdd-item" href={j.href} aria-current={here(j.href)}>
+            <span class="ico ico-a"><Icon name={j.icon} size={18} /></span>
+            <span><b>{j.label}</b><small>{j.sub}</small></span>
+          </a>
+        ))}
+        <a class="navdd-all" href="/#build">See all three on the homepage <Icon name="arrow" size={14} stroke={2} /></a>
+      </div>
+    </div>
+    {links.map((l) => <a href={l.href} aria-current={here(l.href)}>{l.label}</a>)}
   </nav>
   <div class="navend">
     <Cta location="nav" size="sm" arrow={false}>
@@ -44,5 +68,9 @@ const links = [
   </div>
 </header>
 <nav class="mdrop" id="mdrop" aria-label="Menu" hidden>
-  {links.map((l) => <a href={l.href}>{l.label}</a>)}
+  <p class="mdrop-k">What we build</p>
+  {jobs.map((j) => (
+    <a class="mdrop-job" href={j.href} aria-current={here(j.href)}><span class="ico ico-a"><Icon name={j.icon} size={18} /></span>{j.label}</a>
+  ))}
+  {links.map((l) => <a href={l.href} aria-current={here(l.href)}>{l.label}</a>)}
 </nav>
