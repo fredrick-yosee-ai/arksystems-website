@@ -30,7 +30,7 @@ const PAGE_SOURCES = {
   "/bookkeeping/": ["src/pages/bookkeeping.astro", "src/components/service"],
   "/payment-tracking/": ["src/pages/payment-tracking.astro", "src/components/service"],
   "/about/": ["src/pages/about.astro"],
-  "/accounting/": ["src/pages/accounting.astro", "src/components/sections/accounting"],
+  "/accounting/": ["src/pages/accounting.astro"],
   "/workshop/": ["src/pages/workshop.astro"],
   "/contact/": ["src/pages/contact.astro", "src/components/home/ContactForm.astro"],
 };

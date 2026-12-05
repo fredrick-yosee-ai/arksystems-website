@@ -16,8 +16,10 @@ interface Props {
   items: readonly (readonly [string, string])[];
   highlights?: readonly { text: string; q: number }[];
   band?: boolean;
+  /** false hides the "Before you write" label (/accounting allows labels on two sections only). */
+  eyebrow?: boolean;
 }
-const { title, items, highlights = [], band = false } = Astro.props;
+const { title, items, highlights = [], band = false, eyebrow = true } = Astro.props;
 ---
 
 <section class:list={["sec rule-top", { band }]} id="faq">
@@ -37,7 +39,7 @@ const { title, items, highlights = [], band = false } = Astro.props;
     )}
     <div class="faq">
       <div class="headcol">
-        <p class="eyebrow rv">Before you write</p>
+        {eyebrow && <p class="eyebrow rv">Before you write</p>}
         <h2 class="h2 rv">{title}</h2>
       </div>
       <div class="rv2">

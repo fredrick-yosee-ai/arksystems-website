@@ -1,83 +1,88 @@
 ---
+/*
+ * /accounting — rebuilt 4 Dec 2026 in the new design. All cold outbound points here, never
+ * at the homepage. Copy unchanged from docs/accounting-page.md (replaced in full Aug 25
+ * 2026) and the built page, except "Before you book" → "Before you write" and the build-lab
+ * link, which now goes to /bookkeeping.
+ *
+ * Three page rules, and they are not style preferences:
+ *  - NO governance, compliance or regulatory content anywhere. Data handling is answered
+ *    once, plainly, in the FAQ.
+ *  - Document collection is ONE example, not the offer. Section 3 carries six areas; the
+ *    build lab shows one and says plainly it is one of several.
+ *  - The word "agent" appears nowhere. "AI" for the capability, "the system" for the
+ *    built thing.
+ *
+ * Carried over from CLAUDE.md:
+ *  - The build-lab panel's badge "Working system · Sample data" sits ON the panel at every
+ *    width; it licenses the sample names inside. The hero board carries no badge and so no
+ *    figures.
+ *  - The build lab is not sticky, and must not be the tallest section on the page:
+ *    sections 3 and 4 carry the argument.
+ *  - Its foot (closing line, paragraph, button) sits under the steps in the right-hand
+ *    column, about 700px wide, so nothing is squashed (the reason it once ran full
+ *    width); the button is left-aligned. Moved there to keep this section shorter than
+ *    sections 3 and 4.
+ *  - Eyebrows on the hero and the build lab only.
+ *  - Section 2's closing callout runs the full width in two columns (diagnosis left, the
+ *    question right); that is what fills the band, not a two-column head.
+ *  - No price anywhere (Nov 30 2026): section 6 says the price is fixed and agreed first.
+ *  - No location sentence; the title keeps "Vancouver" (search).
+ */
 import BaseLayout from "../layouts/BaseLayout.astro";
 import { SITE } from "../consts";
+import "@fontsource-variable/geist";
+import "@fontsource-variable/geist-mono";
+import "../styles/redesign.css";
 
-import HeroSection from "../components/sections/accounting/HeroSection.astro";
-import ProblemSection from "../components/sections/accounting/ProblemSection.astro";
-import WhereAiEarnsSection from "../components/sections/accounting/WhereAiEarnsSection.astro";
-import WhereWeStopSection from "../components/sections/accounting/WhereWeStopSection.astro";
-import BuildLabSection from "../components/sections/accounting/BuildLabSection.astro";
-import DiscoverySection from "../components/sections/accounting/DiscoverySection.astro";
-import FaqSection from "../components/sections/accounting/FaqSection.astro";
-import CloseSection from "../components/sections/accounting/CloseSection.astro";
+import HomeHeader from "../components/home/HomeHeader.astro";
+import HomeFooter from "../components/home/HomeFooter.astro";
+import Cta from "../components/home/Cta.astro";
+import Icon from "../components/home/Icon.astro";
+import ServiceFaq from "../components/service/ServiceFaq.astro";
+import ServiceClose from "../components/service/ServiceClose.astro";
 
-/*
- * /accounting — the destination for all cold outbound. Outbound never points at the
- * homepage.
- *
- * REBUILT Aug 25 2026 against the approved copy in docs/accounting-page.md, which was
- * replaced wholesale on the same day. This is a different page from the one that
- * shipped before it, not a restyle: eleven sections became eight, and three of the copy
- * file's rules cut across roughly a third of what was live.
- *
- * The three page rules, all of them worth reading before editing anything here:
- *
- * 1. NO GOVERNANCE, COMPLIANCE OR REGULATORY CONTENT. No professional conduct rules, no
- *    legislation, no privacy law, no compliance framing. The previous build carried a
- *    whole section of it — CPABC's Code, Rule 218, PIPEDA, with sourced captions. All
- *    gone. It made the page read as a compliance vendor rather than a builder, and it
- *    answered a concern before the reader had it. Data handling is answered once, in
- *    the FAQ.
- *
- * 2. DOCUMENT COLLECTION IS ONE EXAMPLE, NOT THE OFFER. Earlier drafts described one
- *    problem in every section, which made ArkSystems look like a document-collection
- *    tool. Section 3 carries six areas; section 5 shows one in detail and says plainly
- *    that it is one of several.
- *
- * 3. THE WORD "AGENT" APPEARS NOWHERE. "AI" for the capability, "the system" for the
- *    built thing. An agent is one delivery format, and naming one makes it the whole
- *    business.
- *
- * Eight sections, in the copy file's order:
- *
- *   1  Hero               the promise
- *   2  The problem        four familiar ones. No CTA — recognition only
- *   3  Where AI earns     six places. The breadth section; the reader self-identifies
- *   4  Where it stops     what we don't touch. The reassurance, not the fine print
- *   5  From our build lab the demonstration
- *   6  Discovery          one paragraph, one button, one price
- *   7  Before you book    the objections
- *   8  Close              the ask
- *
- * Order is load-bearing. 3 and 4 carry the argument and get the most space; 5
- * deliberately does not, because a demonstration given before the argument is a product
- * demo. The Stitch export renders sections in a different order and that is not
- * followed.
- *
- * EYEBROWS ON SECTIONS 1 AND 5 ONLY. The copy file specifies an eyebrow in exactly
- * those two places. Stitch added four more, each restating the heading beneath it, and
- * it also rendered one of the file's build notes as visible page copy. Build notes are
- * instructions to the builder and never appear on the page.
- *
- * FIVE CTAs, all pointing at BOOKING_URL: hero, section 3, section 5, section 6, close.
- * Labelled acc-hero / acc-where / acc-proof / acc-discovery / acc-closing so this page's
- * numbers never merge with the homepage's. Section 2 has none, by instruction.
- *
- * THREE COMPONENTS WERE DELETED in the rebuild and are recoverable from git history:
- * FitsWhatYouUseSection, DataGoesSection and ForYourClientsSection. Nothing in the new
- * copy corresponds to them; what survives of the last two lives in two FAQ answers.
- * InPracticeSection, ActualProblemSection, WhatWeBuildSection and HowItRunsSection were
- * replaced by the sections above.
- *
- * Schema: Service and FAQPage, as the copy file specifies. FAQPage is emitted by the FAQ
- * component, next to the questions it describes, so the two cannot drift apart.
- *
- * LocalBusiness is NOT emitted. The copy file says it is inherited from the shared
- * layout; it is not, and there is no JSON-LD in the layout at all. It is deliberately
- * not invented here — a LocalBusiness node needs a real street address and real hours,
- * and making either up would be a false claim on a page whose entire argument is that
- * we do not make claims we cannot stand behind. It is Fredrick's to supply.
- */
+const board = ["Client onboarding", "Document collection", "Routine client questions", "File status", "Deadline exposure"];
+
+const problems = [
+  { title: "Client records arrive late and incomplete.", body: "Work sits blocked until they come in, someone chases repeatedly, and the worst senders are the biggest clients." },
+  { title: "Qualified staff spend hours on work that needs no qualification.", body: "Sorting, re-keying, renaming, forwarding. Time billable at professional rates goes into tasks any system should be doing." },
+  { title: "The same questions arrive every week.", body: "Deadlines, missing slips, what to send and how. Each one interrupts someone mid-file to answer something answered fifty times before." },
+  { title: "File status is not visible.", body: "Which files are waiting on the client, which are ready for review, which are at risk of missing a deadline: the information exists, but nowhere it can be seen without asking." },
+];
+
+const areas = [
+  { icon: "person", title: "Client onboarding", body: "AI collects what a new client is required to provide, opens the file, and reports what remains outstanding, so onboarding takes days rather than weeks." },
+  { icon: "layers", title: "Document collection", body: "AI gathers records as they arrive, extracts the figures, codes them against your rules, and pursues what hasn't come in." },
+  { icon: "chat", title: "Routine client questions", body: "AI answers the questions your team fields every week, in your firm's own words, and passes anything unusual to a person." },
+  { icon: "clipboard", title: "File status", body: "AI reports where every file sits and what's blocking it, so partners stop asking and staff stop interrupting work to answer." },
+  { icon: "history", title: "Deadline exposure", body: "AI identifies which files are at risk weeks before the deadline rather than during it, when there's still time to act." },
+  { icon: "sheet", title: "Internal reporting", body: "AI assembles work-in-progress, realization and capacity figures continuously, so the numbers are available rather than requested." },
+];
+
+const performs = ["Collects, extracts and routes information", "Codes and categorizes against rules you set", "Stops on anything outside those rules", "Pursues what hasn't arrived", "Answers routine questions in your firm's words", "Reports status, exposure and capacity"];
+const remains = ["Every accounting decision", "Every tax position", "Every judgment call, including where the line sits between what runs automatically and what stops for a person", "What gets filed, and when", "Anything a client is advised", "Sign-off on all of it"];
+
+const intake = [
+  { who: "A. Mercer", status: "Complete", note: "12 of 12 received", tone: "paid" },
+  { who: "D. Okonjo", status: "With client", note: "Waiting on T4A", tone: "owed" },
+  { who: "S. Lavoie", status: "Following up", note: "Scan unreadable · re-requested", tone: "part" },
+  { who: "T. Byrne", status: "With client", note: "9 of 12 received", tone: "owed" },
+];
+
+const steps = [
+  { title: "Each client receives a personal upload link", body: "The system opens the season with a greeting to every client and a link of their own. No portal to learn, no account to create." },
+  { title: "Every upload is checked on arrival", body: "The system verifies that each document is valid and legible, and identifies what that client is still missing against what their filing requires." },
+  { title: "It follows up until the file is complete", body: "Wrong document, unreadable scan, missing slip: the system communicates with the client directly, back and forth, until a valid version arrives." },
+  { title: "Complete files move to a workable folder", body: "When everything required is in and verified, the set moves, organized and named, to where your team works from. What reaches your staff is ready." },
+];
+
+const faq = [
+  ["Do you perform any accounting work?", "No. We don't file, take tax positions, provide professional advice, perform assurance work or sign anything. We build the system that runs the administrative steps around your work. Your firm performs the accounting, exactly as it does now."],
+  ["Where does our client data go?", "Into systems you already own. We don't operate a platform that holds your records, so there's nothing to migrate away from if you stop working with us. Every provider in the path is named in writing before anything is connected, and you decide what runs automatically and what stops for a person."],
+  ["We tried an AI tool and it wasn't impressive.", "Common, and not a reflection on your firm. General tools perform well on work with a determinate answer and poorly on work requiring judgment. We build only the first kind, and only for work that never required your judgment."],
+  ["Who owns it when you're finished?", "You do. It operates on your accounts and the work remains your property. There's no ArkSystems subscription attached to it."],
+] as const;
 
 const serviceSchema = {
   "@context": "https://schema.org",
@@ -85,59 +90,223 @@ const serviceSchema = {
   name: "AI for accounting firm operations",
   serviceType: "Business process automation for accounting practices",
   description:
-    "AI built into the administrative work that surrounds professional work in an accounting practice — client onboarding, document collection, routine client questions, file status, deadline exposure and internal reporting. Not accounting, tax positions, assurance work or sign-off.",
-  provider: {
-    "@type": "Organization",
-    name: SITE.name,
-    url: SITE.url,
-  },
-  areaServed: {
-    "@type": "AdministrativeArea",
-    name: "Canada",
-  },
-  audience: {
-    "@type": "BusinessAudience",
-    name: "Accounting and bookkeeping firms",
-  },
+    "AI built into the administrative work that surrounds professional work in an accounting practice: client onboarding, document collection, routine client questions, file status, deadline exposure and internal reporting. Not accounting, tax positions, assurance work or sign-off.",
+  provider: { "@type": "Organization", name: SITE.name, url: SITE.url },
+  areaServed: { "@type": "AdministrativeArea", name: "Canada" },
+  audience: { "@type": "BusinessAudience", name: "Accounting and bookkeeping firms" },
   url: `${SITE.url}/accounting`,
 };
 ---
 
-{/*
-  Title and description are the approved strings from docs/accounting-page.md, used
-  character for character — the file counted them (54 and 148) and the pipe separator is
-  part of what it counted, which is why this goes through titleOverride rather than being
-  rebuilt from the site's em-dash pattern.
-
-  Two deviations from the file, both from the Aug 25 instruction that takes the location
-  line off the site:
-
-  - The description drops its closing "Across Canada." (148 chars becomes 133). It is a
-    statement about where we work, which is the thing being removed.
-  - The title KEEPS "Vancouver", and it is now the only place on the site that names the
-    location. Flagged for Fredrick rather than decided here: this is a search-targeting
-    token in a title tag, not a sentence on the page, and it is doing real work for the
-    cold queries the copy file lists. Removing a geographic signal from a title is an SEO
-    decision. Say the word and it goes too.
-*/}
+{/* Title and description are the approved strings from docs/accounting-page.md. */}
 <BaseLayout
-  title="AI for Accounting Firms"
+  title="For accounting firms"
   titleOverride="AI for Accounting Firms | ArkSystems Vancouver"
   description="We build AI into the administrative work inside your practice, never the accounting itself. A fixed price, agreed before any work starts."
+  chrome={false}
 >
-  <script
-    slot="head"
-    type="application/ld+json"
-    set:html={JSON.stringify(serviceSchema)}
-    is:inline
-  />
+  <Fragment slot="head">
+    <script type="application/ld+json" set:html={JSON.stringify(serviceSchema)} is:inline />
+  </Fragment>
 
-  <HeroSection />
-  <ProblemSection />
-  <WhereAiEarnsSection />
-  <WhereWeStopSection />
-  <BuildLabSection />
-  <DiscoverySection />
-  <FaqSection />
-  <CloseSection />
+  <div class="ark">
+    <div class="gridbg" aria-hidden="true"></div>
+    <div class="orb" aria-hidden="true"></div>
+
+    <div class="topbar">
+      <div class="wrap"><HomeHeader /></div>
+    </div>
+
+    <div class="wrap">
+      <section class="shero" id="top">
+        <div class="shero-copy">
+          <p class="eyebrow in1">For accounting firms</p>
+          <h1 class="h1 in2">AI that works inside the practice you already have.</h1>
+          <p class="lede in3">
+            ArkSystems builds AI into the administrative work that surrounds professional work:
+            onboarding, document collection, routine client questions, file status, deadline
+            exposure. Your process doesn't change. The steps that never needed a qualified person
+            stop waiting for one.
+          </p>
+          <div class="stack in4">
+            <div class="under"><Cta location="acc-hero">Get in touch — see where AI fits your practice</Cta></div>
+            <p class="small">Tell us the task consuming the most qualified time in your firm.</p>
+            <p class="atrust"><span><Icon name="check" size={14} stroke={2.6} />Built for Canadian practices</span><span><Icon name="check" size={14} stroke={2.6} />Rules you set, recorded as it goes</span></p>
+          </div>
+        </div>
+        {/* No badge, so no figures: a number in an unlabelled graphic is a claim. */}
+        <div class="shero-art in5">
+          <div class="qhero-art">
+            <div class="cboard" role="img" aria-label="The work around the work: client onboarding, document collection, routine client questions, file status and deadline exposure, each running">
+              <p class="cboard-tag">The work around the work</p>
+              {board.map((b) => (
+                <div class="cboard-row"><span>{b}</span><span class="ppill ppill-paid">Running</span></div>
+              ))}
+              <p class="cboard-foot">No portal to learn. No process to change. Every judgment stays with your people.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <section class="sec band rule-top" id="problem">
+      <div class="wrap">
+        <h2 class="h2 rv" style="max-width: 24ch">The problems are familiar. What's new is that AI can now solve them.</h2>
+        <p class="body rv2" style="margin-top: 18px; max-width: 40rem">These are the four we hear most often from practices.</p>
+        <div class="abounds">
+          {problems.map((p, i) => (
+            <div class:list={["abound", i % 2 ? "rv2" : "rv"]}>
+              <h3 class="ritem-t">{p.title}</h3>
+              <p class="ritem-b">{p.body}</p>
+            </div>
+          ))}
+        </div>
+        <div class="claim2">
+          <p class="claim2-a rv">Every one of these is now solvable with AI, inside the systems you already run.</p>
+          <p class="claim2-b rv2">The question is which one is costing your practice most, and that's what we establish first.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="sec rule-top" id="where">
+      <div class="wrap">
+        <div class="head2">
+          <h2 class="h2 rv">Six places AI earns its cost in a practice.</h2>
+          <p class="body rv2">Each of the problems above maps to work AI can run today, and there are more. These are the six places it earns its cost fastest in a practice.</p>
+        </div>
+        <div class="rgrid" style="--cols: 3">
+          {areas.map((a, i) => (
+            <div class:list={["ritem", i % 2 ? "rv2" : "rv"]}>
+              <span class="ico ico-a"><Icon name={a.icon} /></span>
+              <h3 class="ritem-t">{a.title}</h3>
+              <p class="ritem-b">{a.body}</p>
+            </div>
+          ))}
+        </div>
+        <div class="ba-after">
+          <p class="closer rv">One of these costs your practice more than the rest. It's rarely the one people expect, and it's usually never been measured.</p>
+          <div class="rv"><Cta location="acc-where">Get in touch — find out which one is yours</Cta></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="sec band rule-top" id="stops">
+      <div class="wrap">
+        <div class="head2">
+          <h2 class="h2 rv">We don't do accounting. That's the point.</h2>
+          <p class="body rv2">
+            ArkSystems doesn't file, take tax positions, provide professional advice, perform
+            assurance work or sign anything. Nobody here holds a designation and we don't imply
+            otherwise. We build the system. Your practice keeps its process, and every judgment
+            inside it.
+          </p>
+        </div>
+        <div class="fit">
+          <div class="fitcol rv">
+            <h3 class="fith">What the system performs</h3>
+            <ul>{performs.map((x) => <li><span class="fiti fiti-y"><Icon name="check" size={14} stroke={2.4} /></span>{x}</li>)}</ul>
+          </div>
+          <div class="fitcol rv2">
+            <h3 class="fith">What remains with the firm</h3>
+            <ul>{remains.map((x) => <li><span class="fiti"><Icon name="shield" size={14} stroke={2.2} /></span>{x}</li>)}</ul>
+          </div>
+        </div>
+        <p class="quote rv">Nothing we build decides anything you haven't already decided. <span>It applies rules you set, records what it did and why, and stops where your rules stop.</span></p>
+      </div>
+    </section>
+
+    <section class="sec rule-top labsec" id="lab">
+      <div class="wrap">
+        <div class="head2">
+          <div class="headcol">
+            <p class="eyebrow rv">From our build lab</p>
+            <h2 class="h2 rv">Tax season, document collection: built and working.</h2>
+          </div>
+          <p class="body rv2">
+            A working system we built for the heaviest document period in the calendar. It manages
+            client records from first contact to a filing-ready folder, and it runs without a person
+            driving it. Shown here with sample data.
+          </p>
+        </div>
+        <div class="showgrid labgrid">
+          <div class="showpanel rv">
+            <div class="qdoc" role="img" aria-label="Sample tax-season intake: four clients with their document status, and a follow-up sent automatically in the firm's name">
+              <p class="badge">Working system · Sample data</p>
+              <div class="qd-head">
+                <div><p class="qd-k">Tax season</p><p class="qd-n" style="font-size: 19px">Document intake</p></div>
+              </div>
+              <div class="qd-lines">
+                {intake.map((c) => (
+                  <div class="pd-row"><div><p class="pd-who">{c.who}</p><p class="pd-inv">{c.note}</p></div><span class={`ppill ppill-${c.tone}`}>{c.status}</span></div>
+                ))}
+              </div>
+              <div class="labmsg">
+                <p class="qd-k">Sent automatically, in your firm's name</p>
+                <p>&ldquo;The rental statement came through too dark to read. Could you send that page again?&rdquo;</p>
+              </div>
+              <div class="qd-foot">
+                <span class="qd-src">Complete files move here, organized and named</span>
+                <span class="qd-ready">Filing-ready folder</span>
+              </div>
+            </div>
+            <p class="small" style="margin-top: 16px">This is one of six areas, not the offer. We built another for <a class="ilink" href="/bookkeeping">bookkeeping</a>.</p>
+          </div>
+          {/* A compact 2x2 so this section stays shorter than sections 3 and 4, which
+              carry the argument. Re-measure if a block is ever added. */}
+          <div class="labright">
+            <ol class="labsteps">
+              {steps.map((s, i) => (
+                <li class:list={[i % 2 ? "rv2" : "rv"]}>
+                  <span class="vnum">{i + 1}</span>
+                  <h3 class="ritem-t">{s.title}</h3>
+                  <p class="ritem-b">{s.body}</p>
+                </li>
+              ))}
+            </ol>
+            <div class="labfoot">
+              <p class="closer rv">Your team opens a filing-ready folder instead of an inbox.</p>
+              <p class="body rv2">
+                No chasing during the busiest weeks of the year. No qualified time spent sorting and
+                checking uploads. Every client's file either complete or visibly waiting, and the
+                follow-up already happening.
+              </p>
+              <div class="rv" style="justify-self: start"><Cta location="acc-proof">Get in touch — ask to see it working</Cta></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="sec band rule-top" id="discovery">
+      <div class="wrap">
+        <div class="head2">
+          <h2 class="h2 rv">We run a discovery. You decide what happens after.</h2>
+          <div class="afold-copy">
+            <p class="body rv2">
+              We start with a discovery: we sit with your team, understand how the work actually
+              moves, and draw up an implementation plan with a fixed price, set by what your workflow
+              involves. If the plan makes sense to you, we build it. If it doesn't, you keep the plan
+              and owe nothing.
+            </p>
+            <div class="rv"><Cta location="acc-discovery">Get in touch</Cta></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <ServiceFaq title="What practices ask first." items={faq} eyebrow={false} />
+
+    <ServiceClose
+      eyebrow={false}
+      title="Pick the problem. We'll tell you if AI solves it."
+      body="Tell us whichever of these problems costs your practice most. We'll tell you whether AI solves it, what that would be worth, and whether it's worth building at all."
+      cta="acc-closing"
+    />
+
+    <HomeFooter />
+  </div>
 </BaseLayout>
+
+<script>
+  import "../scripts/home.ts";
+</script>
