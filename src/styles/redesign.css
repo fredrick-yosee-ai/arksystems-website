@@ -763,6 +763,46 @@
 .rlist-n { font-size: 34px; font-weight: 650; letter-spacing: -.04em; color: var(--amber); line-height: 1; }
 .rlist .ritem-b { margin-top: 6px !important; font-size: 15.5px; }
 
+/* ---------- /workshop (4 Dec 2026) ---------- */
+/* The candidate board: hero (unranked) and section 4 (ranked) are a pair. No figures, and
+ * a quiet neutral tag, never the gold badge: there are no delivered workshops to draw
+ * numbers from. */
+.cboard { position: relative; width: 100%; max-width: 440px; background: var(--surface); border: 1px solid var(--line2); border-radius: 22px; box-shadow: var(--shadow); padding: 22px; display: flex; flex-direction: column; gap: 8px; }
+.cboard-tag { align-self: flex-start; font-family: var(--mono); font-size: 12px; letter-spacing: .1em; text-transform: uppercase; color: var(--ink3); background: var(--surface2); border: 1px solid var(--line); padding: 5px 10px; border-radius: 999px; }
+.cboard-q { font-size: 20px; font-weight: 650; letter-spacing: -.02em; margin: 6px 0 6px !important; }
+.cboard-row { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 11px 14px; border-radius: 12px; background: var(--surface2); border: 1px solid var(--line); font-size: 15px; font-weight: 550; }
+.cboard-un { font-size: 12.5px; font-weight: 550; color: var(--ink3); background: var(--surface); border: 1px solid var(--line2); padding: 3px 10px; border-radius: 999px; }
+.cboard-foot { font-size: 13.5px; color: var(--ink3); margin-top: 6px !important; }
+.shortlist .cboard-row span:first-child { display: inline-flex; align-items: center; gap: 10px; }
+.sl-n { width: 24px; height: 24px; border-radius: 50%; display: grid; place-items: center; font-size: 12px; background: var(--surface); border: 1px solid var(--line2); }
+.sl-tag { font-size: 12.5px; font-weight: 600; padding: 3px 10px; border-radius: 999px; }
+.sl-first { background: #FFF5E2; border-color: rgba(245, 165, 36, .38); }
+.sl-first .sl-n { background: var(--amber); border-color: var(--amber); color: var(--on-amber); }
+.sl-first .sl-tag { background: var(--amber); color: var(--on-amber); }
+.sl-then .sl-tag { background: rgba(61, 86, 49, .12); color: var(--brand); }
+.sl-later .sl-tag { background: rgba(16, 22, 15, .06); color: var(--ink2); }
+.sl-against span:first-child { color: var(--ink3); text-decoration: line-through; text-decoration-color: rgba(16, 22, 15, .3); }
+.sl-against .sl-tag { background: rgba(16, 22, 15, .06); color: var(--ink3); }
+
+/* the two-part close of section 2: the claim heavy, the concession light */
+.claim2 { display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); gap: 56px; align-items: end; margin-top: 56px; padding-top: 40px; border-top: 1px solid var(--line2); }
+.claim2-a { font-size: clamp(22px, 2.3vw, 32px); line-height: 1.25; letter-spacing: -.025em; font-weight: 550; color: var(--ink); }
+.claim2-a span { color: var(--accent-ink); }
+.claim2-b { font-size: 16.5px; line-height: 1.6; color: var(--ink3); }
+
+/* the scope callout */
+.callout { border-left: 4px solid var(--amber); background: var(--surface); border-radius: 0 18px 18px 0; padding: 22px 26px; margin-bottom: 48px; max-width: 64rem; font-size: 16.5px; line-height: 1.65; color: var(--ink2); }
+.callout-k { font-family: var(--mono); font-size: 12px; letter-spacing: .12em; text-transform: uppercase; color: var(--accent-ink); font-weight: 600; margin-bottom: 8px !important; }
+
+/* steps running across */
+.hsteps { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 20px; }
+.hsteps li { display: flex; flex-direction: column; gap: 10px; padding-top: 18px; border-top: 2px solid var(--ink); }
+.hsteps-n { font-family: var(--mono); font-size: 13px; color: var(--accent-ink); font-weight: 600; }
+
+/* the shortlist beside the four deliverables */
+.wleave { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 56px; align-items: center; }
+.wleave-list { display: flex; flex-direction: column; gap: 10px; }
+
 .mchips { display: flex; gap: 8px; padding-left: 2px; }
 .mchip { font-size: 13.5px; font-weight: 550; padding: 6px 12px; border-radius: 999px; border: 1px solid var(--line2); background: var(--surface); color: var(--ink2); }
 .mchip-on { background: rgba(245, 165, 36, .16); border-color: rgba(245, 165, 36, .5); color: var(--accent-ink); }
@@ -838,6 +878,9 @@
   .walk-tl .wrow { gap: 24px; padding-left: 40px; }
   .tl-dot { left: 8px; top: 6px; margin-top: 0; }
   .rlist { grid-template-columns: minmax(0, 1fr); }
+  .claim2 { grid-template-columns: minmax(0, 1fr); gap: 20px; }
+  .hsteps { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 28px 20px; }
+  .wleave { grid-template-columns: minmax(0, 1fr); gap: 32px; }
 }
 
 /* ---------- tablet and below ---------- */
@@ -1011,6 +1054,10 @@
   .board { grid-template-columns: minmax(0, 1fr); }
   .bcol { min-height: 0; }
   .rlist li { grid-template-columns: 48px minmax(0, 1fr); padding: 20px 0; }
+  .hsteps { grid-template-columns: minmax(0, 1fr); gap: 24px; }
+  .callout { padding: 18px 20px; margin-bottom: 36px; }
+  .claim2 { margin-top: 40px; padding-top: 28px; }
+  .cboard { padding: 18px; }
   .rlist-n { font-size: 28px; }
   .pair-item { padding: 20px; }
   /* The flow runs top to bottom on a phone, labels shown: 1 above, 2 beside the centre,

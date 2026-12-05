@@ -31,7 +31,7 @@ const PAGE_SOURCES = {
   "/payment-tracking/": ["src/pages/payment-tracking.astro", "src/components/service"],
   "/about/": ["src/pages/about.astro", "src/components/sections/about"],
   "/accounting/": ["src/pages/accounting.astro", "src/components/sections/accounting"],
-  "/workshop/": ["src/pages/workshop.astro", "src/components/sections/workshop"],
+  "/workshop/": ["src/pages/workshop.astro"],
   "/contact/": ["src/pages/contact.astro", "src/components/sections/contact"],
 };
 

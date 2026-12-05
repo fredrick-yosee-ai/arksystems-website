@@ -1,125 +1,80 @@
 ---
+/*
+ * /workshop — rebuilt 4 Dec 2026 in the new design, with its content corrected for the
+ * end of calendar bookings. The copy is docs/workshop-page.md (approved Aug 26 2026),
+ * changed only where it promised "the free 20-minute call": the hero note, section 2's
+ * concession, the scope callout, the first FAQ and its heading, and the close. The first
+ * conversation is still free; it starts with a message now.
+ *
+ * Rules carried over from CLAUDE.md, and they still bind:
+ *  - THE WHY BEFORE THE WHAT. Section 2 argues that finding the right problem is itself
+ *    the valuable work; section 3 describes the day. Reversed, the page is an agenda.
+ *  - "AI budgets go to the wrong place" is a position, not a claim. Never add a figure.
+ *  - The page argues against its own sale in four places (section 2's concession, FAQ 1,
+ *    FAQ 2, the close). That honesty is the evidence for the ranking; keep all four.
+ *  - Section 3's scope callout protects the fee: one area per day, agreed before booking.
+ *  - The two drawings are a pair: the same five candidates, in the same order, unranked in
+ *    the hero and ranked in section 4. Change one and change the other. Neither carries a
+ *    figure or the gold badge (there are no delivered workshops to draw numbers from).
+ *  - No price anywhere (Nov 30 2026). The fee follows the scope; half is credited on a
+ *    build. The credit window and the deliverable are still Fredrick's [CONFIRM] items.
+ *  - Every button goes to /contact; none says "book the workshop".
+ *
+ * Its own layout, not the job pages': a board of candidates in the hero, a statement
+ * section, steps running across, the shortlist beside the deliverables.
+ */
 import BaseLayout from "../layouts/BaseLayout.astro";
 import { SITE } from "../consts";
+import "@fontsource-variable/geist";
+import "@fontsource-variable/geist-mono";
+import "../styles/redesign.css";
 
-import HeroSection from "../components/sections/workshop/HeroSection.astro";
-import ProblemStatementSection from "../components/sections/workshop/ProblemStatementSection.astro";
-import OnTheDaySection from "../components/sections/workshop/OnTheDaySection.astro";
-import LeaveWithSection from "../components/sections/workshop/LeaveWithSection.astro";
-import WhatItCostsSection from "../components/sections/workshop/WhatItCostsSection.astro";
-import FaqSection from "../components/sections/workshop/FaqSection.astro";
-import CloseSection from "../components/sections/workshop/CloseSection.astro";
+import HomeHeader from "../components/home/HomeHeader.astro";
+import HomeFooter from "../components/home/HomeFooter.astro";
+import Cta from "../components/home/Cta.astro";
+import Icon from "../components/home/Icon.astro";
+import ServiceFaq from "../components/service/ServiceFaq.astro";
+import ServiceClose from "../components/service/ServiceClose.astro";
 
-/*
- * /workshop — the AI Opportunity Workshop. Built Aug 26 2026 against the approved copy
- * in docs/workshop-page.md. It had been a footer link to a 404 since the site shipped.
- *
- * REWORKED THE SAME DAY against a replaced copy file. The first version described the
- * workshop; this one argues for it. Section 2 was rewritten end to end — it used to say
- * who the workshop is for, and now it says why the first decision is the one that costs,
- * which is a different and much harder job. The hero, the close heading, the meta
- * description and one FAQ answer changed with it. See CLAUDE.md for what moved and why.
- *
- * WHO ARRIVES HERE: someone who has read another ArkSystems page, agrees with it, and
- * cannot name a single problem to start with. They have several candidates and no way to
- * rank them. The page has to make choosing the workshop feel like the sensible move
- * rather than an admission that they don't know their own business — which is why not one
- * line on it implies the reader is disorganised or behind. The standing rule holds here
- * as everywhere: blame the work, never the owner.
- *
- * THE FIRST JOB, BEFORE ANY OTHER, is establishing that identifying the right problem is
- * itself the valuable work. Until that lands, a workshop reads as a fee charged before
- * the real work starts. Once it lands, the workshop IS the work — the decision every
- * dollar spent afterwards depends on. Section 2 does that job and nothing else does.
- *
- * THE SECOND JOB is answering the question the free call creates: why pay for this when
- * the call costs nothing? The answer, in section 6 and again in section 2 and again in
- * the close, is that they do different jobs. Discovery examines one problem already
- * identified. The workshop is for when nothing has been identified, or when there are
- * several candidates and no basis to rank them.
- *
- * ORDER MATTERS, AND THE COPY FILE MAKES IT A BUILD NOTE: the why comes before the what.
- * Section 2 argues the value of the decision; section 3 describes the day. Reversing them
- * turns the page into an agenda — a schedule offered to someone who has not yet accepted
- * that the day is worth buying.
- *
- * THE PAGE ARGUES AGAINST ITS OWN SALE IN FOUR PLACES, and this is the thing most likely
- * to be tidied away by a future edit. Section 2's closing concession ("if you can already
- * name the one thing you'd fix, you don't need a workshop"), the first FAQ answer, the
- * second FAQ answer ("some businesses can, and should… use it"), and the close. That
- * concession is the evidence for the claim the page is actually making — that the ranking
- * we produce is honest. Remove it and the page is a brochure.
- *
- * Seven sections, in the copy file's order:
- *
- *   1  Hero                the thesis: the expensive decision is which problem, not which tool
- *   2  The problem statement  THE ARGUMENT. Why the first decision is the one that costs. No CTA
- *   3  What happens on the day  the method
- *   4  What you leave with  the deliverable. No CTA
- *   5  What it costs       the only price section. "From" is load-bearing
- *   6  Before you book     the objections
- *   7  Close               the ask
- *
- * FOUR CTAs, all pointing at BOOKING_URL: hero, section 3, section 5, close. Labelled
- * ws-hero / ws-day / ws-cost / ws-closing so this page's numbers never merge with the
- * other two. Sections 2, 4 and 6 carry none, deliberately — 2 and 4 do recognition and
- * delivery work, and 6 exists to remove objections rather than to ask.
- *
- * EVERY BUTTON BOOKS THE FREE CALL, NOT THE WORKSHOP. The Cal.com event behind
- * BOOKING_URL is the 20-minute discovery call. A button labelled "Book the workshop"
- * would be false as well as off-message.
- *
- * "AI BUDGETS GO TO THE WRONG PLACE" IN SECTION 2 IS A POSITION, NOT A CLAIM, and the
- * copy file's claims section names it. It carries no figure and no attribution, which is
- * what keeps it inside the claims rules. DO NOT ADD A STATISTIC TO IT — no percentage, no
- * survey, no "studies show". The moment it acquires a number it becomes a claim needing a
- * source, and there isn't one.
- *
- * ONE EYEBROW, on the hero. The copy file specifies it there and nowhere else, and every
- * other section's heading is already its own short name — an eyebrow above "Before you
- * book" sets the phrase twice and has a screen reader announce it twice.
- *
- * NOT LINKED FROM THE HOMEPAGE OR /accounting, by Fredrick's instruction of Aug 26 2026.
- * The copy file asks for links from the homepage's method section and from every
- * industry page's offer block. Neither is built. /accounting in particular stopped
- * selling the workshop on Aug 25 — section 6 there is one paragraph and one button, and
- * what gets recommended is decided on the call. Nav and footer carry this page for now.
- *
- * TWO ILLUSTRATIONS, and they are a pair: the hero draws the reader's position (five
- * candidates, identical rows, nothing to choose between them) and section 4 draws the
- * same five after the day (ranked, weighted, one ruled out). Neither carries a single
- * figure — there are no delivered workshops to draw numbers from, and a number in an
- * illustration is a claim whatever the copy around it says. Neither carries the gold
- * "Working system · Sample data" badge either; that badge means a system that genuinely
- * runs, and keeping it meaning one thing is what keeps it worth anything.
- *
- * Schema: Service and FAQPage, as the copy file specifies. FAQPage is emitted by the FAQ
- * component, next to the questions it describes, so the two cannot drift apart.
- *
- * LocalBusiness is NOT emitted here either, for the same reason as on /accounting: it
- * needs a real street address and real hours, and inventing either would be a false claim
- * on a page whose entire argument is that we do not do that.
- *
- * FIVE THINGS THE COPY FILE FLAGS FOR CONFIRMATION BEFORE THIS PAGE SHIPS — they are in
- * its own [CONFIRM] section, they are Fredrick's to answer, and two of them are real
- * exposure rather than tidying:
- *
- *   1. THE DELIVERABLE. Section 4 states the document carries an indicative figure per
- *      candidate. That is the strongest reason to pay for a workshop rather than wait for
- *      free discovery, and it is only true if that is genuinely what gets produced.
- *   2. THE CREDIT WINDOW. Section 5 states the credit with no expiry. An open-ended
- *      credit is a liability that never closes. If a window applies it belongs in the
- *      proposal, not on the page.
- *   3. DELIVERY TIMING. FAQ six says "shortly after the day". Honest as written because
- *      it promises nothing specific. Replace it once a real commitment exists — and until
- *      then do not invent a number, because a stated turnaround is a delivery timeline.
- *   4. WHETHER THE PRICE VARIES BY SCOPE. Section 5 says the fee follows scope. If it is
- *      really one flat fee, that section is inaccurate. (No figure is published any more —
- *      prices came off the site on 30 Nov 2026 — but the sentence still has to be true.)
- *   5. WHAT COUNTS AS ONE AREA. Section 3's scope callout is the boundary that protects
- *      the fee. Without an internal definition, a client can reasonably expect the day to
- *      cover everything they mention.
- */
+/* The five candidates, shared in this order by the hero board and the shortlist. */
+const candidates = ["Quoting", "Client onboarding", "Reporting", "Client questions", "Document handling"];
+const ranked = [
+  { name: "Document handling", tag: "Build first", tone: "first" },
+  { name: "Quoting", tag: "Then", tone: "then" },
+  { name: "Client onboarding", tag: "Then", tone: "then" },
+  { name: "Reporting", tag: "Later", tone: "later" },
+  { name: "Client questions", tag: "Advise against", tone: "against" },
+];
+
+const why = [
+  { icon: "layers", title: "A list is not a decision.", body: "Quoting, onboarding, reporting, client questions, document handling: all plausible, none obviously first. Ranked by opinion, they produce the same discussion every quarter and no build." },
+  { icon: "calc", title: "Nothing has been measured.", body: "What each candidate actually costs you, in time, delay, rework and capacity, is rarely known. Without those figures there's no basis for choosing, and no way to judge afterwards whether the build was worth what it cost." },
+  { icon: "help", title: "Not every candidate is an AI problem.", body: "Some need a process change, or better use of software you already license. Establishing which is which before a budget is committed is worth more than the day costs." },
+];
+
+const day = [
+  { title: "We map the work as it runs.", body: "Who touches each process, how often, and where it waits. Delay accounts for most of the cost in most workflows and appears in nobody's budget." },
+  { title: "We put figures against each candidate.", body: "Built from your numbers, with every assumption stated openly so you can challenge it." },
+  { title: "We test what AI actually does.", body: "Some candidates are AI problems. Others need a process change or better use of software you already license. We separate them." },
+  { title: "We rank them.", body: "By what each is costing you now, against what it would take to fix." },
+];
+
+const leave = [
+  { icon: "layers", title: "A ranked shortlist.", body: "Every candidate within the agreed scope, ordered by what it costs your business today." },
+  { icon: "calc", title: "What each would take.", body: "Scope, and an indicative figure, so the shortlist is a decision rather than a wish list." },
+  { icon: "check", title: "A recommendation on what to build first.", body: "With the reasoning, so you can disagree with it on the evidence." },
+  { icon: "x", title: "What we'd advise against.", body: "Candidates that look attractive and aren't worth building, and why." },
+];
+
+const faq = [
+  ["Why would I pay for this when talking to you is free?", "They do different jobs. The first conversation, and the discovery that follows it, examines one problem you've already identified. The workshop is for when nothing has been identified yet, or when there are several candidates and no way to rank them. If you can name your one problem, skip the workshop. We'll tell you so when we reply."],
+  ["Can't we work out our own priorities internally?", "Some businesses can, and should. It takes someone with time to measure what each candidate costs, and current knowledge of what AI does well and where it still fails. Where that combination exists in-house, use it. Where it doesn't, the ranking stays a matter of opinion and the decision keeps getting deferred."],
+  ["What if the workshop concludes we shouldn't build anything?", "Then that's the recommendation, in writing, with the reasoning. Knowing that a job isn't worth automating is worth more than discovering it after paying for a build."],
+  ["We're a larger business. Is one day enough?", "Often not, and we'd rather say so before you book. One day covers one area properly. Covering several means either a longer engagement or picking the area most worth examining first. Usually the second, because a ranked list of one area you can act on beats a survey of five you can't."],
+  ["Who needs to be in the room?", "The people who perform the work, and someone who can make a decision. A day spent only with management produces a description of the process rather than the process."],
+  ["Do we have to implement with you?", "No. The document is yours. The credit exists because we'd like to build it, not because you're committed to us."],
+  ["How long before we get the recommendation?", "Shortly after the day, while the detail is still current. We agree the date when the workshop is booked."],
+] as const;
 
 const serviceSchema = {
   "@context": "https://schema.org",
@@ -127,49 +82,207 @@ const serviceSchema = {
   name: "AI Opportunity Workshop",
   serviceType: "AI opportunity assessment workshop",
   description:
-    "A day spent on one agreed area of a business, establishing which problem is worth pointing AI at: mapping how the work actually runs, putting figures against each candidate, separating the AI problems from the process problems, and producing a ranked shortlist with a written recommendation on what to build first — and what to build not at all.",
-  provider: {
-    "@type": "Organization",
-    name: SITE.name,
-    url: SITE.url,
-  },
-  areaServed: {
-    "@type": "AdministrativeArea",
-    name: "Canada",
-  },
+    "A day spent on one agreed area of a business, establishing which problem is worth pointing AI at: mapping how the work actually runs, putting figures against each candidate, separating the AI problems from the process problems, and producing a ranked shortlist with a written recommendation on what to build first, and what not to build at all.",
+  provider: { "@type": "Organization", name: SITE.name, url: SITE.url },
+  areaServed: { "@type": "AdministrativeArea", name: "Canada" },
   url: `${SITE.url}/workshop`,
 };
 ---
 
-{/*
-  Title and description are the approved strings from docs/workshop-page.md, used
-  character for character — the file counted them (52 and 146) and the pipe separator is
-  part of what it counted, which is why this goes through titleOverride rather than being
-  rebuilt from the site's em-dash pattern.
-
-  The title carries "Vancouver", which is now the third and last place on the site that
-  names the location. Fredrick's decision of Aug 26 2026, taken on the same reasoning as
-  the two existing ones: a title tag is a search-targeting string rather than a sentence
-  on a page, and the copy file's target queries are local. No sentence anywhere on this
-  page names a place.
-*/}
+{/* Title and description are the approved strings from docs/workshop-page.md. */}
 <BaseLayout
-  title="AI Opportunity Workshop"
+  title="The workshop"
   titleOverride="AI Opportunity Workshop | ArkSystems Vancouver"
   description="Not sure where AI fits your business? One day on one area of your operation, ending with a ranked shortlist and what to build first."
+  chrome={false}
 >
-  <script
-    slot="head"
-    type="application/ld+json"
-    set:html={JSON.stringify(serviceSchema)}
-    is:inline
-  />
+  <Fragment slot="head">
+    <script type="application/ld+json" set:html={JSON.stringify(serviceSchema)} is:inline />
+  </Fragment>
 
-  <HeroSection />
-  <ProblemStatementSection />
-  <OnTheDaySection />
-  <LeaveWithSection />
-  <WhatItCostsSection />
-  <FaqSection />
-  <CloseSection />
+  <div class="ark">
+    <div class="gridbg" aria-hidden="true"></div>
+    <div class="orb" aria-hidden="true"></div>
+
+    <div class="topbar">
+      <div class="wrap"><HomeHeader /></div>
+    </div>
+
+    <div class="wrap">
+      <section class="shero" id="top">
+        <div class="shero-copy">
+          <p class="eyebrow in1">The workshop</p>
+          <h1 class="h1 in2">Before you build AI, find out where it actually pays.</h1>
+          <p class="lede in3">
+            The expensive decision in an AI project isn't which tool. It's which problem you
+            point AI at. Most businesses have several candidates, no figures behind any of them,
+            and no way to rank them. The workshop is a day spent establishing that ranking on one
+            agreed area of your operation: what's worth building, what it's worth, and what to
+            build first.
+          </p>
+          <div class="stack in4">
+            <div class="under"><Cta location="ws-hero">Get in touch</Cta></div>
+            <p class="small">Getting in touch costs nothing, and we'll tell you whether a workshop is the right first step. Sometimes it isn't.</p>
+          </div>
+        </div>
+        <div class="shero-art in5">
+          <div class="qhero-art">
+            <div class="cboard" role="img" aria-label="Before the workshop: five candidate areas, all unranked, with no way to choose between them">
+              <p class="cboard-tag">Before the workshop</p>
+              <p class="cboard-q">Where should AI go first?</p>
+              {candidates.map((c) => (
+                <div class="cboard-row"><span>{c}</span><span class="cboard-un">Unranked</span></div>
+              ))}
+              <p class="cboard-foot">Five plausible answers, and no way to choose between them.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <section class="sec band rule-top" id="problem">
+      <div class="wrap">
+        <div class="head2">
+          <h2 class="h2 rv">Getting the problem statement right is the work.</h2>
+          <p class="body rv2">
+            Almost every business can list things AI might improve. Very few can say which one is
+            costing them most, and almost none have measured it. That gap is where AI budgets go to
+            the wrong place: a system that works exactly as specified, running on a process that was
+            never the expensive one. The build is rarely the risk. The problem statement is.
+          </p>
+        </div>
+        <div class="rgrid" style="--cols: 3">
+          {why.map((w, i) => (
+            <div class:list={["ritem", i % 2 ? "rv2" : "rv"]}>
+              <span class="ico ico-a"><Icon name={w.icon} /></span>
+              <h3 class="ritem-t">{w.title}</h3>
+              <p class="ritem-b">{w.body}</p>
+            </div>
+          ))}
+        </div>
+        {/* Two parts at deliberately different weights: the claim in display type, the
+            concession lighter. At equal weight the second reads as a retraction. */}
+        <div class="claim2">
+          <p class="claim2-a rv">
+            Finding the right problem, putting a figure against it, and knowing what AI can
+            genuinely do about it today: that's the work we do on the day. <span>What you're
+            buying is the decision, made on evidence.</span>
+          </p>
+          <p class="claim2-b rv2">
+            If you can already name the one thing you'd fix, you don't need a workshop. Tell us
+            when you write and we'll go straight to discovery.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <section class="sec rule-top" id="day">
+      <div class="wrap">
+        <div class="head2">
+          <h2 class="h2 rv">A day with your team, on your workflows.</h2>
+          <p class="body rv2">
+            We spend the day with the people who actually do the work, not only the people who
+            describe it. We follow real workflows end to end, establish where time and money go,
+            and test each candidate against what AI can genuinely do today.
+          </p>
+        </div>
+        {/* The scope callout is the boundary that protects the fee. "Do not cut", per the
+            copy file; it and FAQ 4 have to keep saying the same thing. */}
+        <div class="callout rv">
+          <p class="callout-k">What a day covers</p>
+          <p>
+            A day covers one area of a business, not all of it. Before booking, we agree which
+            area and roughly how many workflows are in scope: client intake, month-end, quoting,
+            whatever is costing you most. A larger operation, or several departments, needs more
+            than a day, and we'll tell you that before you book rather than halfway through.
+          </p>
+        </div>
+        <ol class="hsteps">
+          {day.map((d, i) => (
+            <li class:list={[i % 2 ? "rv2" : "rv"]}>
+              <span class="hsteps-n">0{i + 1}</span>
+              <h3 class="ritem-t">{d.title}</h3>
+              <p class="ritem-b">{d.body}</p>
+            </li>
+          ))}
+        </ol>
+        <div class="after rv"><Cta location="ws-day">Get in touch</Cta></div>
+      </div>
+    </section>
+
+    <section class="sec band rule-top" id="leave">
+      <div class="wrap">
+        <div class="head2">
+          <h2 class="h2 rv">A document you can act on, whoever you act with.</h2>
+          <p class="body rv2">
+            The workshop ends with a written recommendation. It's yours to keep and yours to use,
+            including with somebody else, if you'd rather.
+          </p>
+        </div>
+        <div class="wleave">
+          <div class="wleave-list">
+            {leave.map((l, i) => (
+              <div class:list={["folder-file", i % 2 ? "rv2" : "rv"]}>
+                <span class="ico ico-a"><Icon name={l.icon} /></span>
+                <div><p class="ritem-t">{l.title}</p><p class="ritem-b">{l.body}</p></div>
+              </div>
+            ))}
+          </div>
+          <div class="rv2">
+            <div class="cboard shortlist" role="img" aria-label="After the day, an example structure: the same five candidates ranked, document handling first, client questions advised against">
+              <p class="cboard-tag">After the day · Example structure</p>
+              <p class="cboard-q">Ranked shortlist</p>
+              {ranked.map((r, i) => (
+                <div class:list={["cboard-row", `sl-${r.tone}`]}>
+                  <span><b class="sl-n">{i + 1}</b>{r.name}</span>
+                  <span class="sl-tag">{r.tag}</span>
+                </div>
+              ))}
+              <p class="cboard-foot">Indicative figure, scope and reasoning against every row.</p>
+            </div>
+          </div>
+        </div>
+        <p class="closer rv">If the answer is that nothing here is worth building yet, that's what the document says.</p>
+      </div>
+    </section>
+
+    <section class="sec rule-top" id="cost">
+      <div class="wrap">
+        <div class="head2">
+          <h2 class="h2 rv">The fee follows the scope, and half of it is credited if you build.</h2>
+          <p class="body rv2">
+            It depends on how much of the operation we're examining and how many workflows are
+            involved. It's agreed before the day is booked and doesn't change afterwards. If you go
+            ahead with an implementation, half the workshop fee comes off the build price.
+          </p>
+        </div>
+        <div class="pair">
+          <div class="pair-item rv">
+            <h3 class="ritem-t">One area, one day</h3>
+            <p class="ritem-b">A single area is one day. A business large enough to need several areas examined is a larger engagement, priced accordingly, and we'll say so before you commit rather than after.</p>
+          </div>
+          <div class="pair-item rv2">
+            <h3 class="ritem-t">Building is priced the same way</h3>
+            <p class="ritem-b">On what the work involves, which is precisely what the workshop establishes.</p>
+          </div>
+        </div>
+        <div class="after rv"><Cta location="ws-cost">Get in touch</Cta></div>
+      </div>
+    </section>
+
+    <ServiceFaq title="What people ask about the workshop." items={faq} band />
+
+    <ServiceClose
+      band={false}
+      title="Decide it on evidence."
+      body="Writing to us costs nothing, and we'll work out with you whether a workshop is your right first step. If you already know your one problem, we'll say so and go straight to discovery instead."
+      cta="ws-closing"
+    />
+
+    <HomeFooter />
+  </div>
 </BaseLayout>
+
+<script>
+  import "../scripts/home.ts";
+</script>
