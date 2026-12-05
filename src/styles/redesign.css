@@ -875,6 +875,11 @@
 .labsec { padding: 88px 0; } /* keeps the build lab shorter than sections 3 and 4; re-measure if anything is added */
 .labfoot .closer { margin-top: 0 !important; }
 
+/* homepage, 4 Dec 2026: links on the "Where the time goes" rows that have a page */
+.plink { display: inline-flex; align-items: center; gap: 6px; margin-top: auto; padding-top: 4px; font-size: 14px; font-weight: 600; color: var(--accent-ink); }
+.plink:hover { color: var(--ink); }
+.how-rgrid { margin-top: 0; }
+
 .mchips { display: flex; gap: 8px; padding-left: 2px; }
 .mchip { font-size: 13.5px; font-weight: 550; padding: 6px 12px; border-radius: 999px; border: 1px solid var(--line2); background: var(--surface); color: var(--ink2); }
 .mchip-on { background: rgba(245, 165, 36, .16); border-color: rgba(245, 165, 36, .5); color: var(--accent-ink); }

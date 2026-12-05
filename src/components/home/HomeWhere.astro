@@ -16,9 +16,9 @@ import Icon from "./Icon.astro";
 
 const problems = [
   { icon: "mail", title: "Inquiries wait until the evening.", body: "They're read as they arrive, and you see straight away what needs you." },
-  { icon: "doc", title: "A quote takes longer than it should.", body: "The quote is prepared from your own prices and margins, ready for you to send." },
-  { icon: "card", title: "Nobody's sure who still owes you.", body: "Payments are matched to the right job, and what's owed stays in front of you." },
-  { icon: "receipt", title: "Receipts pile up until month-end.", body: "Bills and receipts are filed as they come in, ready for your accountant." },
+  { href: "/quotes", icon: "doc", title: "A quote takes longer than it should.", body: "The quote is prepared from your own prices and margins, ready for you to send." },
+  { href: "/payment-tracking", icon: "card", title: "Nobody's sure who still owes you.", body: "Payments are matched to the right invoice, and what's owed stays in front of you." },
+  { href: "/bookkeeping", icon: "receipt", title: "Receipts pile up until month-end.", body: "Bills and receipts are filed as they come in, ready for your accountant." },
   { icon: "history", title: "Follow-ups slip.", body: "A quote with no answer, or a job with money owing, comes back to you on time." },
   { icon: "chat", title: "The same questions, every week.", body: "Common answers are drafted for you to check and send." },
   { icon: "layers", title: "Information lives in five places.", body: "It's brought together in one place you can ask, kept in your own accounts." },
@@ -43,6 +43,7 @@ const problems = [
           <span class="ico"><Icon name={pr.icon} /></span>
           <h3 class="h3 h3-sm">{pr.title}</h3>
           <p class="body body-xs">{pr.body}</p>
+          {"href" in pr && <a class="plink" href={pr.href}>See how it works <Icon name="arrow" size={14} stroke={2} /></a>}
         </article>
       ))}
     </div>
