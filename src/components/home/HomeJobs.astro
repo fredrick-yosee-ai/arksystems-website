@@ -40,8 +40,8 @@ const jobs = [
 ] as const;
 
 /* Job pages that exist. A card links to its page once the page ships; until then it
- * scrolls to the flow diagram. /quotes shipped 4 Dec 2026. */
-const pages: Partial<Record<string, string>> = { q: "/quotes" };
+ * scrolls to the flow diagram. /quotes and /bookkeeping shipped 4 Dec 2026. */
+const pages: Partial<Record<string, string>> = { q: "/quotes", b: "/bookkeeping" };
 ---
 
 <section class="sec rule-top" id="build">

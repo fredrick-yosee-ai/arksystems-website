@@ -1,0 +1,42 @@
+---
+/*
+ * Job-page "How it works" as drawn screens, one per step, alternating left and right
+ * (the /quotes pattern, 4 Dec 2026). The page passes the screens as named slots,
+ * shot1…shot5, so each page draws its own while the rhythm stays shared.
+ *
+ * Screens are HTML, not images: sharp at every width and readable (nothing under 12px).
+ * Any screen holding sample names or amounts carries the "Working system · Sample data"
+ * badge on itself.
+ */
+import Cta from "../home/Cta.astro";
+import type { CtaLocation } from "../../consts";
+
+interface Props {
+  title: string;
+  steps: readonly { title: string; body: string }[];
+  cta: CtaLocation;
+  ctaLabel: string;
+}
+const { title, steps, cta, ctaLabel } = Astro.props;
+const shots = await Promise.all(steps.map((_, i) => Astro.slots.render(`shot${i + 1}`)));
+---
+
+<section class="sec rule-top" id="how">
+  <div class="wrap">
+    <p class="eyebrow rv">How it works</p>
+    <h2 class="h2 rv" style="margin-top: 18px; max-width: 22ch">{title}</h2>
+    <ol class="walk">
+      {steps.map((s, i) => (
+        <li class:list={["wrow", { "wrow-flip": i % 2 === 1 }]}>
+          <div class="wtext rv">
+            <p class="wnum"><span class="vnum">{i + 1}</span>Step {i + 1}</p>
+            <h3 class="h3">{s.title}</h3>
+            <p class="body">{s.body}</p>
+          </div>
+          <div class="wshot rv2" set:html={shots[i]} />
+        </li>
+      ))}
+    </ol>
+    <div class="after rv"><Cta location={cta}>{ctaLabel}</Cta></div>
+  </div>
+</section>

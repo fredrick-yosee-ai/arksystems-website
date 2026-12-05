@@ -1,0 +1,52 @@
+---
+/*
+ * A sample supplier bill, read and filed. The /bookkeeping hero (animated: the lines are
+ * read in, the GST and total land, then "Filed") and walkthrough step 2 (static).
+ *
+ * THE BADGE sits on it at every width: it licenses the names and amounts. All invented;
+ * nothing from the first client's system. It matches the homepage demo's bookkeeping
+ * story: Northside Wholesale, invoice 22871, four lines, GST $31.40, filed under Supplies.
+ * The four lines add up to $628.00, and 5% of that is the $31.40.
+ */
+interface Props {
+  animate?: boolean;
+}
+const { animate = false } = Astro.props;
+
+const lines = [
+  ["Shipping boxes", "× 60", "$312.00"],
+  ["Stretch wrap", "× 4", "$135.00"],
+  ["Labels", "× 10 rolls", "$94.60"],
+  ["Packing tape", "× 24", "$86.40"],
+];
+---
+
+<div class:list={["qdoc", { "qdoc-anim": animate }]} aria-label="Sample supplier bill, read line by line and filed" role="img">
+  <p class="badge">Working system · Sample data</p>
+  <div class="qd-head">
+    <div>
+      <p class="qd-k">Supplier bill</p>
+      <p class="qd-n" style="font-size: 19px">Northside Wholesale</p>
+    </div>
+    <div class="qd-to">
+      <p class="qd-k">Invoice</p>
+      <p class="qd-v">22871</p>
+    </div>
+  </div>
+  <div class="qd-lines">
+    {lines.map(([item, qty, amt], i) => (
+      <div class="qd-line" style={`--i: ${i}`}>
+        <span class="qd-item">{item}<em> {qty}</em></span>
+        <span class="qd-amt">{amt}</span>
+      </div>
+    ))}
+  </div>
+  <div class="qd-sum">
+    <div class="qd-row" style="--i: 4"><span>GST 5%</span><span>$31.40</span></div>
+    <div class="qd-row qd-total" style="--i: 5"><span>Total</span><span>$659.40</span></div>
+  </div>
+  <div class="qd-foot">
+    <span class="qd-src">Category: Supplies · original attached</span>
+    <span class="qd-ready">Filed</span>
+  </div>
+</div>

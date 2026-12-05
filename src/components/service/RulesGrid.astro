@@ -10,14 +10,16 @@ interface Props {
   items: readonly { icon: string; title: string; body: string }[];
   closing?: string;
   closingAccent?: string;
+  id?: string;
+  band?: boolean;
 }
-const { title, items, closing, closingAccent } = Astro.props;
+const { title, items, closing, closingAccent, id = "rules", band = true } = Astro.props;
 ---
 
-<section class="sec band rule-top" id="rules">
+<section class:list={["sec rule-top", { band }]} id={id}>
   <div class="wrap">
     <h2 class="h2 rv">{title}</h2>
-    <div class="rgrid">
+    <div class="rgrid" style={`--cols: ${items.length}`}>
       {items.map((r, i) => (
         <div class:list={["ritem", i % 2 ? "rv2" : "rv"]}>
           <span class="ico ico-a"><Icon name={r.icon} /></span>

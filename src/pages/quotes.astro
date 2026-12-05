@@ -35,8 +35,31 @@ import ServiceProof from "../components/service/ServiceProof.astro";
 import ServiceFaq from "../components/service/ServiceFaq.astro";
 import ServiceClose from "../components/service/ServiceClose.astro";
 import QuoteDoc from "../components/service/quotes/QuoteDoc.astro";
-import QuotesCompare from "../components/service/quotes/QuotesCompare.astro";
+import ServiceCompare from "../components/service/ServiceCompare.astro";
 import QuotesWalkthrough from "../components/service/quotes/QuotesWalkthrough.astro";
+
+/* Three ways to send a quote (Fredrick, 4 Dec 2026). The software column names no
+ * product and makes no claim about price or quality. */
+const compare = [
+  {
+    key: "hand",
+    label: "By hand",
+    steps: [["mail", "Read the inquiry"], ["sheet", "Open your price list"], ["calc", "Work it out on a calculator"], ["doc", "Type up the quote"], ["draft", "Write the email and attach it"], ["history", "Remember to follow up"]],
+    note: "The same details, handled again at every step.",
+  },
+  {
+    key: "soft",
+    label: "With quoting software",
+    steps: [["mail", "Read the inquiry"], ["person", "Retype the customer into the app"], ["layers", "Pick each item from its catalogue"], ["refresh", "Keep its prices in step with yours"], ["draft", "Export the quote, then email it"], ["phone", "Check the app for replies"]],
+    note: "Another app to learn, and to keep up to date.",
+  },
+  {
+    key: "ark",
+    label: "Prepared for you",
+    steps: [["mail", "The inquiry comes in"], ["tag", "The quote is prepared from your price list"], ["check", "You check it and send"]],
+    note: "Done once, in the tools you already use.",
+  },
+] as const;
 
 const rules = [
   { icon: "tag", title: "Prices follow your rules", body: "Your price list, your margins, your minimums. Never a price of its own." },
@@ -110,7 +133,11 @@ const serviceSchema = {
       </ServiceHero>
     </div>
 
-    <QuotesCompare />
+    <ServiceCompare
+      title="Most quotes take six steps. Yours can take three."
+      lede="Quoting by hand and quoting software both have you handling the same details more than once. This reads the inbox you already have, prices from your own list, and leaves the sending to you."
+      cols={compare}
+    />
 
     <QuotesWalkthrough />
 

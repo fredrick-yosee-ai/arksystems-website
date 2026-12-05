@@ -14,6 +14,30 @@ shown on the homepage does.
 elements. **Build note:** lines never appear on the page. `[CONFIRM n]` points to the list at the
 end.
 
+### Refreshed and built 4 Dec 2026, in the /quotes layout
+
+`src/pages/bookkeeping.astro` is the record of what shipped. Changes from the copy below:
+
+- **No calendar.** Every "Book 20 minutes", "Twenty minutes…", "on the call" and "Before you book"
+  is gone; CTAs read "Get in touch" and go to `/contact`.
+- **H1: "Bookkeeping you don't have to catch up on."** It pairs with /quotes' "Quotes you don't
+  have to prepare." Subhead paragraph 2 (we don't replace the accountant) stays in the first
+  screen, as the rule at the top of this file requires.
+- **Hero visual:** a sample supplier bill being read and filed (badged), matching the homepage
+  demo: Northside Wholesale, invoice 22871, four lines, GST $31.40, filed under Supplies.
+- **Section 2 became a three-way comparison:** by hand (6 steps), with an expense app (6 steps),
+  filed for you (3 steps). The app column names no product and makes no claim about price or
+  quality. The old H2 and blocks are dropped; "Every receipt takes six steps. Yours can take
+  three." is the heading; "blame the work" holds in the lede. No trade wording ("a fuel receipt
+  in the truck" is gone).
+- **Section 3:** four drawn screens (inbox, the bill read line by line, the question with two
+  suggestions, the finished month), each badged. Replaces the ExpenseCapturePanel.
+- **Sections 4 and 5:** compact icon grids. Section 5's closing line, "We don't file anything
+  with the CRA", is unchanged and must survive being quoted alone.
+- **Section 6:** a strip, no figures, linking to /quotes.
+- **Section 7 ("Where this works") removed,** as on /quotes.
+- **Section 8:** all seven questions kept, with six short answers above them.
+
 ---
 
 ## The rule this page lives or dies by

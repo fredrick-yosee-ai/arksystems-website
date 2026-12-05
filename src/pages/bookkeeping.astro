@@ -1,0 +1,235 @@
+---
+/*
+ * /bookkeeping — the second job page. Built 4 Dec 2026 from docs/rebuild/bookkeeping-page.md,
+ * refreshed the same day, in the /quotes layout Fredrick chose (show, don't tell).
+ *
+ * Rules this page lives by:
+ *  - The first screen says we do not replace the accountant or bookkeeper. Someone
+ *    searching "bookkeeping" is often looking to hire one; reading this as a bookkeeping
+ *    service would mislead them.
+ *  - We file nothing with the CRA, and section 5 says so in a sentence that survives
+ *    being quoted alone. Do not soften it into "we help with your filing".
+ *  - Hybrid filing: what fits the rules set up with the owner files on its own;
+ *    anything else always becomes a question. Never "every receipt goes past you", never
+ *    "you do nothing".
+ *  - Step 1 says "that come to your inbox": a receipt sent elsewhere is not picked up.
+ *  - No figures from the real engagement on this page; sample figures only inside
+ *    badged screens. No bank logins, on any build. No product names. No "agent".
+ *
+ * Bands alternate: hero plain, compare tinted, walkthrough plain, rules tinted,
+ * accountant plain, strip tinted, FAQ plain, close tinted.
+ */
+import BaseLayout from "../layouts/BaseLayout.astro";
+import { SITE } from "../consts";
+import "@fontsource-variable/geist";
+import "@fontsource-variable/geist-mono";
+import "../styles/redesign.css";
+
+import HomeHeader from "../components/home/HomeHeader.astro";
+import HomeFooter from "../components/home/HomeFooter.astro";
+import Icon from "../components/home/Icon.astro";
+import Mark from "../components/home/Mark.astro";
+import ServiceHero from "../components/service/ServiceHero.astro";
+import ServiceCompare from "../components/service/ServiceCompare.astro";
+import ServiceWalk from "../components/service/ServiceWalk.astro";
+import RulesGrid from "../components/service/RulesGrid.astro";
+import ServiceStrip from "../components/service/ServiceStrip.astro";
+import ServiceFaq from "../components/service/ServiceFaq.astro";
+import ServiceClose from "../components/service/ServiceClose.astro";
+import BillDoc from "../components/service/bookkeeping/BillDoc.astro";
+
+/* Three ways to handle a receipt. The app column names no product and makes no claim
+ * about price or quality. */
+const compare = [
+  {
+    key: "hand",
+    label: "By hand",
+    steps: [["receipt", "Keep the receipt somewhere safe"], ["sheet", "Type it into a spreadsheet"], ["tag", "Decide the category"], ["calc", "Work out the tax"], ["doc", "File the paper copy"], ["history", "Hunt for what's missing at month-end"]],
+    note: "The same receipt, handled again at every step.",
+  },
+  {
+    key: "soft",
+    label: "With an expense app",
+    steps: [["phone", "Photograph each receipt"], ["mail", "Forward email receipts to the app"], ["help", "Check what it read"], ["tag", "Pick the category"], ["refresh", "Match it in your accounting software"], ["draft", "Export it all for your accountant"]],
+    note: "Another app to learn, and to keep up to date.",
+  },
+  {
+    key: "ark",
+    label: "Filed for you",
+    steps: [["mail", "The bill or receipt arrives"], ["check", "It's read and filed by your rules"], ["help", "You answer the odd question"]],
+    note: "Done once, in the tools you already use.",
+  },
+] as const;
+
+const steps = [
+  { title: "It picks up what already arrives", body: "Supplier bills, subscription receipts and order confirmations that come to your inbox are picked up by themselves. A paper receipt is one photo, sent in the chat." },
+  { title: "It reads each one", body: "The supplier, the date, each line and the tax. The original stays attached to the entry, so nothing is retyped and nothing is lost." },
+  { title: "It files what's clear, and asks about the rest", body: "When your rules say where it belongs, it's filed. When they don't, you get a short question with two suggestions, and you answer in a word." },
+  { title: "The month closes complete", body: "Every entry categorised, every receipt in that month's folder, and the totals worked out. Ready for your accountant." },
+];
+
+const rules = [
+  { icon: "clipboard", title: "It files by your rules", body: "We set the rules up with you. Anything that doesn't fit one becomes a question." },
+  { icon: "help", title: "It asks instead of guessing", body: "A receipt it can't read, a new supplier, a purchase that could be two things." },
+  { icon: "receipt", title: "Nothing is thrown away", body: "Every original is kept in that month's folder, beside its entry." },
+  { icon: "refresh", title: "Every entry can be put right", body: "Say “that one was personal” and it fixes the entry and tells you what changed." },
+];
+
+const accountant = [
+  { icon: "layers", title: "Everything in one folder", body: "Every receipt and bill for the month, in one place." },
+  { icon: "tag", title: "Each entry categorised", body: "With its tax, and the original beside it." },
+  { icon: "calc", title: "Totals that add up", body: "By category, plus money in and money out for the month." },
+  { icon: "sheet", title: "GST, added up", body: "What you charged and what you paid, ready for your return." },
+];
+
+const faq = [
+  ["Do you file my GST, or my taxes?", "No. We don't file anything with the CRA. Your accountant or bookkeeper still does that. What changes is what they start from: a complete month, with every receipt in place."],
+  ["Do I still need my accountant or bookkeeper?", "Yes. The assistant keeps your records up to date. The accounting, the advice and the filing stay with the person who does them now. They just spend less time chasing you for receipts."],
+  ["I already use accounting software. Do I have to change it?", "No. That's your decision, and we build around it. Some businesses keep the software they have and want the receipts and bills fed into it for them. Some prefer a set of records they own in a spreadsheet. Either way works."],
+  ["Does it need my bank login?", "No. We don't touch bank logins. It works from the receipts, bills and payment emails you already get, and from what you tell it."],
+  ["What about paper receipts?", "Take a photo and send it in the chat. That's the only step left for paper."],
+  ["What if it puts something in the wrong category?", "Tell it in plain words and it fixes the entry. When it isn't sure in the first place, it asks before filing."],
+  ["Where are my receipts kept?", "In your own accounts, in a folder for each month, never on our systems. The assistant adds a label to the emails it has dealt with, and never deletes, archives or marks anything as read."],
+] as const;
+
+const highlights = [
+  { text: "We don't file anything with the CRA", q: 0 },
+  { text: "Your accountant stays", q: 1 },
+  { text: "Keep your accounting software", q: 2 },
+  { text: "No bank logins", q: 3 },
+  { text: "Paper receipts: one photo", q: 4 },
+  { text: "Receipts stay in your own accounts", q: 6 },
+];
+
+const serviceSchema = {
+  "@context": "https://schema.org",
+  "@type": "Service",
+  name: "Bookkeeping records and expense filing",
+  serviceType: "Bookkeeping records and expense filing",
+  description:
+    "Receipts and supplier bills read and filed as they arrive, by rules set up with the owner, with a complete month for the accountant. The accountant still does the accounting and files the returns.",
+  provider: { "@type": "Organization", name: SITE.name, url: SITE.url },
+  url: `${SITE.url}/bookkeeping`,
+};
+---
+
+<BaseLayout
+  title="Bookkeeping"
+  titleOverride="Bookkeeping, Kept Up to Date | ArkSystems Vancouver"
+  description="Receipts and supplier bills read and filed as they arrive, and a complete month for your accountant. Accounts payable, kept current. Your accountant still files."
+  chrome={false}
+>
+  <Fragment slot="head">
+    <script type="application/ld+json" set:html={JSON.stringify(serviceSchema)} is:inline />
+  </Fragment>
+
+  <div class="ark">
+    <div class="gridbg" aria-hidden="true"></div>
+    <div class="orb" aria-hidden="true"></div>
+
+    <div class="topbar">
+      <div class="wrap"><HomeHeader /></div>
+    </div>
+    <div class="wrap">
+      <ServiceHero
+        eyebrow="Bookkeeping"
+        title="Bookkeeping you don't have to catch up on."
+        lede="Receipts and supplier bills are read and sorted as they arrive, each one kept beside its entry. When your rules say where it belongs, it's filed. When they don't, it asks you. We don't replace your accountant or bookkeeper. We make sure they get a complete month."
+        note="Tell us how receipts get handled now. We'll show you how it runs in a business that already uses it."
+        job="b"
+        cta="bk-hero"
+      >
+        <div slot="art" class="qhero-art"><BillDoc animate /></div>
+      </ServiceHero>
+    </div>
+
+    <ServiceCompare
+      title="Every receipt takes six steps. Yours can take three."
+      lede="Whether it's done by hand or in an expense app, the same receipt gets handled more than once, and it waits behind the work that pays. This picks up what already arrives, files it by your rules, and asks you only when it needs to."
+      cols={compare}
+    />
+
+    <ServiceWalk title="From the receipt to a finished month." steps={steps} cta="bk-how" ctaLabel="Get in touch — tell us how your receipts arrive">
+      <div slot="shot1" class="mock minbox" role="img" aria-label="Sample inbox with a supplier bill, a receipt and an order confirmation, each picked up">
+        <p class="badge">Working system · Sample data</p>
+        <div class="mwin"><span class="mdots"><i></i><i></i><i></i></span><span>Inbox</span></div>
+        <div class="mrow mrow-new"><span class="mav">NW</span><div><p class="mfrom">Northside Wholesale <span class="mtag">Bill</span></p><p class="msub">Invoice 22871</p></div><span class="mtime">9:02</span></div>
+        <div class="mrow mrow-new"><span class="mav">CS</span><div><p class="mfrom">Cloud storage <span class="mtag">Receipt</span></p><p class="msub">Your receipt for December</p></div><span class="mtime">8:40</span></div>
+        <div class="mrow mrow-new"><span class="mav">PW</span><div><p class="mfrom">Printworks <span class="mtag">Order</span></p><p class="msub">Order confirmed: business cards</p></div><span class="mtime">Yesterday</span></div>
+      </div>
+
+      <div slot="shot2"><BillDoc /></div>
+
+      <div slot="shot3" class="mock mphone" role="img" aria-label="Sample chat: six receipts filed by the rules, one question with two suggestions, answered in a word">
+        <p class="badge">Working system · Sample data</p>
+        <div class="mphead"><span class="avatar"><Mark size={16} /></span>Your assistant</div>
+        <div class="mchat">
+          <p class="mb mb-a mb-ok"><Icon name="check" size={13} stroke={2.6} /> Filed 6 receipts by your rules.</p>
+          <p class="mb mb-a">Northside Wholesale, $659.40. <b>Supplies or equipment?</b></p>
+          <div class="mchips"><span class="mchip mchip-on">Supplies</span><span class="mchip">Equipment</span></div>
+          <p class="mb mb-me">Supplies.</p>
+          <p class="mb mb-a mb-ok"><Icon name="check" size={13} stroke={2.6} /> Filed under Supplies.</p>
+        </div>
+      </div>
+
+      <div slot="shot4" class="qdoc" role="img" aria-label="Sample month summary: totals by category, GST paid and charged, ready for the accountant">
+        <p class="badge">Working system · Sample data</p>
+        <div class="qd-head">
+          <div><p class="qd-k">Month</p><p class="qd-n" style="font-size: 19px">December</p></div>
+          <div class="qd-to"><p class="qd-k">Entries</p><p class="qd-v">38, all filed</p></div>
+        </div>
+        <div class="qd-lines">
+          <div class="qd-line"><span class="qd-item">Supplies</span><span class="qd-amt">$2,418.60</span></div>
+          <div class="qd-line"><span class="qd-item">Vehicle</span><span class="qd-amt">$642.30</span></div>
+          <div class="qd-line"><span class="qd-item">Office</span><span class="qd-amt">$311.75</span></div>
+          <div class="qd-line"><span class="qd-item">Software</span><span class="qd-amt">$186.00</span></div>
+        </div>
+        <div class="qd-sum">
+          <div class="qd-row"><span>GST paid</span><span>$177.93</span></div>
+          <div class="qd-row"><span>GST charged</span><span>$1,204.50</span></div>
+        </div>
+        <div class="qd-foot">
+          <span class="qd-src">Every receipt attached</span>
+          <span class="qd-ready">Ready for your accountant</span>
+        </div>
+      </div>
+    </ServiceWalk>
+
+    <RulesGrid
+      title="It files on its own only where you've said it can."
+      items={rules}
+      closing="You determine what runs automatically and what stops for review,"
+      closingAccent="and every step is recorded either way."
+    />
+
+    <RulesGrid
+      id="accountant"
+      band={false}
+      title="Your accountant gets a finished month."
+      items={accountant}
+      closing="Your accountant still does the accounting and files your returns."
+      closingAccent="We don't file anything with the CRA."
+    />
+
+    <ServiceStrip
+      band
+      text="The blinds company in Metro Vancouver from our quoting page files its receipts and supplier bills this way too."
+      link="/quotes"
+      linkText="See how its quoting works"
+    />
+
+    <ServiceFaq title="What people ask about bookkeeping." items={faq} highlights={highlights} />
+
+    <ServiceClose
+      title="Tell us how your receipts get handled today."
+      body="Tell us how bills and receipts reach you and what your accountant asks for. We'll show you how the system handles the same work in a business that already uses it, and tell you plainly whether it's worth building for you."
+      cta="bk-closing"
+    />
+
+    <HomeFooter />
+  </div>
+</BaseLayout>
+
+<script>
+  import "../scripts/home.ts";
+</script>

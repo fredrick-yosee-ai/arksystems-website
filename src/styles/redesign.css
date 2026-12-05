@@ -605,8 +605,17 @@
 .msendbtn { background: var(--brand); color: #fff; font-weight: 600; padding: 9px 18px; border-radius: 10px; box-shadow: 0 0 0 4px rgba(61, 86, 49, .14); }
 .msendnote { font-size: 13px; color: var(--ink3); }
 
+.mchips { display: flex; gap: 8px; padding-left: 2px; }
+.mchip { font-size: 13.5px; font-weight: 550; padding: 6px 12px; border-radius: 999px; border: 1px solid var(--line2); background: var(--surface); color: var(--ink2); }
+.mchip-on { background: rgba(245, 165, 36, .16); border-color: rgba(245, 165, 36, .5); color: var(--accent-ink); }
+
+/* a one-line strip about the real build (job pages with no figures of their own) */
+.sstrip { padding: 72px 0; }
+.sstrip-in { display: flex; flex-direction: column; gap: 16px; max-width: 46rem; }
+.sstrip-t { font-size: clamp(20px, 1.9vw, 26px); line-height: 1.35; letter-spacing: -.02em; color: var(--ink); font-weight: 550; }
+
 /* the rules, as a compact grid */
-.rgrid { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 14px; margin-top: 44px; }
+.rgrid { display: grid; grid-template-columns: repeat(var(--cols, 5), minmax(0, 1fr)); gap: 14px; margin-top: 44px; }
 .ritem { display: flex; flex-direction: column; gap: 12px; background: var(--surface); border: 1px solid var(--line); border-radius: 20px; padding: 22px; }
 .ritem-t { font-size: 17px; font-weight: 600; letter-spacing: -.01em; line-height: 1.3; }
 .ritem-b { font-size: 14.5px; line-height: 1.55; color: var(--ink2); }
@@ -816,6 +825,8 @@
   .ba-big { font-size: 22px; }
   .ba-before .ba-big { font-size: 18px; }
   .ba-after { margin-top: 32px; }
+  /* A long button label wraps on a phone instead of running off the screen. */
+  .after .btn, .ba-after .btn { width: 100%; justify-content: center; white-space: normal; text-align: center; }
   .fhl-grid { grid-template-columns: minmax(0, 1fr); gap: 8px; }
   /* The flow runs top to bottom on a phone, labels shown: 1 above, 2 beside the centre,
    * 3 below. The script redraws the lines as vertical curves to match. */

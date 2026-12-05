@@ -90,6 +90,10 @@ export type CtaLocation =
   | "quotes-how"
   | "quotes-proof"
   | "quotes-closing"
+  /* /bookkeeping (4 Dec 2026). */
+  | "bk-hero"
+  | "bk-how"
+  | "bk-closing"
   | "acc-hero"
   | "acc-where"
   | "acc-proof"

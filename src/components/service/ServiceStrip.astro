@@ -1,0 +1,26 @@
+---
+/*
+ * A one-line strip about the real build, for job pages with no approved figures of their
+ * own. No figures here: the approved figures live on /quotes, and borrowing them would
+ * stretch them past what they describe.
+ */
+import Icon from "../home/Icon.astro";
+
+interface Props {
+  text: string;
+  link: string;
+  linkText: string;
+  band?: boolean;
+}
+const { text, link, linkText, band = false } = Astro.props;
+---
+
+<section class:list={["sec rule-top sstrip", { band }]} id="built">
+  <div class="wrap">
+    <div class="sstrip-in rv">
+      <p class="eyebrow">One we've built</p>
+      <p class="sstrip-t">{text}</p>
+      <a class="flink" href={link}>{linkText} <Icon name="arrow" size={16} stroke={2} /></a>
+    </div>
+  </div>
+</section>
