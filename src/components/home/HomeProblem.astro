@@ -27,15 +27,17 @@ const cards = [
         person doing it is usually you.
       </p>
     </div>
-    <div class="cards3">
+    {/* Layout pass, 4 Dec 2026: the job pages' icon cards, and the closing line as an
+        amber-ruled pull quote. Content unchanged. */}
+    <div class="rgrid" style="--cols: 3">
       {cards.map((c, i) => (
-        <article class:list={["card", i % 2 ? "rv2" : "rv"]}>
-          <div class="chead"><span class="ico"><Icon name={c.icon} /></span><p class="cnum">0{i + 1}</p></div>
-          <h3 class="h3">{c.title}</h3>
-          <p class="body body-sm">{c.body}</p>
-        </article>
+        <div class:list={["ritem", i % 2 ? "rv2" : "rv"]}>
+          <span class="ico ico-a"><Icon name={c.icon} /></span>
+          <h3 class="ritem-t">{c.title}</h3>
+          <p class="ritem-b">{c.body}</p>
+        </div>
       ))}
     </div>
-    <p class="closer rv">That isn't a sign of a badly run business. It's what a busy one looks like.</p>
+    <p class="apull rv" style="margin-top: 48px; max-width: 40rem">That isn't a sign of a badly run business. It's what a busy one looks like.</p>
   </div>
 </section>

@@ -887,6 +887,29 @@
 .plink:hover { color: var(--ink); }
 .how-rgrid { margin-top: 0; }
 
+/* ---------- homepage layout pass (4 Dec 2026) ---------- */
+/* Where the time goes: heading left (it stays in view on desktop), eight rows right */
+.wlist { display: grid; grid-template-columns: minmax(0, .85fr) minmax(0, 1.15fr); gap: 64px; align-items: start; }
+.wlist-head { position: sticky; top: 104px; display: flex; flex-direction: column; gap: 18px; }
+.wlist-head .closer { margin-top: 8px !important; font-size: clamp(19px, 1.7vw, 22px); }
+.wlist-rows { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--line2); }
+.wrowl { display: grid; grid-template-columns: 44px minmax(0, 1fr) 40px; gap: 16px; align-items: center; padding: 22px 0; border-bottom: 1px solid var(--line2); }
+.wrowl .ritem-b { margin-top: 4px !important; }
+.wrowl-go { width: 40px; height: 40px; border-radius: 50%; display: grid; place-items: center; border: 1px solid var(--line2); background: var(--surface); color: var(--accent-ink); transition: transform .2s var(--ease), background .2s; }
+.wrowl-go:hover { transform: translateX(3px); background: #FFF5E2; }
+/* How it works: the small phone beside the copy */
+.how-phone { margin-top: 6px; max-width: 340px; }
+/* How we work with you: steps across with an icon */
+.hsteps-top { display: flex; align-items: center; justify-content: space-between; }
+.hsteps-ic .ico { width: 40px; height: 40px; }
+/* Already built: the board's links and sub-label */
+.cboard-sub { font-size: 14px; font-weight: 500; color: var(--ink3); margin-left: 6px; }
+.cboard-link { color: var(--ink); transition: border-color .2s, background .2s; }
+.cboard-link:hover { border-color: var(--line2); background: var(--surface); }
+.cboard-ic { display: inline-flex; align-items: center; gap: 10px; }
+.cboard-ic svg, .cboard-foot svg { color: var(--accent-ink); }
+.cboard-foot { display: flex; align-items: center; gap: 8px; }
+
 .mchips { display: flex; gap: 8px; padding-left: 2px; }
 .mchip { font-size: 13.5px; font-weight: 550; padding: 6px 12px; border-radius: 999px; border: 1px solid var(--line2); background: var(--surface); color: var(--ink2); }
 .mchip-on { background: rgba(245, 165, 36, .16); border-color: rgba(245, 165, 36, .5); color: var(--accent-ink); }
@@ -969,6 +992,8 @@
   .adecide { grid-template-columns: minmax(0, 1fr); gap: 32px; }
   .abounds { grid-template-columns: minmax(0, 1fr); }
   .ccard { grid-template-columns: minmax(0, 1fr); margin-bottom: 88px; }
+  .wlist { grid-template-columns: minmax(0, 1fr); gap: 32px; }
+  .wlist-head { position: static; }
   .labfoot { grid-template-columns: minmax(0, 1fr); }
   .labgrid { grid-template-columns: minmax(0, 1fr); }
 }
@@ -1155,6 +1180,13 @@
   .cform-row { grid-template-columns: minmax(0, 1fr); }
   .cform-submit { align-self: stretch; justify-content: center; }
   .labsteps { grid-template-columns: minmax(0, 1fr); }
+  /* On a phone the closing line and the button come after the eight rows, not before. */
+  .wlist { display: flex; flex-direction: column; gap: 16px; }
+  .wlist-head { display: contents; }
+  .wlist-rows { order: 1; margin: 12px 0 8px; }
+  .wlist-head .closer, .wlist-head > div:last-child { order: 2; }
+  .wrowl { grid-template-columns: 40px minmax(0, 1fr) 36px; gap: 12px; padding: 18px 0; }
+  .wrowl-go { width: 36px; height: 36px; }
   .rlist-n { font-size: 28px; }
   .pair-item { padding: 20px; }
   /* The flow runs top to bottom on a phone, labels shown: 1 above, 2 beside the centre,

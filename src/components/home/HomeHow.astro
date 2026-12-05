@@ -16,6 +16,7 @@
  * anywhere: "a couple of conversations" counts meetings, not days.
  */
 import Icon from "./Icon.astro";
+import Mark from "./Mark.astro";
 
 const rules = [
   { icon: "tag", accent: true, title: "Prices follow your rules.", body: "Your price list, your margins, your minimums. It never makes up a price of its own." },
@@ -39,7 +40,16 @@ const steps = [
         <p class="eyebrow rv">How it works</p>
         <h2 class="h2 rv">It checks with you, and you stay in charge.</h2>
         <p class="body rv2">When it needs a decision, it asks you in a message on your phone, and you answer the way you'd answer a person.</p>
-        <p class="sayit rv2">Yes, add the rush fee.</p>
+        {/* Layout pass, 4 Dec 2026: the one-line bubble became a small phone screen showing
+            the question and the answer. No names or amounts, so no badge. */}
+        <div class="mock mphone how-phone rv2" role="img" aria-label="A question from the system and the owner's one-line answer">
+          <div class="mphead"><span class="avatar"><Mark size={16} /></span>Your assistant</div>
+          <div class="mchat">
+            <p class="mb mb-a">They need it by Friday. <b>Add your rush fee?</b></p>
+            <p class="mb mb-me">Yes, add the rush fee.</p>
+            <p class="mb mb-a mb-ok"><Icon name="check" size={13} stroke={2.6} /> Added. The reply is in your drafts.</p>
+          </div>
+        </div>
       </div>
       {/* The compact icon grid from /quotes (4 Dec 2026), two by two beside the copy. */}
       <div class="rgrid how-rgrid" style="--cols: 2">
@@ -65,14 +75,14 @@ const steps = [
       </div>
       <p class="body rv2">We would rather tell you something isn't worth building than build it.</p>
     </div>
-    <ol class="steps">
-      <li class="track" aria-hidden="true"><div class="trackfill"></div></li>
+    {/* Layout pass, 4 Dec 2026: steps running across under a top rule, the /workshop
+        rhythm, in place of the circles on a track. */}
+    <ol class="hsteps hsteps-ic">
       {steps.map((s, i) => (
-        <li class:list={["step", i % 2 ? "rv2" : "rv"]}>
-          <span class="snum"><Icon name={s.icon} /></span>
-          <p class="slabel">Step {i + 1}</p>
-          <h3 class="h3">{s.title}</h3>
-          <p class="body body-sm">{s.body}</p>
+        <li class:list={[i % 2 ? "rv2" : "rv"]}>
+          <span class="hsteps-top"><span class="hsteps-n">0{i + 1}</span><span class="ico ico-a"><Icon name={s.icon} /></span></span>
+          <h3 class="ritem-t">{s.title}</h3>
+          <p class="ritem-b">{s.body}</p>
         </li>
       ))}
     </ol>

@@ -78,14 +78,18 @@ const pages: Partial<Record<string, string>> = { q: "/quotes", b: "/bookkeeping"
         <p class="proofline rv">A blinds company in Metro Vancouver runs its quotes, payments and receipts this way today.</p>
         <p class="body rv2" style="max-width: 32rem">One business, in one trade.</p>
       </div>
-      <div class="runcard rv">
-        <div class="runhead"><div><b>A blinds company</b><small>Metro Vancouver</small></div><span class="okchip">Running</span></div>
+      {/* Layout pass, 4 Dec 2026: the board style used on /workshop and /accounting.
+          "Metro Vancouver" is allowed here: it is a sentence about the client. No figures. */}
+      <div class="cboard rv">
+        <p class="cboard-tag">Running today</p>
+        <p class="cboard-q">A blinds company <span class="cboard-sub">Metro Vancouver</span></p>
         {jobs.map((j) => (
-          <a class="runrow" href="#connect" data-job={j.key}>
-            <span class="ico ico-a ico-sm"><Icon name={j.icon} size={18} /></span><span class="t">{j.title}</span><span class="okchip">In use</span>
+          <a class="cboard-row cboard-link" href={pages[j.key] ?? "#connect"} data-job={j.key}>
+            <span class="cboard-ic"><Icon name={j.icon} size={16} stroke={2} />{j.title}</span>
+            <span class="ppill ppill-paid">In use</span>
           </a>
         ))}
-        <p class="runfoot"><Icon name="phone" size={16} />The owner answers its questions from a phone.</p>
+        <p class="cboard-foot"><Icon name="phone" size={14} stroke={2} /> The owner answers its questions from a phone.</p>
       </div>
     </div>
   </div>

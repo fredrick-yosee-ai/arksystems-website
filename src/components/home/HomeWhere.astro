@@ -26,30 +26,31 @@ const problems = [
 ] as const;
 ---
 
+{/* Layout pass, 4 Dec 2026: a Punchcard-style list. The heading and the button stay on
+    the left while the eight problems run down the right as rows with hairlines; the three
+    with a job page link to it. Content unchanged. */}
 <section class="sec band rule-top" id="where">
   <div class="wrap">
-    <div class="head2">
-      <div class="headcol">
+    <div class="wlist">
+      <div class="wlist-head">
         <p class="eyebrow rv">Where the time goes</p>
         <h2 class="h2 rv">If any of these sound familiar, that's where we start.</h2>
+        <p class="body rv2">These are the ones we hear most.</p>
+        <p class="closer closer-inline rv">Yours might be on this list, or something else entirely.</p>
+        <div class="rv"><Cta location="problems">Tell us where your time goes</Cta></div>
       </div>
-      <p class="body rv2">
-        These are the ones we hear most.
-      </p>
-    </div>
-    <div class="grid4">
-      {problems.map((pr, i) => (
-        <article class:list={["pcard", i % 2 ? "rv2" : "rv"]}>
-          <span class="ico"><Icon name={pr.icon} /></span>
-          <h3 class="h3 h3-sm">{pr.title}</h3>
-          <p class="body body-xs">{pr.body}</p>
-          {"href" in pr && <a class="plink" href={pr.href}>See how it works <Icon name="arrow" size={14} stroke={2} /></a>}
-        </article>
-      ))}
-    </div>
-    <div class="after rv">
-      <p class="closer closer-inline">Yours might be on this list, or something else entirely.</p>
-      <Cta location="problems">Tell us where your time goes</Cta>
+      <ul class="wlist-rows">
+        {problems.map((pr, i) => (
+          <li class:list={["wrowl", i % 2 ? "rv2" : "rv"]}>
+            <span class="ico"><Icon name={pr.icon} /></span>
+            <div>
+              <h3 class="ritem-t">{pr.title}</h3>
+              <p class="ritem-b">{pr.body}</p>
+            </div>
+            {"href" in pr ? <a class="wrowl-go" href={pr.href} aria-label={`See how it works: ${pr.title}`}><Icon name="arrow" size={16} stroke={2} /></a> : <span></span>}
+          </li>
+        ))}
+      </ul>
     </div>
   </div>
 </section>
