@@ -103,12 +103,12 @@
    * card treatment, not a new one.
    */
   /*
-   * A card, not a bar (4 Dec 2026): bottom-left on desktop, a compact card with margins
+   * A card, not a bar (4 Dec 2026): bottom-right on desktop, a compact card with margins
    * on a phone, so it covers a corner of the page rather than the whole bottom.
    */
   .consent-banner {
     position: fixed;
-    left: 20px;
+    right: 20px;
     bottom: 20px;
     z-index: 200;
     width: min(400px, calc(100vw - 40px));
@@ -122,10 +122,11 @@
     display: none;
   }
 
-  /* The corner button: the only consent surface visible until someone opens it. */
+  /* The corner button, bottom right (Fredrick, 4 Dec 2026): the only consent surface visible
+   * until someone opens it. */
   .consent-fab {
     position: fixed;
-    left: 16px;
+    right: 16px;
     bottom: 16px;
     z-index: 199;
     width: 44px;
