@@ -76,6 +76,16 @@ import CookieSettings from "./CookieSettings.astro";
       commit(CONSENT_GRANTED);
     });
 
+  /* --- No thanks, or the close button (4 Dec 2026) --------------------------
+   * The banner used to stay pinned until Accept, with no way to dismiss it (Fredrick:
+   * "it's just staying there and taking the entire bottom"). Declining records the
+   * baseline: analytics on (locked), advertising and session recording off, which is
+   * what was already in force. It is remembered like any other choice, so the card does
+   * not come back on every page; Cookie settings can change it at any time. */
+  document.querySelectorAll<HTMLButtonElement>("[data-consent-decline]").forEach((b) =>
+    b.addEventListener("click", () => commit({ ...CONSENT_BASELINE } as ConsentState)),
+  );
+
   /* --- Cookie settings, from the footer or from the banner's own copy ----- */
 
   document.querySelectorAll<HTMLElement>("[data-cookie-settings]").forEach((trigger) => {

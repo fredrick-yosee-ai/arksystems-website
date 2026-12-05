@@ -2,6 +2,13 @@
 /**
  * The consent banner. First visit, every page, nothing loading behind it.
  *
+ * A POP-UP CARD WITH TWO ANSWERS SINCE 4 DEC 2026 (Fredrick). It was a full-width bar
+ * pinned to the bottom with Accept as the only way out. Now it is a card in the corner
+ * (a compact card on a phone) with Accept, No thanks, and a close button. No thanks and
+ * close both record the baseline (analytics on, the other two off) so it does not
+ * return on every page. The "accept-only" design described below is superseded on that
+ * point; the rest of the reasoning stands.
+ *
  * SLIMMED 4 DEC 2026 ON FREDRICK'S INSTRUCTION ("finish all of that", after he was told
  * the banner covered about a third of a phone screen and that slimming it meant
  * shortening approved copy). The heading went; the sentences were shortened; on a phone
@@ -63,17 +70,20 @@
   hidden
 >
   <div class="consent-banner__inner">
+    <div class="consent-banner__top">
+      <p class="consent-banner__title">Cookies</p>
+      <button type="button" class="consent-banner__close" data-consent-decline aria-label="Close and decline optional cookies">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>
+      </button>
+    </div>
     <p class="consent-banner__text">
       Analytics is always on, so we can see how the site is used. Advertising and session
       recording load only if you accept. Providers: Google Analytics, Meta, LinkedIn, Google
-      Ads and Microsoft Clarity.
+      Ads and Microsoft Clarity. <a href="/privacy" class="consent-banner__link">Privacy Policy</a>
+      · <button type="button" class="consent-banner__link consent-banner__link--button" data-cookie-settings>Cookie settings</button>
     </p>
     <div class="consent-banner__row">
-      <span class="consent-banner__links">
-        <a href="/privacy" class="consent-banner__link">Privacy Policy</a>
-        <span aria-hidden="true">·</span>
-        <button type="button" class="consent-banner__link consent-banner__link--button" data-cookie-settings>Cookie settings</button>
-      </span>
+      <button type="button" class="consent-banner__decline" data-consent-decline>No thanks</button>
       <button type="button" class="consent-banner__accept" data-consent-accept>Accept</button>
     </div>
   </div>
@@ -85,14 +95,20 @@
    * hairline, one shadow, no illustration and no colour it does not need. The page's own
    * card treatment, not a new one.
    */
+  /*
+   * A card, not a bar (4 Dec 2026): bottom-left on desktop, a compact card with margins
+   * on a phone, so it covers a corner of the page rather than the whole bottom.
+   */
   .consent-banner {
     position: fixed;
-    inset-inline: 0;
-    bottom: 0;
+    left: 20px;
+    bottom: 20px;
     z-index: 200;
+    width: min(400px, calc(100vw - 40px));
     background: var(--ark-white);
-    border-top: 1px solid var(--ark-hairline);
-    box-shadow: var(--ark-floating);
+    border: 1px solid var(--ark-hairline);
+    border-radius: 18px;
+    box-shadow: 0 24px 60px -24px rgba(30, 40, 25, 0.45);
   }
 
   .consent-banner[hidden] {
@@ -100,35 +116,62 @@
   }
 
   .consent-banner__inner {
-    width: 100%;
-    max-width: calc(1264px + var(--ark-gutter) * 2);
-    margin-inline: auto;
-    padding: 14px var(--ark-gutter);
+    padding: 16px 18px 18px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .consent-banner__top {
     display: flex;
     align-items: center;
-    gap: 32px;
+    justify-content: space-between;
+  }
+
+  .consent-banner__title {
+    font-weight: 700;
+    color: var(--ark-ink);
+  }
+
+  .consent-banner__close {
+    width: 32px;
+    height: 32px;
+    display: grid;
+    place-items: center;
+    border: 0;
+    border-radius: 50%;
+    background: transparent;
+    color: var(--ark-body-ink);
+    cursor: pointer;
+  }
+
+  .consent-banner__close:hover {
+    background: rgba(16, 22, 15, 0.06);
   }
 
   .consent-banner__row {
-    flex: none;
     display: flex;
-    align-items: center;
-    gap: 20px;
+    justify-content: flex-end;
+    gap: 10px;
+    margin-top: 4px;
   }
 
-  .consent-banner__links {
-    display: inline-flex;
-    align-items: center;
-    gap: 8px;
-    font-size: var(--ark-small);
-    color: var(--ark-body-ink);
+  .consent-banner__decline {
+    padding: 11px 18px;
+    border: 1px solid var(--ark-hairline);
+    border-radius: var(--ark-radius-sm);
+    background: transparent;
+    color: var(--ark-ink);
+    font-family: var(--ark-font-body);
+    font-size: var(--ark-label);
+    font-weight: 600;
+    cursor: pointer;
   }
 
-  /*
-   * The measure sits on the element carrying the font-size, never on a wrapper — `ch`
-   * resolves against the element's own size, and on a wrapper it would count 16px
-   * characters and cramp this to a fraction of its width.
-   */
+  .consent-banner__decline:hover {
+    background: rgba(16, 22, 15, 0.05);
+  }
+
   .consent-banner__text {
     max-width: 96ch;
     font-size: var(--ark-small);
@@ -157,7 +200,7 @@
   /* `primary` fill, 10px radius, label size — the design system's button, unchanged. */
   .consent-banner__accept {
     flex: none;
-    padding: 12px 32px;
+    padding: 11px 26px;
     border: 1px solid transparent;
     border-radius: var(--ark-radius-sm);
     background: var(--ark-olive);
@@ -183,28 +226,22 @@
     border-radius: 3px;
   }
 
-  /* On a phone: the sentence, then one row with the links and the Accept button, so the
-   * banner takes about half the height it used to (measured before: 261px of an 844px
-   * screen). */
+  /* On a phone: a compact card with margins, buttons sharing the row. */
   @media (max-width: 900px) {
-    .consent-banner__inner {
-      flex-direction: column;
-      align-items: stretch;
-      gap: 10px;
-      padding: 14px var(--ark-gutter-phone);
+    .consent-banner {
+      left: 12px;
+      right: 12px;
+      bottom: 12px;
+      width: auto;
     }
 
     .consent-banner__text {
-      font-size: 13.5px;
+      font-size: 13px;
       line-height: 1.5;
     }
 
-    .consent-banner__row {
-      justify-content: space-between;
-    }
-
-    .consent-banner__accept {
-      padding: 11px 26px;
+    .consent-banner__row > * {
+      flex: 1;
     }
   }
 </style>
