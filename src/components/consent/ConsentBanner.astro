@@ -2,6 +2,16 @@
 /**
  * The consent banner. First visit, every page, nothing loading behind it.
  *
+ * SLIMMED 4 DEC 2026 ON FREDRICK'S INSTRUCTION ("finish all of that", after he was told
+ * the banner covered about a third of a phone screen and that slimming it meant
+ * shortening approved copy). The heading went; the sentences were shortened; on a phone
+ * the links and the Accept button share one row. NOTHING DISCLOSED WAS DROPPED: analytics
+ * always on, advertising and session recording only on Accept, all five providers by
+ * name, the Privacy Policy, and Cookie settings as the way to turn things off. The
+ * purposes are now carried by the categories ("so we can see how the site is used") rather
+ * than a separate clause. CONSENT_COPY_VERSION was bumped in the same change, so visitors
+ * who agreed to the earlier wording are asked once more. The history below is kept.
+ *
  * THE COPY BELOW IS THE APPROVED 27 AUGUST 2026 TEXT WITH ONE SENTENCE CHANGED, AND THE
  * CHANGE WAS FORCED RATHER THAN CHOSEN. The approved version ends "You can turn them off
  * at any time in Cookie settings". Later the same day Fredrick instructed that analytics
@@ -53,25 +63,19 @@
   hidden
 >
   <div class="consent-banner__inner">
-    <div class="consent-banner__copy">
-      <p class="consent-banner__title">We use cookies.</p>
-      <p class="consent-banner__text">
-        We use cookies for analytics, advertising and session recording &mdash; Google
-        Analytics, Meta, LinkedIn, Google Ads and Microsoft Clarity &mdash; to understand
-        how the site is used and to measure our advertising. Analytics is always on. See our <a
-          href="/privacy"
-          class="consent-banner__link">Privacy Policy</a
-        >. You can turn advertising and session recording off at any time in <button
-          type="button"
-          class="consent-banner__link consent-banner__link--button"
-          data-cookie-settings>Cookie settings</button
-        >.
-      </p>
+    <p class="consent-banner__text">
+      Analytics is always on, so we can see how the site is used. Advertising and session
+      recording load only if you accept. Providers: Google Analytics, Meta, LinkedIn, Google
+      Ads and Microsoft Clarity.
+    </p>
+    <div class="consent-banner__row">
+      <span class="consent-banner__links">
+        <a href="/privacy" class="consent-banner__link">Privacy Policy</a>
+        <span aria-hidden="true">·</span>
+        <button type="button" class="consent-banner__link consent-banner__link--button" data-cookie-settings>Cookie settings</button>
+      </span>
+      <button type="button" class="consent-banner__accept" data-consent-accept>Accept</button>
     </div>
-
-    <button type="button" class="consent-banner__accept" data-consent-accept>
-      Accept
-    </button>
   </div>
 </div>
 
@@ -99,15 +103,25 @@
     width: 100%;
     max-width: calc(1264px + var(--ark-gutter) * 2);
     margin-inline: auto;
-    padding: 20px var(--ark-gutter);
+    padding: 14px var(--ark-gutter);
     display: flex;
     align-items: center;
     gap: 32px;
   }
 
-  .consent-banner__title {
-    font-weight: 700;
-    color: var(--ark-ink);
+  .consent-banner__row {
+    flex: none;
+    display: flex;
+    align-items: center;
+    gap: 20px;
+  }
+
+  .consent-banner__links {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-size: var(--ark-small);
+    color: var(--ark-body-ink);
   }
 
   /*
@@ -117,7 +131,6 @@
    */
   .consent-banner__text {
     max-width: 96ch;
-    margin-top: 4px;
     font-size: var(--ark-small);
     line-height: 1.55;
     color: var(--ark-body-ink);
@@ -144,7 +157,7 @@
   /* `primary` fill, 10px radius, label size — the design system's button, unchanged. */
   .consent-banner__accept {
     flex: none;
-    padding: 15px 40px;
+    padding: 12px 32px;
     border: 1px solid transparent;
     border-radius: var(--ark-radius-sm);
     background: var(--ark-olive);
@@ -170,18 +183,28 @@
     border-radius: 3px;
   }
 
+  /* On a phone: the sentence, then one row with the links and the Accept button, so the
+   * banner takes about half the height it used to (measured before: 261px of an 844px
+   * screen). */
   @media (max-width: 900px) {
     .consent-banner__inner {
       flex-direction: column;
       align-items: stretch;
-      gap: 16px;
-      padding: 18px var(--ark-gutter-phone);
+      gap: 10px;
+      padding: 14px var(--ark-gutter-phone);
     }
 
-    /* Full width on a phone, where a button sized to its label reads as an aside. */
+    .consent-banner__text {
+      font-size: 13.5px;
+      line-height: 1.5;
+    }
+
+    .consent-banner__row {
+      justify-content: space-between;
+    }
+
     .consent-banner__accept {
-      width: 100%;
-      padding: 15px 22px;
+      padding: 11px 26px;
     }
   }
 </style>

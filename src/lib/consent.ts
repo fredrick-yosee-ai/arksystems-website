@@ -29,7 +29,7 @@ export const CONSENT_STORAGE_KEY = "ark-consent";
  * Dated rather than numbered so a reader can tell at a glance whether a stored record
  * predates a copy change they remember making.
  */
-export const CONSENT_COPY_VERSION = "2026-08-27.2";
+export const CONSENT_COPY_VERSION = "2026-12-04.1"; /* banner slimmed 4 Dec 2026; earlier records are asked again */
 
 export type ConsentCategory = "analytics" | "advertising" | "session_recording";
 
