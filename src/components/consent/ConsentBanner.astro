@@ -4,9 +4,12 @@
  *
  * A POP-UP CARD WITH TWO ANSWERS SINCE 4 DEC 2026 (Fredrick). It was a full-width bar
  * pinned to the bottom with Accept as the only way out. Now it is a card in the corner
- * (a compact card on a phone) with Accept, No thanks, and a close button. No thanks and
- * close both record the baseline (analytics on, the other two off) so it does not
- * return on every page. The "accept-only" design described below is superseded on that
+ * (a compact card on a phone) with Accept, No thanks, and a close button. No thanks
+ * records the baseline (analytics on, the other two off).
+ *
+ * AND SINCE LATER THE SAME DAY IT DOES NOT OPEN BY ITSELF: a small cookie button in the
+ * corner opens it (see ConsentManager). The close button now just folds the card back
+ * into that button and decides nothing. The "accept-only" design described below is superseded on that
  * point; the rest of the reasoning stands.
  *
  * SLIMMED 4 DEC 2026 ON FREDRICK'S INSTRUCTION ("finish all of that", after he was told
@@ -62,6 +65,10 @@
  */
 ---
 
+<button type="button" class="consent-fab" id="ark-consent-fab" aria-label="Cookie preferences" aria-controls="ark-consent-banner" aria-expanded="false" hidden>
+  <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a9 9 0 1 0 9 9 3 3 0 0 1-3.6-2.9A3 3 0 0 1 14.6 6 3 3 0 0 1 12 3z"/><circle cx="8.5" cy="11.5" r="1"/><circle cx="12" cy="16" r="1"/><circle cx="15.5" cy="13" r="1"/></svg>
+</button>
+
 <div
   class="consent-banner"
   id="ark-consent-banner"
@@ -72,7 +79,7 @@
   <div class="consent-banner__inner">
     <div class="consent-banner__top">
       <p class="consent-banner__title">Cookies</p>
-      <button type="button" class="consent-banner__close" data-consent-decline aria-label="Close and decline optional cookies">
+      <button type="button" class="consent-banner__close" data-consent-collapse aria-label="Close">
         <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>
       </button>
     </div>
@@ -113,6 +120,38 @@
 
   .consent-banner[hidden] {
     display: none;
+  }
+
+  /* The corner button: the only consent surface visible until someone opens it. */
+  .consent-fab {
+    position: fixed;
+    left: 16px;
+    bottom: 16px;
+    z-index: 199;
+    width: 44px;
+    height: 44px;
+    display: grid;
+    place-items: center;
+    border-radius: 50%;
+    border: 1px solid var(--ark-hairline);
+    background: var(--ark-white);
+    color: var(--ark-ink);
+    box-shadow: 0 10px 26px -12px rgba(30, 40, 25, 0.45);
+    cursor: pointer;
+    transition: transform 0.2s ease;
+  }
+
+  .consent-fab:hover {
+    transform: translateY(-2px);
+  }
+
+  .consent-fab[hidden] {
+    display: none;
+  }
+
+  .consent-fab:focus-visible {
+    outline: 2px solid var(--ark-olive);
+    outline-offset: 3px;
   }
 
   .consent-banner__inner {

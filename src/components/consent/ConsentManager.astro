@@ -53,7 +53,35 @@ import CookieSettings from "./CookieSettings.astro";
    */
   applyConsent(stored ? stored.c : CONSENT_BASELINE);
 
-  if (!stored) banner?.removeAttribute("hidden");
+  /*
+   * A FLOATING BUTTON, NOT A BANNER (Fredrick, 4 Dec 2026: the card "is still taking quite
+   * a place in the bottom of the screen"). Nothing opens on its own. A small cookie button
+   * sits in the corner on every page: before a choice it opens the card (Accept / No
+   * thanks); after one it opens Cookie settings. Optional categories still load only on
+   * Accept, so nothing optional starts without consent. THE TRADE-OFF, for the privacy
+   * reviewer: "analytics is always on" is now read only by visitors who open the button or
+   * the Privacy Policy, where the bar used to show it to everyone.
+   */
+  const fab = document.getElementById("ark-consent-fab");
+  fab?.removeAttribute("hidden");
+  const openCard = (open: boolean) => {
+    if (open) banner?.removeAttribute("hidden");
+    else banner?.setAttribute("hidden", "");
+    fab?.toggleAttribute("hidden", open);
+    fab?.setAttribute("aria-expanded", String(open));
+  };
+  fab?.addEventListener("click", () => {
+    if (readConsent()) openSettings();
+    else {
+      openCard(true);
+      banner?.querySelector<HTMLButtonElement>("[data-consent-accept]")?.focus();
+    }
+  });
+  /* The card's close button folds it back into the corner button. It decides nothing. */
+  document.querySelector("[data-consent-collapse]")?.addEventListener("click", () => {
+    openCard(false);
+    fab?.focus();
+  });
 
   /*
    * Both bindings are attached unconditionally, on every page view, whatever the consent
@@ -89,7 +117,11 @@ import CookieSettings from "./CookieSettings.astro";
   /* --- Cookie settings, from the footer or from the banner's own copy ----- */
 
   document.querySelectorAll<HTMLElement>("[data-cookie-settings]").forEach((trigger) => {
-    trigger.addEventListener("click", () => {
+    trigger.addEventListener("click", () => openSettings());
+  });
+
+  function openSettings() {
+    {
       /* Reflect what is actually in force, every time it opens. Reading the stored
        * record instead would show a stale panel to a visitor who changed something and
        * reopened it without reloading. */
@@ -106,8 +138,8 @@ import CookieSettings from "./CookieSettings.astro";
        * to whatever opened it, and inertness behind. All four correct, none written by
        * hand, none able to drift. */
       panel?.showModal();
-    });
-  });
+    }
+  }
 
   /*
    * Save on close, and ONLY on save.
@@ -145,6 +177,6 @@ import CookieSettings from "./CookieSettings.astro";
   function commit(state: ConsentState) {
     writeConsent(state);
     applyConsent(state);
-    banner?.setAttribute("hidden", "");
+    openCard(false);
   }
 </script>
