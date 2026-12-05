@@ -624,22 +624,45 @@
  * Before row, so the eye compares straight across. */
 .ba { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); grid-template-rows: auto repeat(3, auto); column-gap: 16px; }
 .ba-col { grid-row: 1 / span 4; display: grid; grid-template-rows: subgrid; border-radius: 24px; padding: 24px 28px 10px; }
-.ba-now { background: var(--ink); color: var(--bg); box-shadow: var(--shadow); }
-.ba-before { background: #F8EEEA; border: 1px solid rgba(142, 50, 32, .16); }
+/* Option A, soft cards (default): white like the rest of the page. Now carries a light
+ * green tint and green ticks; Before stays grey, crosses soft, a faint strike. */
+.ba-now { background: #F2F7EC; border: 1px solid rgba(61, 86, 49, .2); }
+.ba-before { background: var(--surface); border: 1px solid var(--line); }
 .ba-label { padding-bottom: 10px; }
 .ba-pill { display: inline-block; font-family: var(--mono); font-size: 12px; font-weight: 600; letter-spacing: .12em; text-transform: uppercase; padding: 6px 12px; border-radius: 999px; }
-.ba-pill-now { background: var(--amber); color: var(--on-amber); }
-.ba-pill-before { background: rgba(142, 50, 32, .12); color: #8E3220; }
-.ba-cell { display: flex; gap: 14px; align-items: flex-start; padding: 18px 0; border-top: 1px solid rgba(245, 246, 240, .14); }
-.ba-before .ba-cell { border-top-color: rgba(142, 50, 32, .14); }
+.ba-pill-now { background: rgba(61, 86, 49, .12); color: var(--brand); }
+.ba-pill-before { background: var(--surface2); color: var(--ink3); }
+.ba-cell { display: flex; gap: 14px; align-items: flex-start; padding: 18px 0; border-top: 1px solid rgba(61, 86, 49, .14); }
+.ba-before .ba-cell { border-top-color: var(--line); }
 .ba-ic { width: 28px; height: 28px; flex: none; border-radius: 50%; display: grid; place-items: center; margin-top: 2px; }
-.ba-ic-now { background: #8BC271; color: #10160F; }
-.ba-ic-before { background: rgba(142, 50, 32, .14); color: #A63D28; }
-.ba-big { font-size: clamp(22px, 2.1vw, 28px); font-weight: 650; letter-spacing: -.025em; line-height: 1.2; }
-.ba-small { font-size: 14.5px; line-height: 1.5; margin-top: 4px !important; }
-.ba-now .ba-small { color: rgba(245, 246, 240, .74); }
-.ba-before .ba-big { font-size: clamp(19px, 1.7vw, 22px); font-weight: 600; color: #5C2A1F; text-decoration: line-through; text-decoration-color: rgba(166, 61, 40, .5); text-decoration-thickness: 2px; }
-.ba-before .ba-small { color: #6E4A42; }
+.ba-ic-now { background: var(--brand); color: #fff; }
+.ba-ic-before { background: var(--surface2); color: var(--ink3); }
+.ba-big { font-size: clamp(22px, 2.1vw, 28px); font-weight: 650; letter-spacing: -.025em; line-height: 1.2; color: var(--ink); }
+.ba-small { font-size: 14.5px; line-height: 1.5; margin-top: 4px !important; color: var(--ink2); }
+.ba-before .ba-big { font-size: clamp(19px, 1.7vw, 22px); font-weight: 550; color: var(--ink3); text-decoration: line-through; text-decoration-color: rgba(16, 22, 15, .28); text-decoration-thickness: 1.5px; }
+.ba-before .ba-small { color: var(--ink3); }
+
+/* Option C, warm: Now in a light amber tint with amber ticks, Before pale grey. */
+[data-ba="c"] .ba-now { background: #FFF5E2; border-color: rgba(245, 165, 36, .38); }
+[data-ba="c"] .ba-pill-now { background: rgba(245, 165, 36, .22); color: var(--accent-ink); }
+[data-ba="c"] .ba-cell { border-top-color: rgba(245, 165, 36, .24); }
+[data-ba="c"] .ba-ic-now { background: var(--amber); color: var(--on-amber); }
+[data-ba="c"] .ba-before { background: #F1F2EC; border-color: transparent; }
+[data-ba="c"] .ba-before .ba-cell { border-top-color: rgba(16, 22, 15, .07); }
+
+/* Option B, result rows: one white card; each row is the result large, its "before"
+ * beside it in quiet grey. */
+.rres { display: none; }
+[data-ba="b"] .ba { display: none; }
+[data-ba="b"] .rres { display: block; background: var(--surface); border: 1px solid var(--line); border-radius: 24px; padding: 8px 28px; }
+.rres-head { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); gap: 32px; padding: 16px 0 12px; font-family: var(--mono); font-size: 12px; letter-spacing: .12em; text-transform: uppercase; color: var(--ink3); }
+.rres-head span:first-child { color: var(--brand); font-weight: 600; }
+.rres-row { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); gap: 32px; align-items: center; padding: 20px 0; border-top: 1px solid var(--line); }
+.rres-now { display: flex; gap: 14px; align-items: flex-start; }
+.rres-ic-now { background: var(--brand); color: #fff; }
+.rres-before { display: flex; gap: 12px; align-items: flex-start; font-size: 15px; line-height: 1.5; color: var(--ink3); }
+.rres-before p s { color: var(--ink2); font-weight: 550; text-decoration-color: rgba(16, 22, 15, .28); }
+.rres-ic-before { width: 24px; height: 24px; background: var(--surface2); color: var(--ink3); }
 .ba-after { display: flex; flex-wrap: wrap; gap: 20px 32px; align-items: center; justify-content: space-between; margin-top: 40px; }
 .ba-after .closer { margin-top: 0 !important; max-width: 40rem; }
 
@@ -815,6 +838,11 @@
   .ba-big { font-size: 22px; }
   .ba-before .ba-big { font-size: 18px; }
   .ba-after { margin-top: 32px; }
+  [data-ba="b"] .rres { padding: 4px 18px; }
+  .rres-head { display: none; }
+  .rres-row { grid-template-columns: minmax(0, 1fr); gap: 10px; padding: 18px 0; }
+  .rres-row:first-of-type { border-top: 0; }
+  .rres-before { padding-left: 42px; font-size: 14px; }
   .fhl-grid { grid-template-columns: minmax(0, 1fr); gap: 8px; }
   /* The flow runs top to bottom on a phone, labels shown: 1 above, 2 beside the centre,
    * 3 below. The script redraws the lines as vertical curves to match. */

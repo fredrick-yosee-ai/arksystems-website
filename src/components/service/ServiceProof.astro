@@ -34,7 +34,11 @@ interface Props {
 const { title, context, rows, reposition, cta } = Astro.props;
 ---
 
-<section class="sec rule-top" id="built">
+{/* DESIGN COMPARISON (temporary, 4 Dec 2026): Fredrick found the dark/red version too
+    strong. Three softer treatments of the same content: data-ba "a" soft cards (default),
+    "b" result rows, "c" warm. ?ba=b or ?ba=c in the URL switches (scripts/home.ts). Keep
+    one, delete the others and the switch. */}
+<section class="sec rule-top" id="built" data-ba="a">
   <div class="wrap">
     <div class="head2">
       <div class="headcol">
@@ -63,6 +67,23 @@ const { title, context, rows, reposition, cta } = Astro.props;
           </div>
         ))}
       </div>
+    </div>
+
+    {/* Option B: one card, the result large in each row and its "before" beside it. */}
+    <div class="rres rv" role="table" aria-label="What changed for the business">
+      <div class="rres-head" role="row"><span role="columnheader">Now</span><span role="columnheader">Before</span></div>
+      {rows.map((r) => (
+        <div class="rres-row" role="row">
+          <div class="rres-now" role="cell">
+            <span class="ba-ic rres-ic-now"><Icon name="check" size={15} stroke={2.6} /></span>
+            <div><p class="ba-big">{r.now.big}</p><p class="ba-small">{r.now.small}</p></div>
+          </div>
+          <div class="rres-before" role="cell">
+            <span class="ba-ic rres-ic-before"><Icon name="x" size={12} stroke={2.4} /></span>
+            <p><s>{r.before.big}</s> {r.before.small}</p>
+          </div>
+        </div>
+      ))}
     </div>
 
     <div class="ba-after">
