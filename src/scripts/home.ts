@@ -336,12 +336,6 @@ if (root) {
     });
   }
 
-  /* ---------- proof design comparison (temporary) ---------- */
-  /* ?ba=b or ?ba=c shows another treatment of "One we've built". Drop once one is chosen. */
-  const baPick = new URLSearchParams(location.search).get("ba");
-  const baSec = $("[data-ba]");
-  if (baSec && (baPick === "b" || baPick === "c")) baSec.dataset.ba = baPick;
-
   /* ---------- FAQ short answers ---------- */
   /* A job page's "short answers" link to #faq-n; open that question as the page jumps to
    * it, so the answer is showing when the reader lands. Also on arrival with a hash. */

@@ -62,7 +62,8 @@ elements. **Build note:** lines never appear on the page.
   One chat on a phone. Before (muted red card, crosses, struck through): 20 to 30 minutes per quote
   by hand; the evenings; five separate apps and a tablet. Rows pair across. Figure 3 returns, on
   the Before side only, where it reads as the problem the business had. The 5–10 inquiries figure
-  is the context line under the heading.
+  is the context line under the heading. Design: warm (light amber Now, pale grey Before),
+  chosen from three softer options after the dark/red first version read as too strong.
 
 ---
 
