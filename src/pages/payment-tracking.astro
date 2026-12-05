@@ -1,0 +1,259 @@
+---
+/*
+ * /payment-tracking — the third job page. Built 4 Dec 2026 from
+ * docs/rebuild/payment-tracking-page.md, refreshed the same day, in the /quotes layout.
+ *
+ * Rules this page lives by:
+ *  - Nothing reaches a customer unless the owner sends it. A reminder can be drafted,
+ *    never sent by the system. Any line implying it contacts customers by itself is
+ *    inaccurate (Fredrick, 30 Nov 2026).
+ *  - "E-transfers are matched as they arrive" is true because their notices come by
+ *    email. Cash and cheques are told to it. Never "every payment is matched
+ *    automatically".
+ *  - "Every payment is on an invoice" travels with its limit: if it can't tell where a
+ *    payment belongs, it says so.
+ *  - No bank logins, on any build. No figures from the real engagement; sample figures
+ *    only inside badged screens. No product names. No "agent".
+ *
+ * Bands alternate: hero plain, compare tinted, walkthrough plain, rules tinted, "ask it"
+ * plain, strip tinted, FAQ plain, close tinted.
+ */
+import BaseLayout from "../layouts/BaseLayout.astro";
+import { SITE } from "../consts";
+import "@fontsource-variable/geist";
+import "@fontsource-variable/geist-mono";
+import "../styles/redesign.css";
+
+import HomeHeader from "../components/home/HomeHeader.astro";
+import HomeFooter from "../components/home/HomeFooter.astro";
+import Icon from "../components/home/Icon.astro";
+import Mark from "../components/home/Mark.astro";
+import ServiceHero from "../components/service/ServiceHero.astro";
+import ServiceCompare from "../components/service/ServiceCompare.astro";
+import ServiceWalk from "../components/service/ServiceWalk.astro";
+import RulesGrid from "../components/service/RulesGrid.astro";
+import ServiceStrip from "../components/service/ServiceStrip.astro";
+import ServiceFaq from "../components/service/ServiceFaq.astro";
+import ServiceClose from "../components/service/ServiceClose.astro";
+import InvoiceList from "../components/service/payments/InvoiceList.astro";
+
+/* Three ways to keep track of who has paid. The software column names no product and
+ * makes no claim about price or quality. */
+const compare = [
+  {
+    key: "hand",
+    label: "By hand",
+    steps: [["mail", "Watch your email for e-transfer notices"], ["sheet", "Open the spreadsheet"], ["help", "Work out which invoice it's for"], ["calc", "Type in the payment"], ["doc", "Write down the cash and cheques"], ["history", "Scan the list for who still owes"]],
+    note: "The same payment, handled again at every step.",
+  },
+  {
+    key: "soft",
+    label: "With invoicing software",
+    steps: [["mail", "Log each e-transfer in the app"], ["check", "Mark invoices paid one by one"], ["receipt", "Enter cash and cheques separately"], ["refresh", "Check it against your bank statement"], ["layers", "Run a report to see who owes"], ["draft", "Remember to send the reminders"]],
+    note: "Another app to learn, and to keep up to date.",
+  },
+  {
+    key: "ark",
+    label: "Tracked for you",
+    steps: [["card", "The payment arrives"], ["check", "It's matched to the right invoice"], ["phone", "Each morning: who's paid, who owes"]],
+    note: "Done once, in the tools you already use.",
+  },
+] as const;
+
+const steps = [
+  { title: "The customer says yes", body: "Tell the assistant in your own words, “Sarah's going ahead.” The invoice opens, and any deposit she has already sent goes on it." },
+  { title: "Payments land on the right invoice", body: "E-transfers are matched as their notices arrive in your email. For cash or a cheque, one line is enough: “Sarah paid 500 cash.”" },
+  { title: "It notices what doesn't add up", body: "Money from a customer with nothing open. An invoice paid in full but not closed. A finished job with money still owed. It asks you about each, in a way you can answer in a word." },
+  { title: "Every morning, one message", body: "What came in yesterday, what customers still owe you, and anything that looks stuck. Answer by number, “1 yes, 2 not yet”, whenever you have a minute." },
+];
+
+const rules = [
+  { icon: "help", title: "Never a change on a guess", body: "A payment that could fit two invoices, or a customer it doesn't know: it asks first." },
+  { icon: "shield", title: "Nothing goes to a customer without you", body: "It can draft a reminder. You check it and send it yourself." },
+  { icon: "card", title: "Every payment is on an invoice", body: "If it can't tell where one belongs, it says so instead of leaving it." },
+  { icon: "refresh", title: "Mistakes take one message", body: "“That payment was for Daniel.” It moves it and tells you what changed." },
+];
+
+const faq = [
+  ["Does it chase my customers for me?", "Only if you want it to, and never on its own. It tells you who owes what, and reminds you when a finished job still has money owing. If you'd like, it can draft a reminder for the customer, which you check and send yourself."],
+  ["Does it need my bank login?", "No. We don't touch bank logins. E-transfer notices already come to your email, and that's what it reads. Cash and cheques, you tell it."],
+  ["What if two customers have the same name?", "It tells them apart by phone number or email. When it still isn't sure, it asks you."],
+  ["What if it puts a payment on the wrong invoice?", "Tell it, “that was for Daniel”, and it moves the payment and tells you what changed."],
+  ["I already send invoices from software. Do I have to stop?", "No. That's your decision, and we build around it. Keep the software you have and let the tracking work alongside it, or have the system handle the invoices too. Either way works."],
+  ["Where is all of this kept?", "In your own accounts, never on our systems. The assistant adds a label to the emails it has dealt with, and never deletes, archives or marks anything as read."],
+] as const;
+
+const highlights = [
+  { text: "It never contacts customers on its own", q: 0 },
+  { text: "No bank logins", q: 1 },
+  { text: "Same names are told apart", q: 2 },
+  { text: "Wrong invoice? One message fixes it", q: 3 },
+  { text: "Keep your invoicing software", q: 4 },
+  { text: "Everything stays in your own accounts", q: 5 },
+];
+
+const serviceSchema = {
+  "@context": "https://schema.org",
+  "@type": "Service",
+  name: "Payment tracking",
+  serviceType: "Payment tracking",
+  description:
+    "Payments matched to the right invoice as they arrive, cash and cheques recorded in one line, and one message each morning on who has paid and who still owes. Nothing goes to a customer without the owner.",
+  provider: { "@type": "Organization", name: SITE.name, url: SITE.url },
+  url: `${SITE.url}/payment-tracking`,
+};
+---
+
+<BaseLayout
+  title="Payment tracking"
+  titleOverride="Payment Tracking for Small Businesses | ArkSystems Vancouver"
+  description="Payments matched to the right invoice as they arrive, and one message each morning on who has paid and who still owes you. Invoice tracking, done for you."
+  chrome={false}
+>
+  <Fragment slot="head">
+    <script type="application/ld+json" set:html={JSON.stringify(serviceSchema)} is:inline />
+  </Fragment>
+
+  <div class="ark">
+    <div class="gridbg" aria-hidden="true"></div>
+    <div class="orb" aria-hidden="true"></div>
+
+    <div class="topbar">
+      <div class="wrap"><HomeHeader /></div>
+    </div>
+    <div class="wrap">
+      <ServiceHero
+        eyebrow="Payment tracking"
+        title="Payments you don't have to keep track of."
+        lede="Payments are matched to the right invoice as they come in, and cash and cheques take one line in the chat. Every morning, one message tells you what came in, what's still owed, and anything that looks stuck."
+        note="Tell us how you get paid now. We'll show you how it runs in a business that already uses it."
+        job="p"
+        cta="pt-hero"
+      >
+        <div slot="art" class="qhero-art"><InvoiceList animate /></div>
+      </ServiceHero>
+    </div>
+
+    <ServiceCompare
+      title="Every payment takes six steps to track. Yours can take three."
+      lede="By hand or in invoicing software, each payment gets handled more than once, and a finished job with money still owed is easy to lose behind the next one. This matches payments as they arrive and tells you each morning where things stand."
+      cols={compare}
+    />
+
+    <ServiceWalk title="From “yes, go ahead” to paid in full." steps={steps} cta="pt-how" ctaLabel="Get in touch — tell us how you get paid">
+      <div slot="shot1" class="mock mphone" role="img" aria-label="Sample chat: the owner says a customer is going ahead, and the invoice opens with her deposit on it">
+        <p class="badge">Working system · Sample data</p>
+        <div class="mphead"><span class="avatar"><Mark size={16} /></span>Your assistant</div>
+        <div class="mchat">
+          <p class="mb mb-me">Sarah's going ahead.</p>
+          <p class="mb mb-a mb-ok"><Icon name="check" size={13} stroke={2.6} /> Invoice INV-1047 is open for Sarah Chen.</p>
+          <p class="mb mb-a">Her $500.00 deposit from Monday is on it. $1,350.00 to go.</p>
+        </div>
+      </div>
+
+      <div slot="shot2" class="mock minbox" role="img" aria-label="Sample inbox: an e-transfer notice, matched to its invoice">
+        <p class="badge">Working system · Sample data</p>
+        <div class="mwin"><span class="mdots"><i></i><i></i><i></i></span><span>Inbox</span></div>
+        <div class="mrow mrow-new">
+          <span class="mav">BO</span>
+          <div><p class="mfrom">E-transfer received <span class="mtag">Matched</span></p><p class="msub">Ben Okafor sent you $980.00</p><p class="mprev">Matched to INV-1042. That pays it in full.</p></div>
+          <span class="mtime">10:21</span>
+        </div>
+        <div class="mrow"><span class="mav">NW</span><div><p class="mfrom">Northside Wholesale</p><p class="msub">Invoice 22871</p></div><span class="mtime">9:02</span></div>
+        <div class="mrow"><span class="mav">PP</span><div><p class="mfrom">Priya Patel</p><p class="msub">Re: second payment</p></div><span class="mtime">Yesterday</span></div>
+      </div>
+
+      <div slot="shot3" class="mock mphone" role="img" aria-label="Sample chat: two things that don't add up, each answerable in a word">
+        <p class="badge">Working system · Sample data</p>
+        <div class="mphead"><span class="avatar"><Mark size={16} /></span>Your assistant</div>
+        <div class="mchat">
+          <p class="mb mb-a"><b>Two things need a word:</b></p>
+          <div class="mlist">
+            <p><span class="vdot vdot-a"></span>1. $300.00 from L. Grant. Nothing open for them. New invoice?</p>
+            <p><span class="vdot vdot-a"></span>2. Sam Ortiz's job is finished, $640.00 still owed. Draft a reminder?</p>
+          </div>
+          <p class="mb mb-me">1 yes, 2 yes</p>
+          <p class="mb mb-a mb-ok"><Icon name="check" size={13} stroke={2.6} /> Done. The reminder is in your drafts.</p>
+        </div>
+      </div>
+
+      <div slot="shot4" class="mock mphone" role="img" aria-label="Sample morning message: money in yesterday, what is owed, and one item needing a word">
+        <p class="badge">Working system · Sample data</p>
+        <div class="mphead"><span class="avatar"><Mark size={16} /></span>Your assistant <span class="mtime">7:30</span></div>
+        <div class="mchat">
+          <p class="mb mb-a"><b>Good morning.</b> Yesterday: $1,705.00 came in, 1 new job.</p>
+          <div class="mlist">
+            <p><span class="vdot vdot-g"></span>Ben Okafor · paid in full</p>
+            <p><span class="vdot vdot-a"></span>Priya Patel · $725.00 owed</p>
+            <p><span class="vdot vdot-a"></span>Sam Ortiz · $640.00 owed, finished</p>
+          </div>
+          <p class="mb mb-a">Owed to you: <b>$3,420.00</b> across 4 invoices.</p>
+        </div>
+      </div>
+    </ServiceWalk>
+
+    <RulesGrid
+      title="It keeps track. You decide what happens next."
+      items={rules}
+      closing="You determine what runs automatically and what stops for review,"
+      closingAccent="and every step is recorded either way."
+    />
+
+    <section class="sec rule-top" id="see">
+      <div class="wrap">
+        <h2 class="h2 rv">Ask it, or look it up.</h2>
+        <div class="pair">
+          <div class="pair-item rv">
+            <h3 class="ritem-t">Ask in the chat</h3>
+            <p class="ritem-b">“What's owed?” “How much came in this month?” You get the answer back in the same chat.</p>
+            <div class="mock mphone pair-mock" role="img" aria-label="Sample chat: the owner asks what is owed and gets a short list">
+              <p class="badge">Working system · Sample data</p>
+              <div class="mchat">
+                <p class="mb mb-me">What's owed?</p>
+                <p class="mb mb-a">$3,420.00 across 4 invoices. The oldest is Sam Ortiz, $640.00, finished 9 days ago.</p>
+              </div>
+            </div>
+          </div>
+          <div class="pair-item rv2">
+            <h3 class="ritem-t">Or open the sheet</h3>
+            <p class="ritem-b">A spreadsheet in your own account, kept up to date for you: every invoice, what's been paid, what's owed.</p>
+            <div class="mock pair-mock" role="img" aria-label="Sample spreadsheet of invoices with paid and owed columns">
+              <p class="badge">Working system · Sample data</p>
+              <table class="msheet">
+                <thead><tr><th>Customer</th><th>Paid</th><th>Owed</th></tr></thead>
+                <tbody>
+                  <tr><td>Ben Okafor</td><td>$980.00</td><td>—</td></tr>
+                  <tr><td>Priya Patel</td><td>$725.00</td><td>$725.00</td></tr>
+                  <tr><td>Sam Ortiz</td><td>—</td><td>$640.00</td></tr>
+                  <tr><td>Sarah Chen</td><td>$500.00</td><td>$1,350.00</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+        <p class="closer rv">When a job is paid and you've paid your supplier for it, you can see what that job made.</p>
+      </div>
+    </section>
+
+    <ServiceStrip
+      band
+      text="The blinds company in Metro Vancouver from our quoting page tracks its payments this way too."
+      link="/quotes"
+      linkText="See how its quoting works"
+    />
+
+    <ServiceFaq title="What people ask about payment tracking." items={faq} highlights={highlights} />
+
+    <ServiceClose
+      title="Tell us how you get paid today."
+      body="Tell us how payments reach you and how you keep track of them now. We'll show you how the system handles the same work in a business that already uses it, and tell you plainly whether it's worth building for you."
+      cta="pt-closing"
+    />
+
+    <HomeFooter />
+  </div>
+</BaseLayout>
+
+<script>
+  import "../scripts/home.ts";
+</script>

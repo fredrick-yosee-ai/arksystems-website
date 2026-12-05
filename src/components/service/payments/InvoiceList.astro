@@ -1,0 +1,44 @@
+---
+/*
+ * A sample list of invoices with an e-transfer arriving and being matched. The
+ * /payment-tracking hero (animated: the payment notice lands, then the invoice turns
+ * Paid) and, static, nowhere else yet.
+ *
+ * THE BADGE sits on it at every width: it licenses the names and amounts. All invented;
+ * nothing from the first client's system. It matches the homepage demo's payments story:
+ * Ben Okafor, $980.00 by e-transfer, paid in full, and $3,420.00 still owed across four.
+ */
+interface Props {
+  animate?: boolean;
+}
+const { animate = false } = Astro.props;
+
+const rows = [
+  { inv: "INV-1042", who: "Ben Okafor", amt: "$980.00", status: "Paid", tone: "paid", hit: true },
+  { inv: "INV-1039", who: "Priya Patel", amt: "$1,450.00", status: "$725.00 owed", tone: "part" },
+  { inv: "INV-1036", who: "Sam Ortiz", amt: "$640.00", status: "Owed · finished", tone: "owed" },
+];
+---
+
+<div class:list={["qdoc pdoc", { "qdoc-anim": animate }]} aria-label="Sample invoices: an e-transfer from Ben Okafor matched to his invoice, which turns paid" role="img">
+  <p class="badge">Working system · Sample data</p>
+  <div class="pd-note" style="--i: 0">
+    <span class="pd-note-k">E-transfer received</span>
+    <span class="pd-note-v">Ben Okafor · $980.00 → matched to <span style="white-space: nowrap">INV-1042</span></span>
+  </div>
+  <div class="qd-head">
+    <div><p class="qd-k">Invoices</p><p class="qd-n" style="font-size: 19px">December</p></div>
+    <div class="qd-to"><p class="qd-k">Open</p><p class="qd-v">7</p></div>
+  </div>
+  <div class="qd-lines">
+    {rows.map((r, i) => (
+      <div class:list={["pd-row", { "pd-hit": r.hit }]} style={`--i: ${i + 1}`}>
+        <div><p class="pd-who">{r.who}</p><p class="pd-inv">{r.inv} · {r.amt}</p></div>
+        <span class:list={["ppill", `ppill-${r.tone}`]}>{r.status}</span>
+      </div>
+    ))}
+  </div>
+  <div class="qd-foot">
+    <span class="qd-src">Still owed to you: <b>$3,420.00</b> across 4 invoices</span>
+  </div>
+</div>

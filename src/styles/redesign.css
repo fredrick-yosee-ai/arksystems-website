@@ -605,6 +605,31 @@
 .msendbtn { background: var(--brand); color: #fff; font-weight: 600; padding: 9px 18px; border-radius: 10px; box-shadow: 0 0 0 4px rgba(61, 86, 49, .14); }
 .msendnote { font-size: 13px; color: var(--ink3); }
 
+/* the sample invoice list (/payment-tracking hero) */
+.pd-note { display: flex; flex-direction: column; gap: 3px; background: rgba(61, 86, 49, .08); border: 1px solid rgba(61, 86, 49, .18); border-radius: 14px; padding: 10px 14px; margin-bottom: 16px; }
+.pd-note-k { font-family: var(--mono); font-size: 12px; letter-spacing: .1em; text-transform: uppercase; color: var(--brand); font-weight: 600; }
+.pd-note-v { font-size: 14px; color: var(--ink); }
+.pd-row { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 4px 0; }
+.pd-who { font-weight: 600; font-size: 15px; }
+.pd-inv { font-size: 13px; color: var(--ink3); margin-top: 2px !important; font-variant-numeric: tabular-nums; }
+.ppill { font-size: 12.5px; font-weight: 600; padding: 5px 11px; border-radius: 999px; white-space: nowrap; }
+.ppill-paid { background: var(--brand); color: #fff; }
+.ppill-part { background: rgba(245, 165, 36, .2); color: var(--accent-ink); }
+.ppill-owed { background: rgba(16, 22, 15, .06); color: var(--ink2); }
+.qdoc-anim .pd-note, .qdoc-anim .pd-row { animation: qfill .5s var(--ease) both; animation-delay: calc(.9s + var(--i) * .35s); }
+.qdoc-anim .pd-hit .ppill-paid { animation: qready .5s var(--ease) both; animation-delay: 2.4s; }
+.qd-src b { color: var(--ink); }
+
+/* "ask it, or look it up": two small screens side by side */
+.pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; margin-top: 40px; }
+.pair-item { display: flex; flex-direction: column; gap: 10px; background: var(--surface); border: 1px solid var(--line); border-radius: 22px; padding: 26px; }
+.pair-mock { margin-top: 18px; max-width: none; box-shadow: none; background: var(--surface2); }
+.msheet { width: 100%; border-collapse: collapse; font-size: 14px; font-variant-numeric: tabular-nums; }
+.msheet th { text-align: left; font-family: var(--mono); font-size: 12px; letter-spacing: .08em; text-transform: uppercase; color: var(--ink3); font-weight: 500; padding: 4px 6px 10px; border-bottom: 1px solid var(--line2); }
+.msheet td { padding: 9px 6px; border-bottom: 1px solid var(--line); color: var(--ink); }
+.msheet tr:last-child td { border-bottom: 0; }
+.msheet td:not(:first-child), .msheet th:not(:first-child) { text-align: right; }
+
 .mchips { display: flex; gap: 8px; padding-left: 2px; }
 .mchip { font-size: 13.5px; font-weight: 550; padding: 6px 12px; border-radius: 999px; border: 1px solid var(--line2); background: var(--surface); color: var(--ink2); }
 .mchip-on { background: rgba(245, 165, 36, .16); border-color: rgba(245, 165, 36, .5); color: var(--accent-ink); }
@@ -828,6 +853,8 @@
   /* A long button label wraps on a phone instead of running off the screen. */
   .after .btn, .ba-after .btn { width: 100%; justify-content: center; white-space: normal; text-align: center; }
   .fhl-grid { grid-template-columns: minmax(0, 1fr); gap: 8px; }
+  .pair { grid-template-columns: minmax(0, 1fr); gap: 12px; margin-top: 28px; }
+  .pair-item { padding: 20px; }
   /* The flow runs top to bottom on a phone, labels shown: 1 above, 2 beside the centre,
    * 3 below. The script redraws the lines as vertical curves to match. */
   .fz-in .fnodes { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }

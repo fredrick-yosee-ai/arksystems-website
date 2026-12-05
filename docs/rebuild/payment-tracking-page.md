@@ -12,6 +12,31 @@ something that system does.
 elements. **Build note:** lines never appear on the page. `[CONFIRM n]` points to the list at the
 end.
 
+### Refreshed and built 4 Dec 2026, in the /quotes layout
+
+`src/pages/payment-tracking.astro` is the record of what shipped. Changes from the copy below:
+
+- **No calendar.** CTAs read "Get in touch" and go to `/contact`; "Before you book" is now
+  "Before you write"; nothing mentions twenty minutes or the call.
+- **H1: "Payments you don't have to keep track of."** The third of the set with "Quotes you
+  don't have to prepare." and "Bookkeeping you don't have to catch up on."
+- **"Invoice" more than "job".** Payments are matched to the right invoice, so the page reads
+  for any business; "job" stays where it is natural (a finished job with money owed).
+- **Hero visual:** a sample list of invoices, with an e-transfer arriving and being matched
+  (badged). It matches the homepage demo: Ben Okafor, $980.00 by e-transfer, $3,420.00 still owed.
+- **Section 2 became a three-way comparison:** by hand (6 steps), with invoicing software (6
+  steps), tracked for you (3 steps). The software column names no product and makes no claim
+  about price or quality.
+- **Section 3:** four drawn screens (the customer says yes; an e-transfer matched; two things
+  that don't add up; the morning message), each badged.
+- **Section 4:** a compact icon grid. "Nothing goes to a customer without you" stays word for
+  word in substance: reminders are drafted, never sent by the system.
+- **Section 5:** the two blocks ("ask in the chat", "or open the sheet") drawn as two small
+  screens, with the per-job closing line kept, no figure.
+- **Section 6:** a strip, no figures, linking to /quotes.
+- **Section 7 ("Where this works") removed,** as on the other two pages.
+- **Section 8:** all six questions kept, with short answers above them.
+
 ---
 
 ## The rule this page lives or dies by

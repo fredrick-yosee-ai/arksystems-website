@@ -94,6 +94,10 @@ export type CtaLocation =
   | "bk-hero"
   | "bk-how"
   | "bk-closing"
+  /* /payment-tracking (4 Dec 2026). */
+  | "pt-hero"
+  | "pt-how"
+  | "pt-closing"
   | "acc-hero"
   | "acc-where"
   | "acc-proof"

@@ -5,7 +5,8 @@
  * looks like when it's done. The offer is "Where the time goes" above.
  *
  * Each card focuses the orbit in "How it connects" on its job and scrolls there. The
- * service pages (/quotes, /bookkeeping, /payment-tracking) do not exist yet, so nothing
+ * service pages (/quotes, /bookkeeping, /payment-tracking) now exist and each card links to its page;
+ * see `pages` below. (Before 4 Dec 2026 they did not exist, so nothing
  * links to them.
  *
  * The bookkeeping card says "Your accountant still does the filing." The firm files
@@ -40,8 +41,8 @@ const jobs = [
 ] as const;
 
 /* Job pages that exist. A card links to its page once the page ships; until then it
- * scrolls to the flow diagram. /quotes and /bookkeeping shipped 4 Dec 2026. */
-const pages: Partial<Record<string, string>> = { q: "/quotes", b: "/bookkeeping" };
+ * scrolls to the flow diagram. All three job pages shipped 4 Dec 2026. */
+const pages: Partial<Record<string, string>> = { q: "/quotes", b: "/bookkeeping", p: "/payment-tracking" };
 ---
 
 <section class="sec rule-top" id="build">
