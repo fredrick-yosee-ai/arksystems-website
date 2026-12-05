@@ -620,6 +620,29 @@
 .stat-small { font-size: 14px; line-height: 1.5; color: var(--ink3); }
 .stat:nth-child(3):last-child { grid-column: 1 / -1; }
 
+/* the proof as Now against Before (4 Dec 2026). Subgrid lines each Now row up with its
+ * Before row, so the eye compares straight across. */
+.ba { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); grid-template-rows: auto repeat(3, auto); column-gap: 16px; }
+.ba-col { grid-row: 1 / span 4; display: grid; grid-template-rows: subgrid; border-radius: 24px; padding: 24px 28px 10px; }
+.ba-now { background: var(--ink); color: var(--bg); box-shadow: var(--shadow); }
+.ba-before { background: #F8EEEA; border: 1px solid rgba(142, 50, 32, .16); }
+.ba-label { padding-bottom: 10px; }
+.ba-pill { display: inline-block; font-family: var(--mono); font-size: 12px; font-weight: 600; letter-spacing: .12em; text-transform: uppercase; padding: 6px 12px; border-radius: 999px; }
+.ba-pill-now { background: var(--amber); color: var(--on-amber); }
+.ba-pill-before { background: rgba(142, 50, 32, .12); color: #8E3220; }
+.ba-cell { display: flex; gap: 14px; align-items: flex-start; padding: 18px 0; border-top: 1px solid rgba(245, 246, 240, .14); }
+.ba-before .ba-cell { border-top-color: rgba(142, 50, 32, .14); }
+.ba-ic { width: 28px; height: 28px; flex: none; border-radius: 50%; display: grid; place-items: center; margin-top: 2px; }
+.ba-ic-now { background: #8BC271; color: #10160F; }
+.ba-ic-before { background: rgba(142, 50, 32, .14); color: #A63D28; }
+.ba-big { font-size: clamp(22px, 2.1vw, 28px); font-weight: 650; letter-spacing: -.025em; line-height: 1.2; }
+.ba-small { font-size: 14.5px; line-height: 1.5; margin-top: 4px !important; }
+.ba-now .ba-small { color: rgba(245, 246, 240, .74); }
+.ba-before .ba-big { font-size: clamp(19px, 1.7vw, 22px); font-weight: 600; color: #5C2A1F; text-decoration: line-through; text-decoration-color: rgba(166, 61, 40, .5); text-decoration-thickness: 2px; }
+.ba-before .ba-small { color: #6E4A42; }
+.ba-after { display: flex; flex-wrap: wrap; gap: 20px 32px; align-items: center; justify-content: space-between; margin-top: 40px; }
+.ba-after .closer { margin-top: 0 !important; max-width: 40rem; }
+
 /* the short answers above the FAQ */
 .fhl { margin-bottom: 72px; display: flex; flex-direction: column; gap: 20px; }
 .fhl-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
@@ -786,6 +809,12 @@
   .stats { gap: 10px; }
   .stat { padding: 18px; }
   .fhl { margin-bottom: 56px; }
+  .ba { grid-template-columns: minmax(0, 1fr); grid-template-rows: none; row-gap: 12px; }
+  .ba-col { grid-row: auto; display: block; padding: 20px 20px 6px; }
+  .ba-cell { padding: 14px 0; }
+  .ba-big { font-size: 22px; }
+  .ba-before .ba-big { font-size: 18px; }
+  .ba-after { margin-top: 32px; }
   .fhl-grid { grid-template-columns: minmax(0, 1fr); gap: 8px; }
   /* The flow runs top to bottom on a phone, labels shown: 1 above, 2 beside the centre,
    * 3 below. The script redraws the lines as vertical curves to match. */

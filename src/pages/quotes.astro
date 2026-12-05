@@ -123,10 +123,20 @@ const serviceSchema = {
 
     <ServiceProof
       title="We built this first for a blinds company in Metro Vancouver."
-      stats={[
-        { big: "5 to 10", small: "inquiries a day, by email, text and photo" },
-        { big: "Minutes", small: "for a quote that used to take 20 to 30 minutes by hand" },
-        { big: "About half an hour a day", small: "of office work, down from the evenings. Across quotes, payments and receipts, spread through the day." },
+      context="Inquiries come in five to ten a day, by email, text and photo. Here's what changed once quoting, payments and receipts ran through the system."
+      rows={[
+        {
+          now: { big: "Minutes", small: "to prepare each quote" },
+          before: { big: "20 to 30 minutes", small: "for each quote, worked out by hand" },
+        },
+        {
+          now: { big: "About half an hour a day", small: "of office work, across quotes, payments and receipts, spread through the day" },
+          before: { big: "The evenings", small: "were when the office work got done" },
+        },
+        {
+          now: { big: "One chat on a phone", small: "for quotes, payments and receipts" },
+          before: { big: "Five separate apps and a tablet", small: "to keep the business running" },
+        },
       ]}
       reposition="That's one business, in one trade. Your price list and your rules will be different, and the system is built around them."
       cta="quotes-proof"

@@ -56,6 +56,13 @@ elements. **Build note:** lines never appear on the page.
   30 minutes by hand; "About half an hour a day" of office work, down from the evenings, across
   quotes, payments and receipts, spread through the day.
 - **Section 6 ("Where this works, and where it doesn't") is removed** at Fredrick's instruction.
+- **Section 5 is now Now against Before** (Fredrick: result first, then the problem, and the
+  problem must look like one). Now (dark card, green ticks): Minutes to prepare each quote; About
+  half an hour a day of office work, across quotes, payments and receipts, spread through the day;
+  One chat on a phone. Before (muted red card, crosses, struck through): 20 to 30 minutes per quote
+  by hand; the evenings; five separate apps and a tablet. Rows pair across. Figure 3 returns, on
+  the Before side only, where it reads as the problem the business had. The 5–10 inquiries figure
+  is the context line under the heading.
 
 ---
 

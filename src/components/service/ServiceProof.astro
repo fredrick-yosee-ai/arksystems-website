@@ -1,54 +1,73 @@
 ---
 /*
- * Job-page proof: the one real build.
+ * Job-page proof: the one real build, as NOW against BEFORE (Fredrick, 4 Dec 2026):
+ * "highlight the result first, and then the problem, and the problem has to look like a
+ * problem". Now is the dark card with green ticks, placed first; Before is the muted
+ * card with red crosses beside it. Rows pair across the two (quote time, when the office
+ * work happens, how many tools), so the eye compares straight across. On a phone the two
+ * stack, Now first.
  *
  * NO BADGE here, ever. These are real figures from a real business; the gold "Working
- * system · Sample data" badge means sample data and must never sit beside them. The
- * section is visually separate from every badged screen, so a reader cannot confuse
- * real figures with sample ones.
+ * system · Sample data" badge means sample data and must never sit beside them.
  *
- * `stats` sets the approved figures as tiles (4 Dec 2026), filling the right side of the
- * band. Plain sentences, no arrows: "20–30 min → minutes" did not read (Fredrick). The
- * "five apps and a tablet → one chat" figure is left off the tiles: shown big, it read as
- * "you need five apps and a tablet for this". Each tile restates one approved figure exactly as written: never rounded,
- * combined or computed into a new one (no hours-saved figure). The half-hour tile keeps
- * BOTH its qualifiers, "across quotes, payments and receipts" and "spread through the
- * day": without the first it reads as a quoting result, without the second as "you
- * still work evenings, just less".
+ * Figures are used as approved: never rounded, combined or computed into a new one (no
+ * hours-saved figure). The half-hour row keeps BOTH qualifiers, "across quotes, payments
+ * and receipts" and "spread through the day". "Five separate apps and a tablet" sits on
+ * the Before side only: shown big as a result it read as "you need five apps and a
+ * tablet for this"; as the problem it reads as what the business had.
  */
 import Cta from "../home/Cta.astro";
+import Icon from "../home/Icon.astro";
 import type { CtaLocation } from "../../consts";
 
+interface Row {
+  now: { big: string; small: string };
+  before: { big: string; small: string };
+}
 interface Props {
   title: string;
-  paras?: readonly string[];
-  stats?: readonly { big: string; small: string }[];
+  context?: string;
+  rows: readonly Row[];
   reposition: string;
   cta: CtaLocation;
 }
-const { title, paras = [], stats = [], reposition, cta } = Astro.props;
+const { title, context, rows, reposition, cta } = Astro.props;
 ---
 
 <section class="sec rule-top" id="built">
   <div class="wrap">
-    <div class:list={["sproof", { "sproof-stats": stats.length > 0 }]}>
-      <div class="sproof-copy">
+    <div class="head2">
+      <div class="headcol">
         <p class="eyebrow rv">One we've built</p>
         <h2 class="h2 rv">{title}</h2>
-        {paras.map((p) => <p class="proofbody rv2">{p}</p>)}
-        <p class="closer rv">{reposition}</p>
-        <div class="rv"><Cta location={cta}>Get in touch</Cta></div>
       </div>
-      {stats.length > 0 && (
-        <div class="stats">
-          {stats.map((s, i) => (
-            <div class:list={["stat", i % 2 ? "rv2" : "rv"]}>
-              <p class="stat-big">{s.big}</p>
-              <p class="stat-small">{s.small}</p>
-            </div>
-          ))}
-        </div>
-      )}
+      {context && <p class="body rv2">{context}</p>}
+    </div>
+
+    <div class="ba" role="table" aria-label="What changed for the business">
+      <div class="ba-col ba-now rv" role="rowgroup">
+        <p class="ba-label" role="columnheader"><span class="ba-pill ba-pill-now">Now</span></p>
+        {rows.map((r) => (
+          <div class="ba-cell" role="cell">
+            <span class="ba-ic ba-ic-now"><Icon name="check" size={16} stroke={2.6} /></span>
+            <div><p class="ba-big">{r.now.big}</p><p class="ba-small">{r.now.small}</p></div>
+          </div>
+        ))}
+      </div>
+      <div class="ba-col ba-before rv2" role="rowgroup">
+        <p class="ba-label" role="columnheader"><span class="ba-pill ba-pill-before">Before</span></p>
+        {rows.map((r) => (
+          <div class="ba-cell" role="cell">
+            <span class="ba-ic ba-ic-before"><Icon name="x" size={14} stroke={2.6} /></span>
+            <div><p class="ba-big">{r.before.big}</p><p class="ba-small">{r.before.small}</p></div>
+          </div>
+        ))}
+      </div>
+    </div>
+
+    <div class="ba-after">
+      <p class="closer rv">{reposition}</p>
+      <div class="rv"><Cta location={cta}>Get in touch</Cta></div>
     </div>
   </div>
 </section>
