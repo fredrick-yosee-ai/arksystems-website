@@ -15,20 +15,26 @@ import Cta from "./Cta.astro";
 import Icon from "./Icon.astro";
 
 const problems = [
-  { icon: "mail", title: "Inquiries wait until the evening.", body: "They're read as they arrive, and you see straight away what needs you." },
-  { href: "/quotes", icon: "doc", title: "A quote takes longer than it should.", body: "The quote is prepared from your own prices and margins, ready for you to send." },
-  { href: "/payment-tracking", icon: "card", title: "Nobody's sure who still owes you.", body: "Payments are matched to the right invoice, and what's owed stays in front of you." },
-  { href: "/bookkeeping", icon: "receipt", title: "Receipts pile up until month-end.", body: "Bills and receipts are filed as they come in, ready for your accountant." },
-  { icon: "history", title: "Follow-ups slip.", body: "A quote with no answer, or a job with money owing, comes back to you on time." },
-  { icon: "chat", title: "The same questions, every week.", body: "Common answers are drafted for you to check and send." },
-  { icon: "layers", title: "Information lives in five places.", body: "It's brought together in one place you can ask, kept in your own accounts." },
-  { icon: "person", title: "Only you know how it's done.", body: "The way the work is done gets written into the system, not kept in your head." },
+  { group: "c", icon: "mail", title: "Inquiries wait until the evening.", body: "They're read as they arrive, and you see straight away what needs you." },
+  { group: "c", href: "/quotes", icon: "doc", title: "A quote takes longer than it should.", body: "The quote is prepared from your own prices and margins, ready for you to send." },
+  { group: "m", href: "/payment-tracking", icon: "card", title: "Nobody's sure who still owes you.", body: "Payments are matched to the right invoice, and what's owed stays in front of you." },
+  { group: "m", href: "/bookkeeping", icon: "receipt", title: "Receipts pile up until month-end.", body: "Bills and receipts are filed as they come in, ready for your accountant." },
+  { group: "c", icon: "history", title: "Follow-ups slip.", body: "A quote with no answer, or a job with money owing, comes back to you on time." },
+  { group: "c", icon: "chat", title: "The same questions, every week.", body: "Common answers are drafted for you to check and send." },
+  { group: "m", icon: "layers", title: "Information lives in five places.", body: "It's brought together in one place you can ask, kept in your own accounts." },
+  { group: "m", icon: "person", title: "Only you know how it's done.", body: "The way the work is done gets written into the system, not kept in your head." },
+] as const;
+/* Two groups give the list rhythm (Fredrick, 4 Dec 2026: the plain rows looked flat on a
+ * phone). Same eight problems, same words. */
+const groups = [
+  { key: "c", label: "With your customers" },
+  { key: "m", label: "Money and records" },
 ] as const;
 ---
 
-{/* Layout pass, 4 Dec 2026: a Punchcard-style list. The heading and the button stay on
-    the left while the eight problems run down the right as rows with hairlines; the three
-    with a job page link to it. Content unchanged. */}
+{/* Layout pass, 4 Dec 2026: the heading and the button stay on the left while the eight
+    problems sit on the right in two groups of cards: the problem in bold, then "What
+    changes" with the answer, and a link where a job page exists. Content unchanged. */}
 <section class="sec band rule-top" id="where">
   <div class="wrap">
     <div class="wlist">
@@ -39,18 +45,28 @@ const problems = [
         <p class="closer closer-inline rv">Yours might be on this list, or something else entirely.</p>
         <div class="rv"><Cta location="problems">Tell us where your time goes</Cta></div>
       </div>
-      <ul class="wlist-rows">
-        {problems.map((pr, i) => (
-          <li class:list={["wrowl", i % 2 ? "rv2" : "rv"]}>
-            <span class="ico"><Icon name={pr.icon} /></span>
-            <div>
-              <h3 class="ritem-t">{pr.title}</h3>
-              <p class="ritem-b">{pr.body}</p>
+      <div class="wlist-rows wgroups">
+        {groups.map((g) => {
+          const items = problems.filter((p) => p.group === g.key);
+          return (
+            <div class="wgroup">
+              <p class="wg-k rv">{g.label} <span>{items.length}</span></p>
+              <div class="wg-grid">
+                {items.map((pr, i) => (
+                  <article class:list={["wcard", i % 2 ? "rv2" : "rv"]}>
+                    <div class="wcard-top">
+                      <span class="ico ico-a"><Icon name={pr.icon} /></span>
+                      <h3 class="wcard-t">{pr.title}</h3>
+                    </div>
+                    <p class="wcard-fix"><span class="wcard-fixk"><Icon name="check" size={12} stroke={2.8} />What changes</span>{pr.body}</p>
+                    {"href" in pr && <a class="wcard-go" href={pr.href}>See how it works <Icon name="arrow" size={14} stroke={2} /></a>}
+                  </article>
+                ))}
+              </div>
             </div>
-            {"href" in pr ? <a class="wrowl-go" href={pr.href} aria-label={`See how it works: ${pr.title}`}><Icon name="arrow" size={16} stroke={2} /></a> : <span></span>}
-          </li>
-        ))}
-      </ul>
+          );
+        })}
+      </div>
     </div>
   </div>
 </section>
