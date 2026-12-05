@@ -31,5 +31,7 @@ const { eyebrow, title, lede, note, job, cta } = Astro.props;
       {note && <p class="small">{note}</p>}
     </div>
   </div>
-  <div class="shero-art in5"><FlowDiagram job={job} narr={false} /></div>
+  <div class="shero-art in5">
+    {Astro.slots.has("art") ? <slot name="art" /> : <FlowDiagram job={job} narr={false} />}
+  </div>
 </section>

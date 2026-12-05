@@ -1,28 +1,47 @@
 ---
 /*
- * Job-page FAQ, the same disclosure pattern as the homepage. Left to the browser: do not
- * animate <details> open with ::details-content (measured: it stops the answers opening).
- * No FAQPage markup: Google stopped showing FAQ rich results in May 2026.
+ * Job-page FAQ, the same disclosure pattern as the homepage. Every question stays: they
+ * carry search value (Fredrick, 4 Dec 2026). `highlights` adds the key answers as short
+ * points above the list; each one opens its question (scripts/home.ts handles the
+ * #faq-n links), so a skimmer gets the answers without reading nine.
+ *
+ * Left to the browser: do not animate <details> open with ::details-content (measured:
+ * it stops the answers opening). No FAQPage markup: Google stopped showing FAQ rich
+ * results in May 2026.
  */
 import Icon from "../home/Icon.astro";
 
 interface Props {
   title: string;
   items: readonly (readonly [string, string])[];
+  highlights?: readonly { text: string; q: number }[];
 }
-const { title, items } = Astro.props;
+const { title, items, highlights = [] } = Astro.props;
 ---
 
 <section class="sec rule-top" id="faq">
   <div class="wrap">
+    {highlights.length > 0 && (
+      <div class="fhl">
+        <p class="eyebrow rv">The short answers</p>
+        <div class="fhl-grid">
+          {highlights.map((h, i) => (
+            <a class:list={["fhl-item", i % 2 ? "rv2" : "rv"]} href={`#faq-${h.q}`}>
+              <span class="fiti fiti-y"><Icon name="check" size={14} stroke={2.4} /></span>
+              <span>{h.text}</span>
+            </a>
+          ))}
+        </div>
+      </div>
+    )}
     <div class="faq">
       <div class="headcol">
         <p class="eyebrow rv">Before you write</p>
         <h2 class="h2 rv">{title}</h2>
       </div>
       <div class="rv2">
-        {items.map(([q, a]) => (
-          <details class="qa">
+        {items.map(([q, a], i) => (
+          <details class="qa" id={`faq-${i}`}>
             <summary>{q}<span class="plus" aria-hidden="true"><Icon name="plus" size={12} stroke={1.8} /></span></summary>
             <p>{a}</p>
           </details>

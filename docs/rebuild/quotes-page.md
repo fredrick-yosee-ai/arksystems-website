@@ -28,6 +28,23 @@ elements. **Build note:** lines never appear on the page.
 - **Unchanged:** the five rules, the proof figures, the "where it doesn't work" column, the FAQ
   substance.
 
+### Built 4 Dec 2026, then reworked on Fredrick's read: show, don't tell
+
+`src/pages/quotes.astro` is now the record of what shipped. Departures from this file:
+
+- **Hero visual:** a sample quote document that fills itself in (badged), not the flow diagram,
+  which already sits on the homepage.
+- **Section 2:** the three blocks became a three-way comparison: by hand (6 steps), with quoting
+  software (6 steps), prepared for you (3 steps). The software column names no product and makes
+  no claim about price or quality. The H2 and lede are kept, lightly reworded.
+- **Section 3:** five drawn screens, one per step (inbox, quote, chat, draft, morning message),
+  each badged, alternating left and right. The step text is shortened.
+- **Section 4:** the five rules as a compact icon grid with one-line bodies.
+- **Section 5:** the four approved figures as tiles beside the heading, each restating one figure
+  as written; the half-hour tile keeps both qualifiers. The two paragraphs are not repeated.
+- **Section 7:** all nine questions kept (search value). Six "short answers" sit above them, each
+  opening its question.
+
 ---
 
 ## SEO

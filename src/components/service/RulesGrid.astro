@@ -1,0 +1,31 @@
+---
+/*
+ * Job-page rules as a compact grid: icon, short title, one line (4 Dec 2026, replacing
+ * five paragraphs). Closing line in the large quote style, the approved homepage line.
+ */
+import Icon from "../home/Icon.astro";
+
+interface Props {
+  title: string;
+  items: readonly { icon: string; title: string; body: string }[];
+  closing?: string;
+  closingAccent?: string;
+}
+const { title, items, closing, closingAccent } = Astro.props;
+---
+
+<section class="sec band rule-top" id="rules">
+  <div class="wrap">
+    <h2 class="h2 rv">{title}</h2>
+    <div class="rgrid">
+      {items.map((r, i) => (
+        <div class:list={["ritem", i % 2 ? "rv2" : "rv"]}>
+          <span class="ico ico-a"><Icon name={r.icon} /></span>
+          <h3 class="ritem-t">{r.title}</h3>
+          <p class="ritem-b">{r.body}</p>
+        </div>
+      ))}
+    </div>
+    {closing && <p class="quote rv">{closing}{closingAccent && <> <span>{closingAccent}</span></>}</p>}
+  </div>
+</section>

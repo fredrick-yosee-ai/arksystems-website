@@ -1,0 +1,102 @@
+---
+/*
+ * /quotes "How it works", as five drawn screens, one per step (Fredrick, 4 Dec 2026:
+ * "people are more visual learners… create screenshots of things and explain how it
+ * actually works"). Replaces the chat panel beside a list of steps.
+ *
+ * The screens are HTML, not images: they stay sharp at every width and readable, and
+ * the readability rule applies (nothing under 12px). Every screen carries the badge,
+ * because each holds sample names or amounts. All invented; nothing from the first
+ * client's system. Numbers agree with QuoteDoc and the homepage demo.
+ *
+ * Rows alternate screen-left / screen-right on desktop; on a phone each step is the
+ * number and title, the screen, then the line of text.
+ */
+import Cta from "../../home/Cta.astro";
+import Icon from "../../home/Icon.astro";
+import Mark from "../../home/Mark.astro";
+import QuoteDoc from "./QuoteDoc.astro";
+
+const steps = [
+  { title: "The inquiry comes in", body: "Emails are picked up as they arrive. For a call or a text, send it the details yourself, typed or as a screenshot." },
+  { title: "The quote is prepared", body: "Priced from your price list, with your margins and your rules for rounding, minimums and extras, and written the way you write yours." },
+  { title: "It checks with you only when something doesn't fit", body: "An item that isn't on your list, a rush request, an order bigger than usual. You answer in a line, the way you'd answer a colleague." },
+  { title: "It waits in your drafts", body: "The reply sits in the same email thread with the quote attached, and it's filed in that customer's folder. Nothing goes until you press send." },
+  { title: "It keeps track for you", body: "Replies come straight to you. A quote with no answer after a week, or near its expiry date, comes back to you with a question. One message each morning lists what's still out." },
+];
+---
+
+<section class="sec rule-top" id="how">
+  <div class="wrap">
+    <p class="eyebrow rv">How it works</p>
+    <h2 class="h2 rv" style="margin-top: 18px; max-width: 22ch">From the first message to a quote you can send.</h2>
+
+    <ol class="walk">
+      {steps.map((s, i) => (
+        <li class:list={["wrow", { "wrow-flip": i % 2 === 1 }]}>
+          <div class="wtext rv">
+            <p class="wnum"><span class="vnum">{i + 1}</span>Step {i + 1}</p>
+            <h3 class="h3">{s.title}</h3>
+            <p class="body">{s.body}</p>
+          </div>
+          <div class="wshot rv2">
+            {i === 0 && (
+              <div class="mock minbox" role="img" aria-label="Sample inbox with a new inquiry at the top">
+                <p class="badge">Working system · Sample data</p>
+                <div class="mwin"><span class="mdots"><i></i><i></i><i></i></span><span>Inbox</span></div>
+                <div class="mrow mrow-new">
+                  <span class="mav">DL</span>
+                  <div><p class="mfrom">Dana Lee <span class="mtag">New inquiry</span></p><p class="msub">Price for 40 welcome packs?</p><p class="mprev">Hi, could I get a price for 40 printed welcome packs for our new staff…</p></div>
+                  <span class="mtime">9:14</span>
+                </div>
+                <div class="mrow"><span class="mav">NW</span><div><p class="mfrom">Northside Wholesale</p><p class="msub">Invoice 22871</p></div><span class="mtime">8:52</span></div>
+                <div class="mrow"><span class="mav">BO</span><div><p class="mfrom">Ben Okafor</p><p class="msub">Re: Thursday</p></div><span class="mtime">Yesterday</span></div>
+              </div>
+            )}
+            {i === 1 && <QuoteDoc compact />}
+            {i === 2 && (
+              <div class="mock mphone" role="img" aria-label="Sample chat: the assistant asks about a rush fee and the owner says yes">
+                <p class="badge">Working system · Sample data</p>
+                <div class="mphead"><span class="avatar"><Mark size={16} /></span>Your assistant</div>
+                <div class="mchat">
+                  <p class="mb mb-a">Quote for Dana Lee is ready: 40 welcome packs, $2,100.00.</p>
+                  <p class="mb mb-a">They need it by Friday. <b>Add your rush fee?</b></p>
+                  <p class="mb mb-me">Yes, add it.</p>
+                  <p class="mb mb-a mb-ok"><Icon name="check" size={13} stroke={2.6} /> Added. The reply is in your drafts.</p>
+                </div>
+              </div>
+            )}
+            {i === 3 && (
+              <div class="mock mdraft" role="img" aria-label="Sample draft reply with the quote attached, waiting to be sent">
+                <p class="badge">Working system · Sample data</p>
+                <div class="mwin"><span class="mdots"><i></i><i></i><i></i></span><span>Draft</span></div>
+                <div class="mfield"><span>To</span>Dana Lee</div>
+                <div class="mfield"><span>Subject</span>Re: Price for 40 welcome packs?</div>
+                <p class="mbody">Hi Dana, thanks for getting in touch. Your quote is attached. It includes delivery and the rush fee for Friday.</p>
+                <div class="mattach"><Icon name="doc" size={16} /> Quote-Q-0418.pdf</div>
+                <div class="msend"><span class="msendbtn">Send</span><span class="msendnote">Yours to press</span></div>
+              </div>
+            )}
+            {i === 4 && (
+              <div class="mock mphone" role="img" aria-label="Sample morning message listing quotes still out">
+                <p class="badge">Working system · Sample data</p>
+                <div class="mphead"><span class="avatar"><Mark size={16} /></span>Your assistant <span class="mtime">7:30</span></div>
+                <div class="mchat">
+                  <p class="mb mb-a"><b>Good morning. 3 quotes are still out.</b></p>
+                  <div class="mlist">
+                    <p><span class="vdot vdot-g"></span>Dana Lee · sent yesterday</p>
+                    <p><span class="vdot vdot-g"></span>Priya Patel · sent Monday</p>
+                    <p><span class="vdot vdot-a"></span>Sam Ortiz · no reply in 7 days</p>
+                  </div>
+                  <p class="mb mb-a">Draft a short follow-up to Sam?</p>
+                </div>
+              </div>
+            )}
+          </div>
+        </li>
+      ))}
+    </ol>
+
+    <div class="after rv"><Cta location="quotes-how">Get in touch — tell us how you quote now</Cta></div>
+  </div>
+</section>

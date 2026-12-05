@@ -336,6 +336,19 @@ if (root) {
     });
   }
 
+  /* ---------- FAQ short answers ---------- */
+  /* A job page's "short answers" link to #faq-n; open that question as the page jumps to
+   * it, so the answer is showing when the reader lands. Also on arrival with a hash. */
+  const openFaq = (hash: string) => {
+    const d = hash.startsWith("#faq-") ? root.querySelector<HTMLDetailsElement>(hash) : null;
+    if (d) d.open = true;
+  };
+  root.addEventListener("click", (e) => {
+    const a = (e.target as HTMLElement).closest<HTMLAnchorElement>('a[href^="#faq-"]');
+    if (a) openFaq(a.getAttribute("href")!);
+  });
+  openFaq(location.hash);
+
   /* ---------- phone menu ---------- */
 
   const burger = $<HTMLButtonElement>("[data-burger]");

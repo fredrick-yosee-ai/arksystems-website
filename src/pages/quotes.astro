@@ -1,22 +1,23 @@
 ---
 /*
- * /quotes — the first job page. Built 4 Dec 2026 from docs/rebuild/quotes-page.md
- * (refreshed and approved the same day). The copy file is the record of the reasoning;
- * this file is the record of what shipped.
+ * /quotes — the first job page. Built 4 Dec 2026 from docs/rebuild/quotes-page.md, then
+ * reworked the same day on Fredrick's read: show, don't tell. The hero shows a quote
+ * being prepared, section 2 compares three ways to quote, "How it works" is five drawn
+ * screens, the rules are a compact grid, the proof figures are tiles, and the FAQ keeps
+ * every question with the key answers pulled to the top.
  *
  * Rules this page lives by:
  *  - Quotes are priced automatically from the business's own price list and margins.
  *    The owner is asked only about exceptions. Never "what do you want to charge?":
  *    that was the first client's habit, not the product (Fredrick, 4 Dec 2026).
  *  - Nothing reaches a customer unless the owner sends it.
- *  - The only real figures are the four approved ones in "One we've built", as written.
- *    Sample figures appear only inside the badged panel.
+ *  - Real figures: only the four approved ones, in "One we've built", as written. Sample
+ *    figures only inside screens that carry the "Working system · Sample data" badge.
  *  - No calendar: every button goes to /contact.
- *  - No "agent" or "agentic". No product names. No location line about ArkSystems;
- *    "Metro Vancouver" appears only in a sentence about the client.
+ *  - No "agent" or "agentic". No product names. "Metro Vancouver" only about the client.
  *
- * Bands alternate: hero plain, why tinted, how plain, rules tinted, proof plain, fit
- * tinted, FAQ plain, close tinted.
+ * Bands alternate: hero plain, compare tinted, walkthrough plain, rules tinted, proof
+ * plain, fit tinted, FAQ plain, close tinted.
  */
 import BaseLayout from "../layouts/BaseLayout.astro";
 import { SITE } from "../consts";
@@ -27,33 +28,21 @@ import "../styles/redesign.css";
 import HomeHeader from "../components/home/HomeHeader.astro";
 import HomeFooter from "../components/home/HomeFooter.astro";
 import ServiceHero from "../components/service/ServiceHero.astro";
-import ServiceCards from "../components/service/ServiceCards.astro";
-import ServiceHow from "../components/service/ServiceHow.astro";
+import RulesGrid from "../components/service/RulesGrid.astro";
 import ServiceProof from "../components/service/ServiceProof.astro";
 import ServiceFit from "../components/service/ServiceFit.astro";
 import ServiceFaq from "../components/service/ServiceFaq.astro";
 import ServiceClose from "../components/service/ServiceClose.astro";
-
-const why = [
-  { title: "A quote is the first thing a customer sees from you.", body: "So it's priced the way you'd price it: from your price list, with your margins, your minimums and your extras, every time." },
-  { title: "The slow part is putting it together.", body: "The details arrive in an email, a text or a screenshot, in whatever form the customer used. Turning that into a priced, tidy quote takes longer than it should." },
-  { title: "The quote looks the way you want it.", body: "One total or line by line, extras in or out, your payment terms, your wording. The details you need to do the work stay with you, and the customer only sees what you choose to show." },
-];
-
-const steps = [
-  { title: "The inquiry comes in", body: "Emails are picked up as they arrive, and the assistant tells you. For a call or a text, send it the details yourself, typed or as a screenshot." },
-  { title: "It prices the quote", body: "From your price list, with your margins and your own rules for rounding, minimums and extras. The quote is written the way you write yours." },
-  { title: "It checks with you when something doesn't fit", body: "An item that isn't on your list, a rush request, an order bigger than usual: it asks you, the way you'd ask a colleague. “They need it by Friday. Add your rush fee?” Anything it learns from your answer goes into your price list, where you can see it." },
-  { title: "It's ready to send", body: "For an email, a reply waits in your drafts, in the same thread, with the quote attached. For a text, you get the quote and a message ready to copy. The quote is also filed in that customer's folder." },
-  { title: "It keeps track for you", body: "When the customer replies, it passes the reply to you. When a quote has gone a week with no answer, or reaches its expiry date, it asks you what to do. Every morning, one message lists the quotes still out." },
-];
+import QuoteDoc from "../components/service/quotes/QuoteDoc.astro";
+import QuotesCompare from "../components/service/quotes/QuotesCompare.astro";
+import QuotesWalkthrough from "../components/service/quotes/QuotesWalkthrough.astro";
 
 const rules = [
-  { title: "Prices follow your rules.", body: "Your price list, your margins, your minimums. It never makes up a price of its own, and you can change any price before you send." },
-  { title: "Nothing reaches a customer unless you send it.", body: "Email replies wait as drafts. Texted quotes come to you to forward. There is no setting that sends a quote for you." },
-  { title: "Your numbers come from your price list.", body: "Your cost, the tax and the total are worked out from your own prices, the same way every time." },
-  { title: "It asks instead of guessing.", body: "A number in a format it doesn't expect, an item that isn't on your list, a quantity outside your range: it stops and checks with you." },
-  { title: "Nothing is overwritten.", body: "Change a quote after it's sent and you get a new version, with the first one kept. You always have what the customer actually saw." },
+  { icon: "tag", title: "Prices follow your rules", body: "Your price list, your margins, your minimums. Never a price of its own." },
+  { icon: "shield", title: "Nothing sends without you", body: "Replies wait as drafts. There's no setting that sends a quote for you." },
+  { icon: "calc", title: "Your numbers, every time", body: "Cost, tax and total come from your own prices, the same way each time." },
+  { icon: "help", title: "It asks instead of guessing", body: "An odd number, a missing item, an unusual quantity: it checks with you." },
+  { icon: "history", title: "Nothing is overwritten", body: "Change a sent quote and you get a new version. The first one is kept." },
 ];
 
 const faq = [
@@ -67,6 +56,16 @@ const faq = [
   ["Is it the same system you built for the blinds company?", "No. That system was built around one business's prices, rules and tools. Yours is built around yours: the software you want to keep, the steps you want automated, and the ones you want to keep doing yourself."],
   ["What happens to my inbox?", "It looks the same as before. The assistant adds a label to the emails it has dealt with, and never deletes, archives or marks anything as read."],
 ] as const;
+
+/* Key answers pulled to the top of the FAQ; `q` is the question each one opens. */
+const highlights = [
+  { text: "Nothing sends without you", q: 0 },
+  { text: "Change any price before you send", q: 1 },
+  { text: "Calls and texts work too", q: 3 },
+  { text: "Your price list stays in your account", q: 5 },
+  { text: "Keep your software, or drop it", q: 6 },
+  { text: "Your inbox looks the same", q: 8 },
+];
 
 const serviceSchema = {
   "@context": "https://schema.org",
@@ -105,29 +104,16 @@ const serviceSchema = {
         note="Tell us how you quote now. We'll show you how it runs in a business that already uses it."
         job="q"
         cta="quotes-hero"
-      />
+      >
+        <div slot="art" class="qhero-art"><QuoteDoc animate /></div>
+      </ServiceHero>
     </div>
 
-    <ServiceCards
-      id="why"
-      band
-      title="It isn't quoting software. It's your quoting, done in the tools you already use."
-      lede="Quoting software asks you to move your prices, your customers and your habits into it. This works the other way round. It reads the inbox you already have, keeps your records in your own files, and asks you when it needs a decision. Your customers get the same emails, from the same address, sent by you."
-      items={why}
-    />
+    <QuotesCompare />
 
-    <ServiceHow
-      title="From the first message to a quote you can send."
-      job="q"
-      steps={steps}
-      cta="quotes-how"
-      ctaLabel="Get in touch — tell us how you quote now"
-    />
+    <QuotesWalkthrough />
 
-    <ServiceCards
-      id="rules"
-      band
-      cols={2}
+    <RulesGrid
       title="You stay in charge of every quote."
       items={rules}
       closing="You determine what runs automatically and what stops for review,"
@@ -136,9 +122,11 @@ const serviceSchema = {
 
     <ServiceProof
       title="We built this first for a blinds company in Metro Vancouver."
-      paras={[
-        "Inquiries come in five to ten a day, by email, text and photo. Each quote used to take 20 to 30 minutes by hand. Now it takes minutes.",
-        "The business used to run on five separate apps and a tablet. Now it runs on one chat on a phone. Across quotes, payments and receipts, the owner's office work went from the evenings to about half an hour a day, spread through the day.",
+      stats={[
+        { big: "5 to 10", small: "inquiries a day, by email, text and photo" },
+        { big: "20–30 min → minutes", small: "for each quote, which used to be done by hand" },
+        { big: "5 apps + a tablet → 1 chat", small: "the business now runs on one chat on a phone" },
+        { big: "Evenings → about ½ hour", small: "a day of office work, across quotes, payments and receipts, spread through the day" },
       ]}
       reposition="That's one business, in one trade. Your price list and your rules will be different, and the system is built around them."
       cta="quotes-proof"
@@ -158,7 +146,7 @@ const serviceSchema = {
       closing="If it isn't worth building for you, we'll tell you when we reply."
     />
 
-    <ServiceFaq title="What people ask about quotes." items={faq} />
+    <ServiceFaq title="What people ask about quotes." items={faq} highlights={highlights} />
 
     <ServiceClose
       title="Tell us how you quote today."

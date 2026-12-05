@@ -1,0 +1,53 @@
+---
+/*
+ * A sample quote document, drawn in HTML. Used in the /quotes hero (animated: the lines
+ * fill in, the total lands, then "Ready to send") and in step 2 of the walkthrough
+ * (static).
+ *
+ * THE BADGE sits on the document at every width: it licenses the names and amounts.
+ * Every name and figure is invented; nothing comes from the first client's system. The
+ * numbers agree with the homepage demo (40 welcome packs, $2,100.00 with the usual
+ * margin) so a reader who saw both sees one story.
+ */
+interface Props {
+  animate?: boolean;
+  compact?: boolean;
+}
+const { animate = false, compact = false } = Astro.props;
+
+const lines = [
+  ["Printed welcome pack", "× 40", "$1,880.00"],
+  ["Delivery", "", "$120.00"],
+];
+---
+
+<div class:list={["qdoc", { "qdoc-anim": animate, "qdoc-compact": compact }]} aria-label="Sample quote, prepared from a price list" role="img">
+  <p class="badge">Working system · Sample data</p>
+  <div class="qd-head">
+    <div>
+      <p class="qd-k">Quote</p>
+      <p class="qd-n">Q-0418</p>
+    </div>
+    <div class="qd-to">
+      <p class="qd-k">For</p>
+      <p class="qd-v">Dana Lee</p>
+    </div>
+  </div>
+  <div class="qd-lines">
+    {lines.map(([item, qty, amt], i) => (
+      <div class="qd-line" style={`--i: ${i}`}>
+        <span class="qd-item">{item}{qty && <em> {qty}</em>}</span>
+        <span class="qd-amt">{amt}</span>
+      </div>
+    ))}
+  </div>
+  <div class="qd-sum">
+    <div class="qd-row" style="--i: 2"><span>Subtotal</span><span>$2,000.00</span></div>
+    <div class="qd-row" style="--i: 3"><span>GST 5%</span><span>$100.00</span></div>
+    <div class="qd-row qd-total" style="--i: 4"><span>Total</span><span>$2,100.00</span></div>
+  </div>
+  <div class="qd-foot">
+    <span class="qd-src">Priced from your price list, usual margin</span>
+    <span class="qd-ready">Ready to send</span>
+  </div>
+</div>
