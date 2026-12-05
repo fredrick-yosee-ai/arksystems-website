@@ -29,7 +29,7 @@ const PAGE_SOURCES = {
   "/quotes/": ["src/pages/quotes.astro", "src/components/service", "src/lib/home-demo.ts"],
   "/bookkeeping/": ["src/pages/bookkeeping.astro", "src/components/service"],
   "/payment-tracking/": ["src/pages/payment-tracking.astro", "src/components/service"],
-  "/about/": ["src/pages/about.astro", "src/components/sections/about"],
+  "/about/": ["src/pages/about.astro"],
   "/accounting/": ["src/pages/accounting.astro", "src/components/sections/accounting"],
   "/workshop/": ["src/pages/workshop.astro"],
   "/contact/": ["src/pages/contact.astro", "src/components/sections/contact"],

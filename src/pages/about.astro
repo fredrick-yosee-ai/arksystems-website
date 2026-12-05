@@ -1,106 +1,46 @@
 ---
+/*
+ * /about — rebuilt 4 Dec 2026 in the new design. Copy unchanged from docs/about-page.md
+ * (approved and built Aug 26 2026); this file replaces the old section components.
+ *
+ * Rules that still bind (CLAUDE.md has the reasoning):
+ *  - It speaks as "we" throughout. Fredrick is named once, in the third person.
+ *  - ONE CTA on the page, in the close (`about-closing`). The hero carries none: a reader
+ *    who opens About is verifying, not deciding.
+ *  - The founder section matches the homepage's founder section word for word: heading,
+ *    body paragraph and chips. Change one and change the other the same day.
+ *  - The three-figures panel stays EMPTY, and its three questions are never numbered or
+ *    joined by arrows: a list of questions, not a process.
+ *  - The four boundaries carry no icons: an icon against "We don't sell a platform" has to
+ *    draw a negative. A rule on the left edge, text only.
+ *  - No sentence names a place. The title and description keep "Vancouver" (search).
+ *  - "Founded and shipped" is deliberately unarguable; do not inflate it.
+ *  - fred.jpg is 520x650 with the face high; object-position 50% 15% is tied to it.
+ */
+import { Image } from "astro:assets";
 import BaseLayout from "../layouts/BaseLayout.astro";
 import { SITE } from "../consts";
+import "@fontsource-variable/geist";
+import "@fontsource-variable/geist-mono";
+import "../styles/redesign.css";
+import fredPortrait from "../../assets/fred.jpg";
 
-import HeroSection from "../components/sections/about/HeroSection.astro";
-import WhyWeExistSection from "../components/sections/about/WhyWeExistSection.astro";
-import FounderSection from "../components/sections/about/FounderSection.astro";
-import HowWeDecideSection from "../components/sections/about/HowWeDecideSection.astro";
-import BoundariesSection from "../components/sections/about/BoundariesSection.astro";
-import WhoWeWorkWithSection from "../components/sections/about/WhoWeWorkWithSection.astro";
-import CloseSection from "../components/sections/about/CloseSection.astro";
+import HomeHeader from "../components/home/HomeHeader.astro";
+import HomeFooter from "../components/home/HomeFooter.astro";
+import ServiceClose from "../components/service/ServiceClose.astro";
 
-/*
- * /about — built Aug 26 2026 against the approved copy in docs/about-page.md. It had
- * been a 404 behind the nav and footer "About" links since the site shipped.
- *
- * ABOUT IS NOT A BIOGRAPHY. It is the page a reader opens when they are close to booking
- * and want to know whether the firm behind the argument is credible. The copy file gives
- * it three questions to answer, and then to stop:
- *
- *   1. What is this firm?            An AI consulting firm — assess, quantify, build.
- *   2. Who am I dealing with?        The founder, directly, with a verifiable record.
- *   3. How do they decide what to build?  Assessment first, and a stated willingness to
- *                                    recommend nothing.
- *
- * Anything that does not serve one of those three does not belong here.
- *
- * THE ONE RULE FOR THIS PAGE: it speaks as "we" throughout, and Fredrick is named once,
- * in the third person, written ABOUT rather than BY. That single choice is what makes the
- * page read as a company with a founder rather than a person with a website, and it is
- * the thing most likely to drift during an edit — section 3's second paragraph attracts
- * an "I" more than anything else on the site. It has none. Keep it that way.
- *
- * Seven sections, in the copy file's order:
- *
- *   1  Hero                 what the firm is. NO CTA, by instruction
- *   2  Why we exist         the position: the tools aren't the constraint
- *   3  Who you're working with  the founder, and the portrait. No portrait, no section
- *   4  How we decide        prose and a pull quote. No steps, no diagram
- *   5  What we don't do     four boundaries
- *   6  Who we work with     the fit, and the link to /accounting
- *   7  Close                the only CTA on the page
- *
- * ONE CTA, IN THE CLOSE, labelled about-closing. The hero deliberately carries none: a
- * reader who opens About is verifying, not deciding, and a button at the top interrupts
- * exactly what they came to do. If a second CTA ever appears on this page, something has
- * gone wrong with it.
- *
- * NO ILLUSTRATIONS. The founder portrait in section 3 is the only image, by instruction,
- * and there is no stepper or process diagram anywhere — a staged treatment makes the
- * engagement feel long and duplicates what /accounting and /workshop already do. Every
- * section therefore has to carry its own band without artwork, which is why 1, 2 and 6
- * run two-column heads, 4 leans on a full-width pull quote, and 5 runs a 2x2.
- *
- * "METRO VANCOUVER" IS REMOVED FROM ALL THREE VISIBLE PLACES the approved copy puts it —
- * the hero subhead, section 3's fourth chip, and section 6's location paragraph, which
- * went whole rather than half-kept. Fredrick's instruction of Aug 25 2026 takes the
- * location line and everything like it off the visible site; he confirmed it again on
- * Aug 26 when this page was planned, having been shown that this copy restored it. The
- * TITLE AND META DESCRIPTION KEEP IT, which is the same call made for the other two
- * pages: a title tag is a search-targeting string rather than a sentence on a page, and
- * "AI consultant Metro Vancouver" is one of this page's four target queries.
- *
- * One consequence worth knowing: the on-site-in-the-Lower-Mainland offer existed only in
- * section 6's deleted paragraph and is now published nowhere on the site.
- *
- * SECTION 3 IS THE LONG VERSION OF THE HOMEPAGE FOUNDER STRIP and the two share their
- * heading, body paragraph and chips word for word. THEY HAVE TO STAY IN SYNC — a change
- * to the years, the products or the chips here is wrong on the homepage the same day,
- * and there is no shared constant because it is prose, not data.
- *
- * "A GUESS WITH AN INVOICE ATTACHED" in section 2 is a phrase Fredrick cut from the
- * homepage on Aug 25. It is deliberate here and was flagged before this page was built —
- * see the note in WhyWeExistSection.astro for why the two uses are different. Do not
- * delete it as a duplicate of the homepage fix.
- *
- * Schema: AboutPage and Organization. The copy file asks for the Organization block to
- * live here specifically, because this is the page search engines should read as the
- * entity definition. The homepage's own Organization node stays where it is — they are
- * per-page nodes describing the same entity, not a conflict.
- *
- * sameAs IS STILL ABSENT. The copy file elsewhere specifies LinkedIn; the URL is not in
- * the repo and a guessed profile URL is worse than none, because it is a claim about
- * identity. Add the real one to the founder node and the organization node together when
- * it is supplied.
- *
- * LocalBusiness is NOT emitted, here least of all. It needs a real street address and
- * real hours, and this page has just had its location line removed — emitting a postal
- * address in the markup while declining to print it on the page would be incoherent as
- * well as invented.
- *
- * FOUR THINGS THE COPY FILE FLAGS FOR CONFIRMATION. Two are closed, two are Fredrick's:
- *
- *   1. FOUNDER PORTRAIT — CLOSED. assets/fred.jpg, already live on the homepage.
- *   2. ON-SITE RADIUS — CLOSED, by removal. The paragraph that carried it is gone.
- *   3. TEAM LANGUAGE. The page says "the people who build your system" and "we"
- *      throughout while naming one founder. Defensible as written whether or not anyone
- *      else works on delivery; flagged so the plural is a choice rather than an accident.
- *   4. FoodyGuru AND YoseeAI. Both are already named on the homepage, so this page adds
- *      no new exposure — but confirm neither has a live state that contradicts "founded
- *      and shipped", which is the deliberately unarguable phrasing and must not be
- *      inflated.
- */
+const chips = ["15+ years engineering", "Two products founded and shipped", "Founder-led delivery"];
+const figures = [
+  { q: "Where AI pays", sub: "In your operation, not in general" },
+  { q: "What it's worth", sub: "Against your own numbers" },
+  { q: "What it costs", sub: "To capture, and to keep running" },
+];
+const bounds = [
+  { t: "We don't sell a platform.", b: "There is no ArkSystems subscription and no system that holds your records. What we build operates on accounts you already own, which means there is nothing to migrate away from if you stop working with us." },
+  { t: "We don't replace your process.", b: "Your workflow stays as it is. AI runs the steps inside it that never required a qualified person, and stops at the ones that do." },
+  { t: "We don't make your decisions.", b: "Nothing we build decides anything you haven't already decided. It applies rules you set, records what it did and why, and stops where your rules stop." },
+  { t: "We don't publish client names or results without permission.", b: "No logos, no figures, no attributed quotes taken from a project that hasn't been agreed for publication." },
+];
 
 const aboutSchema = {
   "@context": "https://schema.org",
@@ -133,41 +73,165 @@ const organizationSchema = {
 };
 ---
 
-{/*
-  Title and description are the approved strings from docs/about-page.md, used character
-  for character — the file counted them (49 and 147) and the separator is part of what it
-  counted, which is why this goes through titleOverride rather than being rebuilt from
-  the site's em-dash pattern.
-
-  BOTH KEEP "Vancouver" while the visible page does not, and that is deliberate rather
-  than an oversight — Fredrick's decision of Aug 26 2026, the same call made for the
-  other two pages. A title tag and a meta description are search-targeting strings, and
-  two of this page's four target queries name the location. No sentence rendered on the
-  page names a place.
-*/}
+{/* Title and description: the approved strings from docs/about-page.md. Both keep
+    "Vancouver" (search-targeting strings); no sentence on the page names a place. */}
 <BaseLayout
   title="About ArkSystems"
   titleOverride="About ArkSystems | AI Consulting, Vancouver"
   description="ArkSystems is an AI consulting firm in Metro Vancouver. We establish where AI produces a return in your operation, what it's worth, and then build it."
+  chrome={false}
 >
-  <script
-    slot="head"
-    type="application/ld+json"
-    set:html={JSON.stringify(aboutSchema)}
-    is:inline
-  />
-  <script
-    slot="head"
-    type="application/ld+json"
-    set:html={JSON.stringify(organizationSchema)}
-    is:inline
-  />
+  <Fragment slot="head">
+    <script type="application/ld+json" set:html={JSON.stringify(aboutSchema)} is:inline />
+    <script type="application/ld+json" set:html={JSON.stringify(organizationSchema)} is:inline />
+  </Fragment>
 
-  <HeroSection />
-  <WhyWeExistSection />
-  <FounderSection />
-  <HowWeDecideSection />
-  <BoundariesSection />
-  <WhoWeWorkWithSection />
-  <CloseSection />
+  <div class="ark">
+    <div class="gridbg" aria-hidden="true"></div>
+    <div class="orb" aria-hidden="true"></div>
+
+    <div class="topbar">
+      <div class="wrap"><HomeHeader /></div>
+    </div>
+
+    <div class="wrap">
+      <section class="ahero" id="top">
+        <div>
+          <p class="eyebrow in1">About</p>
+          <h1 class="h1 in2">We establish where AI produces a return. Then we build it.</h1>
+        </div>
+        <p class="lede in3 ahero-sub">
+          ArkSystems is an AI consulting firm. We work with businesses and professional practices
+          that accept AI matters and need someone to establish where it belongs in their own
+          operation, what capturing it is worth, and whether the build is justified at all.
+        </p>
+      </section>
+    </div>
+
+    <section class="sec band rule-top" id="why">
+      <div class="wrap">
+        <div class="wleave">
+          <div class="afold-copy">
+            <h2 class="h2 rv">The tools aren't the constraint.</h2>
+            <p class="body rv2">
+              AI capability is now available to any business that wants it, at a price that no
+              longer decides anything. The constraint is that most businesses can't identify where
+              AI produces a return in their own operation, what that return is worth, or what
+              capturing it would cost. Without those three figures, an AI investment is a guess
+              with an invoice attached.
+            </p>
+            <p class="body rv2">
+              ArkSystems exists to establish those three figures and to build what follows from
+              them. The order is deliberate: assessment first, business case second, build only if
+              the case holds.
+            </p>
+          </div>
+          {/* Empty on purpose: the picture only means something while it is blank. */}
+          <div class="cboard figs rv2" role="img" aria-label="The three figures most businesses don't have: where AI pays, what it's worth, what it costs. All three answers are blank before assessment.">
+            <p class="cboard-tag">Before assessment</p>
+            <p class="cboard-q">The three figures</p>
+            {figures.map((f) => (
+              <div class="cboard-row"><span><b>{f.q}</b><small>{f.sub}</small></span><span class="figs-blank" aria-hidden="true"></span></div>
+            ))}
+            <p class="cboard-foot">Assessment establishes all three.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="sec rule-top" id="founder">
+      <div class="wrap">
+        <div class="founder rv">
+          <Image class="portrait" src={fredPortrait} alt="Fredrick, founder of ArkSystems" widths={[224, 400]} sizes="(max-width: 640px) 112px, 200px" />
+          <div>
+            <p class="eyebrow">Who you're working with</p>
+            <h2 class="h2" style="margin-top: 18px; font-size: clamp(28px, 3vw, 40px)">You work directly with the people who build your system.</h2>
+            <p class="body" style="margin-top: 16px; max-width: 46rem">
+              ArkSystems is led by its founder, Fredrick, who spent more than fifteen years in
+              software engineering, solution architecture, systems integration and cloud
+              infrastructure, and who founded and shipped two technology products, FoodyGuru and
+              YoseeAI.
+            </p>
+            <p class="body" style="margin-top: 14px; max-width: 46rem">
+              That matters to you in two ways. You deal with the people building the thing: there
+              is no account manager, and no junior consultant taking over once the work is sold.
+              And the parts that usually get skipped are the parts we've had to care about: what a
+              system costs to run, whether it stays up, and whether anyone actually uses it a month
+              later.
+            </p>
+            <div class="chips">{chips.map((c) => <span class="chip">{c}</span>)}</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="sec band rule-top" id="decide">
+      <div class="wrap">
+        <h2 class="h2 rv" style="max-width: 24ch">Assessment first. Business case second. Build only if the case holds.</h2>
+        <div class="adecide">
+          <div class="afold-copy">
+            <p class="body rv2">
+              We start by examining how the work actually moves, with the people who perform it,
+              not only the people who describe it. We establish where time and money go, put
+              figures against each candidate using your numbers, and state every assumption openly
+              so you can challenge it.
+            </p>
+            <p class="body rv2">
+              Then we test each candidate against what AI genuinely does today. Some are AI
+              problems. Some need a change to the order the work happens in. Some need better use
+              of software you already license. Some aren't worth fixing at this size of business,
+              and saying so is part of the work rather than a failure of it.
+            </p>
+            <p class="body rv2">
+              If the case holds, we build it, on accounts you own, and hand it back operating. If
+              you can't yet name the one process to examine, we run <a class="ilink" href="/workshop">a
+              workshop that ranks them first</a>: a day on one agreed area of your operation.
+            </p>
+          </div>
+          <p class="apull rv">We would rather tell you not to build something than sell you something that isn't worth the money.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="sec rule-top" id="boundaries">
+      <div class="wrap">
+        <h2 class="h2 rv">The boundaries are as useful as the capability.</h2>
+        <div class="abounds">
+          {bounds.map((x, i) => (
+            <div class:list={["abound", i % 2 ? "rv2" : "rv"]}>
+              <h3 class="ritem-t">{x.t}</h3>
+              <p class="ritem-b">{x.b}</p>
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <section class="sec band rule-top" id="who">
+      <div class="wrap">
+        <div class="head2">
+          <h2 class="h2 rv">Small and mid-sized businesses, and professional practices.</h2>
+          <p class="body rv2">
+            Businesses large enough that administrative work has become a real cost, and small
+            enough that nobody has a department to hand it to. Accounting and bookkeeping
+            practices are the sector we've built for most deliberately, and <a class="ilink" href="/accounting">there's
+            a page for that</a>. The work generalizes further than one sector, because the pattern does.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <ServiceClose
+      band={false}
+      title="One message is enough to find out whether we're useful to you."
+      body="Bring the process costing you the most. We'll tell you whether AI solves it, roughly what solving it would be worth, and whether it's worth building at this point in your business."
+      cta="about-closing"
+    />
+
+    <HomeFooter />
+  </div>
 </BaseLayout>
+
+<script>
+  import "../scripts/home.ts";
+</script>
