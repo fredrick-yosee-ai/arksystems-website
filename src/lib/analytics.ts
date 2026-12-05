@@ -31,16 +31,18 @@ import { hasConsent } from "./consent-gate";
 const CTA_EVENT = "cta_click";
 
 /**
- * GA4 event name for a completed booking. Mark this as a key event in GA4 so it is
- * available to funnel reports — that is account configuration, not code.
+ * GA4 event for a contact-form enquiry that reached us. `generate_lead` is Google's own
+ * recommended name, so GA4 reports understand it; mark it as a key event in GA4 (account
+ * configuration, not code). Replaced the calendar's `booking_completed` on 4 Dec 2026,
+ * when calendar bookings stopped and every CTA moved to the contact form.
  */
-const BOOKING_EVENT = "booking_completed";
+const LEAD_EVENT = "generate_lead";
 
 /**
- * Meta's standard event for an appointment booked. A standard event rather than a custom
- * one because Meta's optimisation understands it; it is sent with NO parameters.
+ * Meta's standard event for an enquiry. Standard rather than custom because Meta's
+ * optimisation understands it. Sent with NO parameters.
  */
-const META_BOOKING_EVENT = "Schedule";
+const META_LEAD_EVENT = "Lead";
 
 /**
  * Count a CTA click.
@@ -84,45 +86,19 @@ export function initCtaTracking(): void {
 }
 
 /**
- * Forward a completed booking to GA4 and Meta.
+ * Count a contact-form enquiry that reached us. Called by the form only after Netlify
+ * accepted the submission, never on a click and never on a failed post.
  *
- * THE CALLBACK TAKES NO ARGUMENT, AND THAT IS THE POINT — not an oversight and not
- * something to "improve" by capturing the event for later use.
+ * TAKES NO ARGUMENT, AND THAT IS THE POINT. The form holds a person's name, email and
+ * message; none of it may reach GA4 or Meta. This forwards the FACT of an enquiry and
+ * nothing else: both events carry no parameters at all.
  *
- * Cal.com's `bookingSuccessfulV2` payload carries the booking UID, the title, the start
- * and end times, the event type and the video call URL. THE TITLE NORMALLY CONTAINS THE
- * ATTENDEE'S NAME. Passing any of it through would put a real person's name into a GA4
- * event parameter. So this function does not receive the payload, cannot read it by
- * accident, and forwards the FACT of a booking and nothing else. Both events are sent
- * with no parameters at all.
- *
- * FOUR KNOWN LIMITS, all accepted, none of them bugs:
- *
- *   - It does not fire for the plain <a href> fallback. That booking happens entirely on
- *     cal.com, where our page is not present to hear anything
- *   - It does not fire for a visitor who never accepted cookies. Deliberate: the embed
- *     always loads and always works, but the conversion is gated
- *   - It does not fire on a reschedule. A known Cal.com issue, not ours
- *   - The event name is versioned and has already changed once. If it stops firing, check
- *     Cal.com's current event name before concluding this listener is broken
- *
- * The first two undercount, which is the safe direction. CAL.COM'S OWN DASHBOARD REMAINS
- * THE SOURCE OF TRUTH for how many calls were booked; GA4 and Meta answer which traffic
- * produced them. The two numbers will not match and are not supposed to.
+ * Gated like everything else: GA4 on analytics consent (locked on since 27 Aug 2026),
+ * Meta on advertising consent. Netlify's form inbox remains the source of truth for how
+ * many enquiries arrived; GA4 and Meta answer which traffic produced them, and will
+ * undercount (no advertising consent, script blocked), which is the safe direction.
  */
-export function initBookingConversion(): void {
-  const cal = (window as unknown as { Cal?: (...args: unknown[]) => void }).Cal;
-  if (typeof cal !== "function") return;
-
-  cal("on", {
-    action: "bookingSuccessfulV2",
-    callback: () => {
-      if (hasConsent("analytics")) {
-        window.gtag?.("event", BOOKING_EVENT);
-      }
-      if (hasConsent("advertising")) {
-        window.fbq?.("track", META_BOOKING_EVENT);
-      }
-    },
-  });
+export function trackLead(): void {
+  if (hasConsent("analytics")) window.gtag?.("event", LEAD_EVENT);
+  if (hasConsent("advertising")) window.fbq?.("track", META_LEAD_EVENT);
 }

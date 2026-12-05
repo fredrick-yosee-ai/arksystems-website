@@ -172,6 +172,8 @@ import { LEGAL_EMAIL } from "../../../../lib/legal";
 </div>
 
 <script>
+  import { trackLead } from "../../../../lib/analytics";
+
   const form = document.getElementById("contact-form") as HTMLFormElement | null;
   const success = document.getElementById("contact-success");
   const error = document.getElementById("contact-error");
@@ -199,6 +201,10 @@ import { LEGAL_EMAIL } from "../../../../lib/legal";
       });
 
       if (!response.ok) throw new Error(String(response.status));
+
+      /* The conversion: only after Netlify accepted the enquiry, and with no parameters,
+       * so nothing typed into the form reaches GA4 or Meta. */
+      trackLead();
 
       document.getElementById("contact-intake")?.setAttribute("hidden", "");
       success?.removeAttribute("hidden");

@@ -28,7 +28,7 @@ import CookieSettings from "./CookieSettings.astro";
     type ConsentState,
   } from "../../lib/consent";
   import { applyConsent } from "../../lib/consent-gate";
-  import { initBookingConversion, initCtaTracking } from "../../lib/analytics";
+  import { initCtaTracking } from "../../lib/analytics";
 
   const banner = document.getElementById("ark-consent-banner");
   const panel = document.getElementById("ark-cookie-panel") as HTMLDialogElement | null;
@@ -62,13 +62,11 @@ import CookieSettings from "./CookieSettings.astro";
    * a visitor who accepts part-way down a page measurable from that point rather than
    * from their next navigation.
    *
-   * The booking listener is attached here rather than beside the Cal.com embed in
-   * BaseLayout because it needs the consent state, and because it must run after the
-   * embed's own inline script has created `window.Cal`. This module is deferred and that
-   * script is inline, so that ordering is guaranteed rather than hoped for.
+   * The Cal.com booking listener that used to sit here went with the calendar on 4 Dec
+   * 2026. The enquiry conversion is fired by the contact form itself, after Netlify
+   * accepts the post (`trackLead` in analytics.ts).
    */
   initCtaTracking();
-  initBookingConversion();
 
   /* --- Accept ------------------------------------------------------------ */
 
