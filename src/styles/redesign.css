@@ -818,6 +818,47 @@
 .abound { display: flex; flex-direction: column; gap: 10px; background: var(--surface); border: 1px solid var(--line); border-left: 4px solid var(--amber); border-radius: 0 20px 20px 0; padding: 24px; }
 .ilink { color: var(--ink); text-decoration: underline; text-decoration-color: var(--amber); text-decoration-thickness: 2px; text-underline-offset: 3px; }
 
+/* ---------- /contact (4 Dec 2026) ---------- */
+.chero { padding: 80px 0 48px; max-width: 46rem; display: flex; flex-direction: column; gap: 22px; }
+.ccard { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); border-radius: 28px; overflow: hidden; box-shadow: var(--shadow); border: 1px solid var(--line2); margin-bottom: 120px; }
+.ccard-form { background: var(--surface); padding: 48px; }
+.ccard-aside { background: var(--brand); color: #F3F6EE; padding: 48px 40px; display: flex; flex-direction: column; justify-content: space-between; gap: 40px; }
+.ark .ccard-h { font-size: 24px; font-weight: 650; letter-spacing: -.02em; color: #fff; margin-bottom: 28px !important; }
+.ccard-lines { display: flex; flex-direction: column; }
+.ccard-line { display: grid; grid-template-columns: 40px minmax(0, 1fr); gap: 14px; align-items: start; padding: 18px 0; border-top: 1px solid rgba(255, 255, 255, .16); }
+.ccard-ic { width: 40px; height: 40px; border-radius: 12px; display: grid; place-items: center; background: rgba(255, 255, 255, .12); color: #fff; }
+.ark .ccard-k { font-family: var(--mono); font-size: 12px; letter-spacing: .12em; text-transform: uppercase; color: rgba(243, 246, 238, .78); }
+.ark .ccard-v { display: block; font-size: 16.5px; font-weight: 600; color: #fff; margin-top: 4px !important; }
+.ccard-mail { overflow-wrap: anywhere; text-decoration: underline; text-decoration-color: var(--amber); text-underline-offset: 4px; }
+.ark .ccard-note { font-size: 14px; color: rgba(243, 246, 238, .8); margin-top: 3px !important; }
+.ark .ccard-tag { font-family: var(--mono); font-size: 13px; letter-spacing: .08em; color: rgba(243, 246, 238, .8); }
+/* the form */
+.cform-h { font-size: clamp(26px, 2.4vw, 32px); font-weight: 650; letter-spacing: -.025em; margin-bottom: 26px !important; }
+.cform-form { display: flex; flex-direction: column; gap: 18px; }
+.cform-row { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+.cform-field { display: flex; flex-direction: column; gap: 8px; }
+.cform-field label { font-size: 14.5px; font-weight: 600; color: var(--ink); line-height: 1.4; }
+.cform-opt { font-weight: 400; color: var(--ink3); }
+.cform-field input, .cform-field textarea {
+  font: inherit; font-size: 16px; color: var(--ink); background: var(--surface2); border: 1px solid var(--line); border-radius: 12px; padding: 13px 14px;
+  transition: border-color .2s, box-shadow .2s, background .2s; width: 100%;
+}
+.cform-field textarea { resize: vertical; min-height: 130px; }
+.cform-field input::placeholder, .cform-field textarea::placeholder { color: var(--ink3); }
+.cform-field input:focus, .cform-field textarea:focus { outline: none; background: var(--surface); border-color: var(--brand); box-shadow: 0 0 0 4px rgba(61, 86, 49, .14); }
+.cform-honey { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
+.cform-submit { align-self: flex-start; border: 0; cursor: pointer; }
+.cform-submit:disabled { opacity: .7; cursor: default; }
+.cform-consent { font-size: 13.5px; line-height: 1.55; color: var(--ink3); }
+.cform-consent a, .cform-error a { color: var(--ink); text-decoration: underline; text-decoration-color: var(--amber); text-underline-offset: 3px; }
+.cform-error { font-size: 14.5px; color: #7A2E1E; background: rgba(166, 61, 40, .08); border: 1px solid rgba(166, 61, 40, .2); border-radius: 12px; padding: 12px 14px; }
+.cform-success { min-height: 380px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 12px; text-align: center; }
+.cform-success[hidden], .cform-error[hidden], #contact-intake[hidden] { display: none; }
+.cform-success:focus { outline: none; }
+.cform-mark { width: 56px; height: 56px; border-radius: 50%; display: grid; place-items: center; background: var(--brand); color: #fff; }
+.cform-success-t { font-size: 24px; font-weight: 650; letter-spacing: -.02em; }
+.cform-success-b { font-size: 16px; color: var(--ink2); }
+
 .mchips { display: flex; gap: 8px; padding-left: 2px; }
 .mchip { font-size: 13.5px; font-weight: 550; padding: 6px 12px; border-radius: 999px; border: 1px solid var(--line2); background: var(--surface); color: var(--ink2); }
 .mchip-on { background: rgba(245, 165, 36, .16); border-color: rgba(245, 165, 36, .5); color: var(--accent-ink); }
@@ -899,6 +940,7 @@
   .ahero { grid-template-columns: minmax(0, 1fr); gap: 28px; padding: 56px 0 72px; }
   .adecide { grid-template-columns: minmax(0, 1fr); gap: 32px; }
   .abounds { grid-template-columns: minmax(0, 1fr); }
+  .ccard { grid-template-columns: minmax(0, 1fr); margin-bottom: 88px; }
 }
 
 /* ---------- tablet and below ---------- */
@@ -1076,6 +1118,12 @@
   .callout { padding: 18px 20px; margin-bottom: 36px; }
   .claim2 { margin-top: 40px; padding-top: 28px; }
   .cboard { padding: 18px; }
+  .chero { padding: 36px 0 32px; }
+  .ccard { border-radius: 22px; }
+  .ccard-form { padding: 26px 20px; }
+  .ccard-aside { padding: 28px 20px; }
+  .cform-row { grid-template-columns: minmax(0, 1fr); }
+  .cform-submit { align-self: stretch; justify-content: center; }
   .rlist-n { font-size: 28px; }
   .pair-item { padding: 20px; }
   /* The flow runs top to bottom on a phone, labels shown: 1 above, 2 beside the centre,

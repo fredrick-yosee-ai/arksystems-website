@@ -32,7 +32,7 @@ const PAGE_SOURCES = {
   "/about/": ["src/pages/about.astro"],
   "/accounting/": ["src/pages/accounting.astro", "src/components/sections/accounting"],
   "/workshop/": ["src/pages/workshop.astro"],
-  "/contact/": ["src/pages/contact.astro", "src/components/sections/contact"],
+  "/contact/": ["src/pages/contact.astro", "src/components/home/ContactForm.astro"],
 };
 
 function lastCommitDate(paths) {

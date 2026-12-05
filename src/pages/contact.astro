@@ -1,55 +1,31 @@
 ---
+/*
+ * /contact — rebuilt 4 Dec 2026 in the new design. Since calendar bookings stopped, this
+ * is where every CTA on the site lands, so it is the most important page after the
+ * homepage. Copy unchanged except the form's message label ("your business").
+ *
+ * Rules that still bind:
+ *  - The mailto: is a SCOPED exception: this is the one page with one, and the address is
+ *    its own link text (a mailto fails silently on webmail; visible text can be copied).
+ *  - The location line is a SCOPED exception too (Aug 28 2026): the contact page is the
+ *    one place "where are you?" is the reader's question. It does not travel to any other
+ *    page. Still no street or mailing address, so no LocalBusiness schema.
+ *  - No phone number, no street address. The form is the only collection point, described
+ *    on /privacy.
+ *  - "Usually within one business day" is the resolved wording; do not tighten it.
+ *  - The email address carries no CTA label: it is a link, not a competing button.
+ */
 import BaseLayout from "../layouts/BaseLayout.astro";
 import { SITE } from "../consts";
 import { LEGAL_EMAIL } from "../lib/legal";
+import "@fontsource-variable/geist";
+import "@fontsource-variable/geist-mono";
+import "../styles/redesign.css";
 
-import HeroSection from "../components/sections/contact/HeroSection.astro";
-import ContactSection from "../components/sections/contact/ContactSection.astro";
-
-/*
- * /contact — built Aug 28 2026, then rebuilt the same day to the supplied design on
- * Fredrick's instruction: "design the page only with these contents".
- *
- * TWO SECTIONS. A hero, and one fused card carrying the form and the Direct Lines panel.
- *
- *   1  Hero             sections/contact/HeroSection.astro
- *   2  Form + contact   sections/contact/ContactSection.astro
- *                       + routes/ContactFormPanel.astro
- *
- * FOUR COMPONENTS WERE DELETED and are recoverable from git history: `RoutesSection`
- * (the two-panel version, twice rebuilt), `WhatToExpectSection`, `WhereWeAreSection` and
- * `CloseSection`. The design has none of them. WHAT WENT WITH THEM, because two of these
- * were load-bearing rather than decorative:
- *
- *   - "What happens after you write" carried the CASL block — the visible statement that
- *     writing to us does not become consent to be marketed at. THE SHORT VERSION SURVIVES
- *     under the submit button, which the design does not show and which is built anyway;
- *     it is now the page's only link to /privacy at the point of collection.
- *   - The close carried the page's second booking CTA and the tagline. The tagline moved
- *     into the Direct Lines panel, so it still appears twice on the page — panel and
- *     footer — which is its established count.
- *   - "Where we are" carried the location paragraph. The Direct Lines panel now carries
- *     the location, so the scoped exception to the no-location rule still stands and is
- *     documented there.
- *
- * THE PAGE HAS NO BOOKING BUTTON. That is the largest consequence and it is deliberate:
- * the design carries one action, the form. The site's stated job is getting a visitor onto
- * a 20-minute call, and the only route to the calendar from this page is now the header's
- * "Book 20 minutes", which is on every page and stays visible on a phone. `contact-hero`
- * and `contact-closing` were removed from CtaLocation, since nothing renders them and that
- * list is meant to be the record of what the site's own buttons are called.
- *
- * BUILT ON THE SHARED LAYOUT, which the brief calls the thing most likely to go wrong. A
- * standalone page would ship without the consent gate, without the cookie banner, without
- * the footer Cookie settings link and without the analytics installed on Aug 27.
- *
- * STILL FORBIDDEN, and the brief keeps both as page rules: no phone number, and no street
- * or mailing address — supplied on request if a vendor assessment asks. That is also why
- * no LocalBusiness schema is emitted: it needs a real postal address and real hours.
- *
- * NO SITEMAP CHANGE WAS NEEDED. @astrojs/sitemap includes every page by default and the
- * filter only excludes the three legal drafts, so /contact was picked up automatically.
- */
+import HomeHeader from "../components/home/HomeHeader.astro";
+import HomeFooter from "../components/home/HomeFooter.astro";
+import ContactForm from "../components/home/ContactForm.astro";
+import Icon from "../components/home/Icon.astro";
 
 const contactSchema = {
   "@context": "https://schema.org",
@@ -93,31 +69,73 @@ const organizationSchema = {
 };
 ---
 
-{/*
-  Title and meta description are the approved strings from the build brief, used as
-  written. Both name Metro Vancouver, which is the same call made for the other four
-  pages: a title tag and a meta description are search-targeting strings rather than
-  sentences on a page. On this page the visible copy names the location too, which is the
-  scoped exception recorded above — everywhere else on the site, only the metas do.
-*/}
+{/* Title and description are the approved strings; both name the location (search). */}
 <BaseLayout
-  title="Contact ArkSystems"
+  title="Contact"
   titleOverride="Contact ArkSystems | Metro Vancouver"
   description="Reach ArkSystems through the contact form or by email. Based in Metro Vancouver, working remotely with businesses across Canada."
+  chrome={false}
 >
-  <script
-    slot="head"
-    type="application/ld+json"
-    set:html={JSON.stringify(contactSchema)}
-    is:inline
-  />
-  <script
-    slot="head"
-    type="application/ld+json"
-    set:html={JSON.stringify(organizationSchema)}
-    is:inline
-  />
+  <Fragment slot="head">
+    <script type="application/ld+json" set:html={JSON.stringify(contactSchema)} is:inline />
+    <script type="application/ld+json" set:html={JSON.stringify(organizationSchema)} is:inline />
+  </Fragment>
 
-  <HeroSection />
-  <ContactSection />
+  <div class="ark">
+    <div class="gridbg" aria-hidden="true"></div>
+    <div class="orb" aria-hidden="true"></div>
+
+    <div class="topbar">
+      <div class="wrap"><HomeHeader /></div>
+    </div>
+
+    <div class="wrap">
+      <section class="chero" id="top">
+        <p class="eyebrow in1">Get in touch</p>
+        <h1 class="h1 in2">Let&rsquo;s find the friction.</h1>
+        <p class="lede in3">
+          Whether you have a specific workflow in mind or just know something isn&rsquo;t moving as
+          fast as it should, we&rsquo;re here to help you find the right place to start.
+        </p>
+      </section>
+
+      <section class="ccard in4" id="contact-form-card">
+        <div class="ccard-form"><ContactForm /></div>
+        <aside class="ccard-aside">
+          <div class="ccard-lines">
+            <h2 class="ccard-h">Direct lines</h2>
+            <div class="ccard-line">
+              <span class="ccard-ic"><Icon name="mail" size={18} stroke={2} /></span>
+              <div>
+                <p class="ccard-k">Email</p>
+                <a class="ccard-v ccard-mail" href={`mailto:${LEGAL_EMAIL}`}>{LEGAL_EMAIL}</a>
+              </div>
+            </div>
+            <div class="ccard-line">
+              <span class="ccard-ic"><Icon name="pin" size={18} stroke={2} /></span>
+              <div>
+                <p class="ccard-k">Location</p>
+                <p class="ccard-v">Metro Vancouver, BC</p>
+                <p class="ccard-note">Working remotely across Canada.</p>
+              </div>
+            </div>
+            <div class="ccard-line">
+              <span class="ccard-ic"><Icon name="history" size={18} stroke={2} /></span>
+              <div>
+                <p class="ccard-k">Reply</p>
+                <p class="ccard-v">Usually within one business day</p>
+              </div>
+            </div>
+          </div>
+          <p class="ccard-tag">{SITE.tagline}</p>
+        </aside>
+      </section>
+    </div>
+
+    <HomeFooter />
+  </div>
 </BaseLayout>
+
+<script>
+  import "../scripts/home.ts";
+</script>
