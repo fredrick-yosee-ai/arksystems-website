@@ -12,22 +12,35 @@ interface Props {
   closingAccent?: string;
   id?: string;
   band?: boolean;
+  /** "list" (4 Dec 2026, /payment-tracking): numbered rows instead of icon cards. */
+  variant?: "grid" | "list";
 }
-const { title, items, closing, closingAccent, id = "rules", band = true } = Astro.props;
+const { title, items, closing, closingAccent, id = "rules", band = true, variant = "grid" } = Astro.props;
 ---
 
 <section class:list={["sec rule-top", { band }]} id={id}>
   <div class="wrap">
     <h2 class="h2 rv">{title}</h2>
-    <div class="rgrid" style={`--cols: ${items.length}`}>
-      {items.map((r, i) => (
-        <div class:list={["ritem", i % 2 ? "rv2" : "rv"]}>
-          <span class="ico ico-a"><Icon name={r.icon} /></span>
-          <h3 class="ritem-t">{r.title}</h3>
-          <p class="ritem-b">{r.body}</p>
-        </div>
-      ))}
-    </div>
+    {variant === "list" ? (
+      <ol class="rlist">
+        {items.map((r, i) => (
+          <li class:list={[i % 2 ? "rv2" : "rv"]}>
+            <span class="rlist-n">0{i + 1}</span>
+            <div><h3 class="ritem-t">{r.title}</h3><p class="ritem-b">{r.body}</p></div>
+          </li>
+        ))}
+      </ol>
+    ) : (
+      <div class="rgrid" style={`--cols: ${items.length}`}>
+        {items.map((r, i) => (
+          <div class:list={["ritem", i % 2 ? "rv2" : "rv"]}>
+            <span class="ico ico-a"><Icon name={r.icon} /></span>
+            <h3 class="ritem-t">{r.title}</h3>
+            <p class="ritem-b">{r.body}</p>
+          </div>
+        ))}
+      </div>
+    )}
     {closing && <p class="quote rv">{closing}{closingAccent && <> <span>{closingAccent}</span></>}</p>}
   </div>
 </section>

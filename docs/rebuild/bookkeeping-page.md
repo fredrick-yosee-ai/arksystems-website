@@ -38,6 +38,11 @@ end.
 - **Section 7 ("Where this works") removed,** as on /quotes.
 - **Section 8:** all seven questions kept, with six short answers above them.
 
+- **Reworked the same day so the job pages don't repeat one layout** (Fredrick): section 2 is a
+  month drawn as three rows of 30 days (by hand: the pile grows, then a catch-up; expense app: a
+  task every day, then an export; filed for you: filed daily, closed on day 30), with no figures.
+  Section 3 is tabs that swap the screen. Section 5 is the month's folder.
+
 ---
 
 ## The rule this page lives or dies by

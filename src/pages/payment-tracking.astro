@@ -1,7 +1,10 @@
 ---
 /*
  * /payment-tracking — the third job page. Built 4 Dec 2026 from
- * docs/rebuild/payment-tracking-page.md, refreshed the same day, in the /quotes layout.
+ * docs/rebuild/payment-tracking-page.md, refreshed the same day, in the /quotes look.
+ * Reworked the same day so the job pages don't repeat one layout (Fredrick): the
+ * comparison is scattered-against-one-board, "how it works" is one customer's timeline,
+ * and the rules are a numbered list.
  *
  * Rules this page lives by:
  *  - Nothing reaches a customer unless the owner sends it. A reminder can be drafted,
@@ -29,42 +32,19 @@ import HomeFooter from "../components/home/HomeFooter.astro";
 import Icon from "../components/home/Icon.astro";
 import Mark from "../components/home/Mark.astro";
 import ServiceHero from "../components/service/ServiceHero.astro";
-import ServiceCompare from "../components/service/ServiceCompare.astro";
 import ServiceWalk from "../components/service/ServiceWalk.astro";
 import RulesGrid from "../components/service/RulesGrid.astro";
 import ServiceStrip from "../components/service/ServiceStrip.astro";
 import ServiceFaq from "../components/service/ServiceFaq.astro";
 import ServiceClose from "../components/service/ServiceClose.astro";
 import InvoiceList from "../components/service/payments/InvoiceList.astro";
-
-/* Three ways to keep track of who has paid. The software column names no product and
- * makes no claim about price or quality. */
-const compare = [
-  {
-    key: "hand",
-    label: "By hand",
-    steps: [["mail", "Watch your email for e-transfer notices"], ["sheet", "Open the spreadsheet"], ["help", "Work out which invoice it's for"], ["calc", "Type in the payment"], ["doc", "Write down the cash and cheques"], ["history", "Scan the list for who still owes"]],
-    note: "The same payment, handled again at every step.",
-  },
-  {
-    key: "soft",
-    label: "With invoicing software",
-    steps: [["mail", "Log each e-transfer in the app"], ["check", "Mark invoices paid one by one"], ["receipt", "Enter cash and cheques separately"], ["refresh", "Check it against your bank statement"], ["layers", "Run a report to see who owes"], ["draft", "Remember to send the reminders"]],
-    note: "Another app to learn, and to keep up to date.",
-  },
-  {
-    key: "ark",
-    label: "Tracked for you",
-    steps: [["card", "The payment arrives"], ["check", "It's matched to the right invoice"], ["phone", "Each morning: who's paid, who owes"]],
-    note: "Done once, in the tools you already use.",
-  },
-] as const;
+import MessBoard from "../components/service/payments/MessBoard.astro";
 
 const steps = [
-  { title: "The customer says yes", body: "Tell the assistant in your own words, “Sarah's going ahead.” The invoice opens, and any deposit she has already sent goes on it." },
-  { title: "Payments land on the right invoice", body: "E-transfers are matched as their notices arrive in your email. For cash or a cheque, one line is enough: “Sarah paid 500 cash.”" },
-  { title: "It notices what doesn't add up", body: "Money from a customer with nothing open. An invoice paid in full but not closed. A finished job with money still owed. It asks you about each, in a way you can answer in a word." },
-  { title: "Every morning, one message", body: "What came in yesterday, what customers still owe you, and anything that looks stuck. Answer by number, “1 yes, 2 not yet”, whenever you have a minute." },
+  { when: "When they say yes", title: "The invoice opens", body: "Tell the assistant in your own words, “Sarah's going ahead.” The invoice opens, and any deposit she has already sent goes on it." },
+  { when: "As payments land", title: "Each one goes on the right invoice", body: "E-transfers are matched as their notices arrive in your email. For cash or a cheque, one line is enough: “Sarah paid 500 cash.”" },
+  { when: "When something's off", title: "It notices what doesn't add up", body: "Money from a customer with nothing open. An invoice paid in full but not closed. A finished job with money still owed. It asks you about each, in a way you can answer in a word." },
+  { when: "Every morning", title: "One message: who's paid, who owes", body: "What came in yesterday, what customers still owe you, and anything that looks stuck. Answer by number, “1 yes, 2 not yet”, whenever you have a minute." },
 ];
 
 const rules = [
@@ -134,13 +114,9 @@ const serviceSchema = {
       </ServiceHero>
     </div>
 
-    <ServiceCompare
-      title="Every payment takes six steps to track. Yours can take three."
-      lede="By hand or in invoicing software, each payment gets handled more than once, and a finished job with money still owed is easy to lose behind the next one. This matches payments as they arrive and tells you each morning where things stand."
-      cols={compare}
-    />
+    <MessBoard />
 
-    <ServiceWalk title="From “yes, go ahead” to paid in full." steps={steps} cta="pt-how" ctaLabel="Get in touch — tell us how you get paid">
+    <ServiceWalk variant="timeline" title="From “yes, go ahead” to paid in full." steps={steps} cta="pt-how" ctaLabel="Get in touch — tell us how you get paid">
       <div slot="shot1" class="mock mphone" role="img" aria-label="Sample chat: the owner says a customer is going ahead, and the invoice opens with her deposit on it">
         <p class="badge">Working system · Sample data</p>
         <div class="mphead"><span class="avatar"><Mark size={16} /></span>Your assistant</div>
@@ -193,6 +169,7 @@ const serviceSchema = {
     </ServiceWalk>
 
     <RulesGrid
+      variant="list"
       title="It keeps track. You decide what happens next."
       items={rules}
       closing="You determine what runs automatically and what stops for review,"

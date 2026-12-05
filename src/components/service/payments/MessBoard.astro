@@ -1,0 +1,68 @@
+---
+/*
+ * /payment-tracking section 2, drawn as mess against order (4 Dec 2026). Fredrick asked
+ * the job pages not to repeat one layout: /quotes compares steps, /bookkeeping compares a
+ * month, this page compares WHERE THE MONEY IS. Before: notices, a cheque photo, a cash
+ * note and a stale spreadsheet, scattered. After: one board, Owed / Part paid / Paid.
+ *
+ * Both panels carry the badge: they hold sample names and amounts. All invented, and
+ * consistent with the hero and the homepage demo (Ben Okafor $980.00 paid; Priya Patel
+ * $725.00 owed; Sam Ortiz $640.00 owed; Sarah Chen $1,350.00 to go). "Invoicing software"
+ * stays in the lede for search; no product is named and no claim is made about any.
+ */
+import Icon from "../../home/Icon.astro";
+
+const scraps = [
+  { icon: "mail", k: "E-transfer notice", v: "Ben Okafor sent you $980.00", x: "4%", y: "6%", r: "-4deg" },
+  { icon: "receipt", k: "Cheque photo", v: "Priya Patel · $725.00", x: "50%", y: "2%", r: "3deg" },
+  { icon: "doc", k: "Cash, on a note", v: "Sarah · $500 deposit", x: "28%", y: "36%", r: "-2deg" },
+  { icon: "sheet", k: "Spreadsheet", v: "Last updated Tuesday", x: "58%", y: "48%", r: "4deg" },
+  { icon: "help", k: "Who still owes?", v: "Sam? Priya? Both?", x: "6%", y: "64%", r: "2deg" },
+];
+const cols = [
+  { k: "Owed", tone: "owed", cards: [["Sam Ortiz", "$640.00 · finished"]] },
+  { k: "Part paid", tone: "part", cards: [["Priya Patel", "$725.00 owed"], ["Sarah Chen", "$1,350.00 to go"]] },
+  { k: "Paid", tone: "paid", cards: [["Ben Okafor", "$980.00 · in full"]] },
+];
+---
+
+<section class="sec band rule-top" id="why">
+  <div class="wrap">
+    <div class="head2">
+      <h2 class="h2 rv">Payments arrive in five places. You see them in one.</h2>
+      <p class="body rv2">
+        By hand or in invoicing software, each payment gets handled more than once, and a
+        finished job with money still owed is easy to lose behind the next one. This matches
+        payments as they arrive and keeps one board of where everything stands.
+      </p>
+    </div>
+    <div class="mb2">
+      <div class="mb2-panel mb2-mess rv" role="img" aria-label="Before: an e-transfer notice, a cheque photo, a cash note, a stale spreadsheet and an open question, scattered">
+        <p class="badge">Working system · Sample data</p>
+        <p class="mb2-k">Before</p>
+        <div class="scraps">
+          {scraps.map((s) => (
+            <div class="scrap" style={`--x: ${s.x}; top: ${s.y}; transform: rotate(${s.r})`}>
+              <span class="qc-ic"><Icon name={s.icon} size={15} stroke={2} /></span>
+              <div><p class="scrap-k">{s.k}</p><p class="scrap-v">{s.v}</p></div>
+            </div>
+          ))}
+        </div>
+      </div>
+      <div class="mb2-panel mb2-board rv2" role="img" aria-label="Now: one board with three columns, owed, part paid and paid">
+        <p class="badge">Working system · Sample data</p>
+        <p class="mb2-k mb2-k-now">Now</p>
+        <div class="board">
+          {cols.map((c) => (
+            <div class="bcol">
+              <p class={`bcol-k ppill ppill-${c.tone}`}>{c.k}</p>
+              {c.cards.map(([who, what]) => (
+                <div class="bcard"><p class="pd-who">{who}</p><p class="pd-inv">{what}</p></div>
+              ))}
+            </div>
+          ))}
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

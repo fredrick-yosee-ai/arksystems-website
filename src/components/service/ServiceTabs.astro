@@ -1,0 +1,53 @@
+---
+/*
+ * Job-page "How it works" as tabs (4 Dec 2026): the steps sit as a list, and choosing one
+ * swaps the drawn screen beside it. A different rhythm from /quotes' alternating rows, so
+ * the job pages don't repeat one layout. While the section is on screen it advances by
+ * itself; any click or tap stops that and leaves the reader in control.
+ *
+ * Without JavaScript every step and screen shows, stacked, so nothing is hidden. The
+ * screens arrive as named slots shot1…shot4. Any screen with sample names or amounts
+ * carries the "Working system · Sample data" badge on itself.
+ */
+import Cta from "../home/Cta.astro";
+import type { CtaLocation } from "../../consts";
+
+interface Props {
+  title: string;
+  steps: readonly { title: string; body: string }[];
+  cta: CtaLocation;
+  ctaLabel: string;
+}
+const { title, steps, cta, ctaLabel } = Astro.props;
+const shots = await Promise.all(steps.map((_, i) => Astro.slots.render(`shot${i + 1}`)));
+---
+
+<section class="sec rule-top" id="how">
+  <div class="wrap">
+    <p class="eyebrow rv">How it works</p>
+    <h2 class="h2 rv" style="margin-top: 18px; max-width: 22ch">{title}</h2>
+    <div class="stabs" data-stabs>
+      <div class="stabs-list" role="tablist" aria-label="Steps">
+        {steps.map((s, i) => (
+          <button type="button" class="stab" role="tab" id={`stab-${i}`} aria-controls={`spanel-${i}`} aria-selected={i === 0 ? "true" : "false"} data-stab={i}>
+            <span class="vnum">{i + 1}</span>
+            <span class="stab-t">
+              <b>{s.title}</b>
+              <span class="stab-b">{s.body}</span>
+            </span>
+            <span class="stab-bar" aria-hidden="true"></span>
+          </button>
+        ))}
+      </div>
+      <div class="stabs-panels">
+        {steps.map((s, i) => (
+          <div class="spanel" role="tabpanel" id={`spanel-${i}`} aria-labelledby={`stab-${i}`} data-spanel={i}>
+            <p class="spanel-cap"><span class="vnum">{i + 1}</span>{s.title}</p>
+            <div class="spanel-shot" set:html={shots[i]} />
+          </div>
+        ))}
+      </div>
+    </div>
+    <div class="after rv"><Cta location={cta}>{ctaLabel}</Cta></div>
+  </div>
+</section>

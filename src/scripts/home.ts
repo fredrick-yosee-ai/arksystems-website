@@ -336,6 +336,67 @@ if (root) {
     });
   }
 
+  /* ---------- "how it works" tabs (job pages) ---------- */
+  /* Choosing a step shows its screen. While the section is on screen the tabs advance by
+   * themselves; any click stops that for good, leaving the reader in control. Without
+   * this script every step and screen shows, stacked. */
+  $$("[data-stabs]").forEach((box) => {
+    const tabs = Array.from(box.querySelectorAll<HTMLButtonElement>("[data-stab]"));
+    const panels = Array.from(box.querySelectorAll<HTMLElement>("[data-spanel]"));
+    const TAB_MS = 7000;
+    let cur = 0;
+    let timer = 0;
+    let user = false;
+    box.classList.add("is-js");
+    box.style.setProperty("--tab-ms", `${TAB_MS / 1000}s`);
+    const pick = (i: number, auto: boolean) => {
+      cur = i;
+      tabs.forEach((t, n) => {
+        t.setAttribute("aria-selected", String(n === i));
+        t.tabIndex = n === i ? 0 : -1;
+        t.classList.remove("run");
+        if (n === i && auto && !reduced) {
+          void t.offsetWidth;
+          t.classList.add("run");
+        }
+      });
+      panels.forEach((p, n) => (p.hidden = n !== i));
+    };
+    const loop = () => {
+      window.clearTimeout(timer);
+      if (user || reduced) return;
+      timer = window.setTimeout(() => {
+        pick((cur + 1) % tabs.length, true);
+        loop();
+      }, TAB_MS);
+    };
+    tabs.forEach((t, i) =>
+      t.addEventListener("click", () => {
+        user = true;
+        window.clearTimeout(timer);
+        pick(i, false);
+      }),
+    );
+    /* Arrow keys move between tabs, as the tab pattern expects. */
+    box.addEventListener("keydown", (e) => {
+      const k = (e as KeyboardEvent).key;
+      if (k !== "ArrowDown" && k !== "ArrowUp" && k !== "ArrowRight" && k !== "ArrowLeft") return;
+      e.preventDefault();
+      user = true;
+      window.clearTimeout(timer);
+      const next = (cur + (k === "ArrowDown" || k === "ArrowRight" ? 1 : tabs.length - 1)) % tabs.length;
+      pick(next, false);
+      tabs[next].focus();
+    });
+    pick(0, false);
+    new IntersectionObserver(([e]) => {
+      if (e.isIntersecting && !user) {
+        pick(cur, true);
+        loop();
+      } else window.clearTimeout(timer);
+    }, { threshold: 0.3 }).observe(box);
+  });
+
   /* ---------- FAQ short answers ---------- */
   /* A job page's "short answers" link to #faq-n; open that question as the page jumps to
    * it, so the answer is showing when the reader lands. Also on arrival with a hash. */

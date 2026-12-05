@@ -1,7 +1,10 @@
 ---
 /*
  * /bookkeeping — the second job page. Built 4 Dec 2026 from docs/rebuild/bookkeeping-page.md,
- * refreshed the same day, in the /quotes layout Fredrick chose (show, don't tell).
+ * refreshed the same day, in the /quotes look (show, don't tell). Reworked the same day
+ * so the job pages don't repeat one layout (Fredrick): the comparison is a month drawn
+ * as three rows of 30 days, "how it works" is tabs, and the accountant section is the
+ * month's folder.
  *
  * Rules this page lives by:
  *  - The first screen says we do not replace the accountant or bookkeeper. Someone
@@ -30,36 +33,14 @@ import HomeFooter from "../components/home/HomeFooter.astro";
 import Icon from "../components/home/Icon.astro";
 import Mark from "../components/home/Mark.astro";
 import ServiceHero from "../components/service/ServiceHero.astro";
-import ServiceCompare from "../components/service/ServiceCompare.astro";
-import ServiceWalk from "../components/service/ServiceWalk.astro";
+import ServiceTabs from "../components/service/ServiceTabs.astro";
+import MonthStrip from "../components/service/bookkeeping/MonthStrip.astro";
+import AccountantFolder from "../components/service/bookkeeping/AccountantFolder.astro";
 import RulesGrid from "../components/service/RulesGrid.astro";
 import ServiceStrip from "../components/service/ServiceStrip.astro";
 import ServiceFaq from "../components/service/ServiceFaq.astro";
 import ServiceClose from "../components/service/ServiceClose.astro";
 import BillDoc from "../components/service/bookkeeping/BillDoc.astro";
-
-/* Three ways to handle a receipt. The app column names no product and makes no claim
- * about price or quality. */
-const compare = [
-  {
-    key: "hand",
-    label: "By hand",
-    steps: [["receipt", "Keep the receipt somewhere safe"], ["sheet", "Type it into a spreadsheet"], ["tag", "Decide the category"], ["calc", "Work out the tax"], ["doc", "File the paper copy"], ["history", "Hunt for what's missing at month-end"]],
-    note: "The same receipt, handled again at every step.",
-  },
-  {
-    key: "soft",
-    label: "With an expense app",
-    steps: [["phone", "Photograph each receipt"], ["mail", "Forward email receipts to the app"], ["help", "Check what it read"], ["tag", "Pick the category"], ["refresh", "Match it in your accounting software"], ["draft", "Export it all for your accountant"]],
-    note: "Another app to learn, and to keep up to date.",
-  },
-  {
-    key: "ark",
-    label: "Filed for you",
-    steps: [["mail", "The bill or receipt arrives"], ["check", "It's read and filed by your rules"], ["help", "You answer the odd question"]],
-    note: "Done once, in the tools you already use.",
-  },
-] as const;
 
 const steps = [
   { title: "It picks up what already arrives", body: "Supplier bills, subscription receipts and order confirmations that come to your inbox are picked up by themselves. A paper receipt is one photo, sent in the chat." },
@@ -143,13 +124,9 @@ const serviceSchema = {
       </ServiceHero>
     </div>
 
-    <ServiceCompare
-      title="Every receipt takes six steps. Yours can take three."
-      lede="Whether it's done by hand or in an expense app, the same receipt gets handled more than once, and it waits behind the work that pays. This picks up what already arrives, files it by your rules, and asks you only when it needs to."
-      cols={compare}
-    />
+    <MonthStrip />
 
-    <ServiceWalk title="From the receipt to a finished month." steps={steps} cta="bk-how" ctaLabel="Get in touch — tell us how your receipts arrive">
+    <ServiceTabs title="From the receipt to a finished month." steps={steps} cta="bk-how" ctaLabel="Get in touch — tell us how your receipts arrive">
       <div slot="shot1" class="mock minbox" role="img" aria-label="Sample inbox with a supplier bill, a receipt and an order confirmation, each picked up">
         <p class="badge">Working system · Sample data</p>
         <div class="mwin"><span class="mdots"><i></i><i></i><i></i></span><span>Inbox</span></div>
@@ -193,7 +170,7 @@ const serviceSchema = {
           <span class="qd-ready">Ready for your accountant</span>
         </div>
       </div>
-    </ServiceWalk>
+    </ServiceTabs>
 
     <RulesGrid
       title="It files on its own only where you've said it can."
@@ -202,14 +179,7 @@ const serviceSchema = {
       closingAccent="and every step is recorded either way."
     />
 
-    <RulesGrid
-      id="accountant"
-      band={false}
-      title="Your accountant gets a finished month."
-      items={accountant}
-      closing="Your accountant still does the accounting and files your returns."
-      closingAccent="We don't file anything with the CRA."
-    />
+    <AccountantFolder items={accountant} />
 
     <ServiceStrip
       band

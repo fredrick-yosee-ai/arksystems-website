@@ -1,0 +1,66 @@
+---
+/*
+ * /bookkeeping section 2: three ways to handle receipts, drawn as a month (4 Dec 2026).
+ * Fredrick asked for the job pages not to repeat one layout; /quotes compares steps in
+ * three cards, this page compares a MONTH, because that is how bookkeeping goes wrong:
+ * the pile grows behind the work that pays, then everything comes due at once.
+ *
+ * Three rows of 30 days:
+ *  - By hand: bars that grow all month, then four catch-up days.
+ *  - With an expense app: the same small task every day, then an export.
+ *  - Filed for you: a small tick each day, three days with a question, closed on day 30.
+ *
+ * No figures (no receipt counts, no hours): a number here would be a claim. The app row
+ * names no product and makes no claim about price or quality. Blame the work, never the
+ * owner: the by-hand row is how a busy month goes, not a judgement.
+ */
+const days = Array.from({ length: 30 }, (_, i) => i + 1);
+const asks = new Set([6, 14, 22]);
+---
+
+<section class="sec band rule-top" id="why">
+  <div class="wrap">
+    <div class="head2">
+      <h2 class="h2 rv">Most months end in a catch-up. Yours can close on its own.</h2>
+      <p class="body rv2">
+        By hand, receipts wait behind the work that pays, then come due all at once. An expense
+        app turns that into a small job every day. This files each one as it arrives, by your
+        rules, and asks you only when it needs to.
+      </p>
+    </div>
+
+    <div class="mstrip rv" role="img" aria-label="Three rows of a 30-day month. By hand: receipts pile up all month, then four days of catch-up. With an expense app: a small task every day, then an export. Filed for you: each day filed as it arrives, three questions answered, the month closed on day 30.">
+      <div class="ms-row ms-hand">
+        <div class="ms-lab"><p class="ms-name">By hand</p><p class="ms-cap">The pile grows, then a catch-up at month-end.</p></div>
+        <div class="ms-days">
+          {days.map((d) => (
+            d > 26
+              ? <span class="ms-d ms-crunch"></span>
+              : <span class="ms-d ms-pile" style={`--h: ${Math.round(14 + (d / 26) * 86)}%`}></span>
+          ))}
+        </div>
+      </div>
+      <div class="ms-row ms-soft">
+        <div class="ms-lab"><p class="ms-name">With an expense app</p><p class="ms-cap">A small task every day, then an export.</p></div>
+        <div class="ms-days">
+          {days.map((d) => <span class:list={["ms-d", d === 30 ? "ms-export" : "ms-task"]}></span>)}
+        </div>
+      </div>
+      <div class="ms-row ms-ark">
+        <div class="ms-lab"><p class="ms-name">Filed for you</p><p class="ms-cap">Filed as it arrives. The month closes on its own.</p></div>
+        <div class="ms-days">
+          {days.map((d) => <span class:list={["ms-d", d === 30 ? "ms-closed" : asks.has(d) ? "ms-ask" : "ms-ok"]}></span>)}
+        </div>
+      </div>
+      <div class="ms-axis"><span>Day 1</span><span>Day 15</span><span>Day 30</span></div>
+      <div class="ms-key">
+        <span><i class="ms-k ms-k-pile"></i>Receipts waiting</span>
+        <span><i class="ms-k ms-k-crunch"></i>Catch-up</span>
+        <span><i class="ms-k ms-k-task"></i>Daily task</span>
+        <span><i class="ms-k ms-k-ok"></i>Filed</span>
+        <span><i class="ms-k ms-k-ask"></i>One question</span>
+        <span><i class="ms-k ms-k-closed"></i>Month closed</span>
+      </div>
+    </div>
+  </div>
+</section>

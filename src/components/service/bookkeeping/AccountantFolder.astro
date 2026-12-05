@@ -1,0 +1,43 @@
+---
+/*
+ * /bookkeeping section 5, "Your accountant gets a finished month", drawn as the month's
+ * folder (4 Dec 2026): the four things the accountant receives sit inside it as files.
+ * Heading and the CRA line on the left, the folder on the right.
+ *
+ * THE CRA LINE is the one sentence on this page that must survive being quoted alone:
+ * "We don't file anything with the CRA." Do not soften it into "we help with filing".
+ * No badge: the folder holds no names or amounts.
+ */
+import Icon from "../../home/Icon.astro";
+
+interface Props {
+  items: readonly { icon: string; title: string; body: string }[];
+}
+const { items } = Astro.props;
+---
+
+<section class="sec rule-top" id="accountant">
+  <div class="wrap">
+    <div class="afold">
+      <div class="afold-copy">
+        <p class="eyebrow rv">What your accountant gets</p>
+        <h2 class="h2 rv">A finished month, in one folder.</h2>
+        <p class="quote rv" style="margin-top: 8px !important; padding-top: 0; border-top: 0">
+          Your accountant still does the accounting and files your returns. <span>We don't file anything with the CRA.</span>
+        </p>
+      </div>
+      <div class="folder rv2" aria-label="The month's folder" role="group">
+        <div class="folder-tab"><Icon name="layers" size={16} stroke={2} />December</div>
+        <div class="folder-body">
+          {items.map((it) => (
+            <div class="folder-file">
+              <span class="ico ico-a"><Icon name={it.icon} /></span>
+              <div><p class="ritem-t">{it.title}</p><p class="ritem-b">{it.body}</p></div>
+            </div>
+          ))}
+          <p class="folder-ok"><Icon name="check" size={14} stroke={2.6} /> Ready for your accountant</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

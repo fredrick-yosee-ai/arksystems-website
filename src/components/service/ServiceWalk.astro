@@ -13,11 +13,14 @@ import type { CtaLocation } from "../../consts";
 
 interface Props {
   title: string;
-  steps: readonly { title: string; body: string }[];
+  steps: readonly { title: string; body: string; when?: string }[];
   cta: CtaLocation;
   ctaLabel: string;
+  /** "timeline" (4 Dec 2026, /payment-tracking): one journey down a line, a "when" label
+   * in place of the step number, so the job pages don't share one rhythm. */
+  variant?: "rows" | "timeline";
 }
-const { title, steps, cta, ctaLabel } = Astro.props;
+const { title, steps, cta, ctaLabel, variant = "rows" } = Astro.props;
 const shots = await Promise.all(steps.map((_, i) => Astro.slots.render(`shot${i + 1}`)));
 ---
 
@@ -25,11 +28,14 @@ const shots = await Promise.all(steps.map((_, i) => Astro.slots.render(`shot${i 
   <div class="wrap">
     <p class="eyebrow rv">How it works</p>
     <h2 class="h2 rv" style="margin-top: 18px; max-width: 22ch">{title}</h2>
-    <ol class="walk">
+    <ol class:list={["walk", { "walk-tl": variant === "timeline" }]}>
       {steps.map((s, i) => (
         <li class:list={["wrow", { "wrow-flip": i % 2 === 1 }]}>
+          {variant === "timeline" && <span class="tl-dot" aria-hidden="true"></span>}
           <div class="wtext rv">
-            <p class="wnum"><span class="vnum">{i + 1}</span>Step {i + 1}</p>
+            {variant === "timeline"
+              ? <p class="wwhen">{s.when}</p>
+              : <p class="wnum"><span class="vnum">{i + 1}</span>Step {i + 1}</p>}
             <h3 class="h3">{s.title}</h3>
             <p class="body">{s.body}</p>
           </div>

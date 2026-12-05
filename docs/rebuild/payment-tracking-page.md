@@ -37,6 +37,12 @@ end.
 - **Section 7 ("Where this works") removed,** as on the other two pages.
 - **Section 8:** all six questions kept, with short answers above them.
 
+- **Reworked the same day so the job pages don't repeat one layout** (Fredrick): section 2 is
+  scattered against one board (notices, a cheque photo, a cash note and a stale spreadsheet, then
+  Owed / Part paid / Paid), section 3 is one customer's timeline with "when" labels, and section
+  4's rules are a numbered list. H2 for section 2: "Payments arrive in five places. You see them
+  in one."
+
 ---
 
 ## The rule this page lives or dies by
