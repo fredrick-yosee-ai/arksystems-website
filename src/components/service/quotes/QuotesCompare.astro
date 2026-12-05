@@ -3,12 +3,18 @@
  * /quotes section 2: three ways to send a quote. Fredrick, 4 Dec 2026: "show the pain of
  * using a software versus" what we build, and the before/after he liked.
  *
- * The software column names no product and makes no claim about price, quality or
- * reliability; it lists the steps that kind of tool asks of you, which is true of the
- * category. Blame the work, never the owner: the by-hand column is how busy owners quote,
- * not a criticism of them. "Prepared for you", never "agent" (banned word on this page).
+ * Revised the same day on his read:
+ *  - The H2 was "It isn't quoting software. It's your quoting, done for you." It took him
+ *    a few seconds to parse. The heading now states the contrast the cards show, in the
+ *    reader's terms: six steps against three. "Quoting software" stays in the lede for
+ *    the search query the copy file targets.
+ *  - Every step carries an icon, so the cards can be scanned rather than read.
+ *  - On a phone the six-step lists run in two columns, which roughly halves the scroll;
+ *    the three-step card keeps one column and larger type, so the contrast survives.
  *
- * The H2 keeps "quoting software" for the search query the copy file targets.
+ * The software column names no product and makes no claim about price, quality or
+ * reliability; it lists the steps that kind of tool asks of you. Blame the work, never
+ * the owner. "Prepared for you", never "agent" (banned word on this page).
  */
 import Icon from "../../home/Icon.astro";
 
@@ -16,19 +22,37 @@ const cols = [
   {
     key: "hand",
     label: "By hand",
-    steps: ["Read the inquiry", "Open your price list", "Work it out on a calculator", "Type up the quote", "Write the email and attach it", "Remember to follow up"],
+    steps: [
+      ["mail", "Read the inquiry"],
+      ["sheet", "Open your price list"],
+      ["calc", "Work it out on a calculator"],
+      ["doc", "Type up the quote"],
+      ["draft", "Write the email and attach it"],
+      ["history", "Remember to follow up"],
+    ],
     note: "The same details, handled again at every step.",
   },
   {
     key: "soft",
     label: "With quoting software",
-    steps: ["Read the inquiry", "Retype the customer into the app", "Pick each item from its catalogue", "Keep its prices in step with yours", "Export the quote, then email it", "Check the app for replies"],
+    steps: [
+      ["mail", "Read the inquiry"],
+      ["person", "Retype the customer into the app"],
+      ["layers", "Pick each item from its catalogue"],
+      ["refresh", "Keep its prices in step with yours"],
+      ["draft", "Export the quote, then email it"],
+      ["phone", "Check the app for replies"],
+    ],
     note: "Another app to learn, and to keep up to date.",
   },
   {
     key: "ark",
     label: "Prepared for you",
-    steps: ["The inquiry comes in", "The quote is prepared from your price list", "You check it and send"],
+    steps: [
+      ["mail", "The inquiry comes in"],
+      ["tag", "The quote is prepared from your price list"],
+      ["check", "You check it and send"],
+    ],
     note: "Done once, in the tools you already use.",
   },
 ] as const;
@@ -37,7 +61,7 @@ const cols = [
 <section class="sec band rule-top" id="why">
   <div class="wrap">
     <div class="head2">
-      <h2 class="h2 rv">It isn't quoting software. It's your quoting, done for you.</h2>
+      <h2 class="h2 rv">Most quotes take six steps. Yours can take three.</h2>
       <p class="body rv2">
         Quoting by hand and quoting software both have you handling the same details more than
         once. This reads the inbox you already have, prices from your own list, and leaves the
@@ -52,8 +76,8 @@ const cols = [
             <p class="qc-count"><b>{c.steps.length}</b> steps</p>
           </div>
           <ol class="qc-steps">
-            {c.steps.map((s) => (
-              <li><span class="qc-dot">{c.key === "ark" ? <Icon name="check" size={12} stroke={2.6} /> : null}</span>{s}</li>
+            {c.steps.map(([icon, text]) => (
+              <li><span class="qc-ic"><Icon name={icon} size={16} stroke={2} /></span><span>{text}</span></li>
             ))}
           </ol>
           <p class="qc-note">{c.note}</p>

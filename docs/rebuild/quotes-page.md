@@ -45,6 +45,18 @@ elements. **Build note:** lines never appear on the page.
 - **Section 7:** all nine questions kept (search value). Six "short answers" sit above them, each
   opening its question.
 
+**Second pass, same day (Fredrick's read):**
+
+- **Section 2's H2 is now "Most quotes take six steps. Yours can take three."** The old one took
+  a few seconds to parse. "Quoting software" stays in the lede for search. Every step in the
+  three cards carries an icon; on a phone the six-step lists run in two columns.
+- **Section 5's tiles are plain sentences, and figure 3 is off them.** "20–30 min → minutes" did
+  not read, and "5 apps + a tablet → 1 chat", shown big, read as "you need five apps and a tablet
+  for this". Three tiles: "5 to 10" inquiries a day; "Minutes" for a quote that used to take 20 to
+  30 minutes by hand; "About half an hour a day" of office work, down from the evenings, across
+  quotes, payments and receipts, spread through the day.
+- **Section 6 ("Where this works, and where it doesn't") is removed** at Fredrick's instruction.
+
 ---
 
 ## SEO

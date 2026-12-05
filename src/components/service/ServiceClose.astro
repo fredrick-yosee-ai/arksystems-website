@@ -11,11 +11,12 @@ interface Props {
   title: string;
   body: string;
   cta: CtaLocation;
+  band?: boolean;
 }
-const { title, body, cta } = Astro.props;
+const { title, body, cta, band = true } = Astro.props;
 ---
 
-<section class="sec band rule-top sclose" id="contact">
+<section class:list={["sec rule-top sclose", { band }]} id="contact">
   <div class="wrap">
     <div class="sclose-in">
       <p class="eyebrow rv">Get in touch</p>

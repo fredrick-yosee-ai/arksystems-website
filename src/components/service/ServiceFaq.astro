@@ -15,11 +15,12 @@ interface Props {
   title: string;
   items: readonly (readonly [string, string])[];
   highlights?: readonly { text: string; q: number }[];
+  band?: boolean;
 }
-const { title, items, highlights = [] } = Astro.props;
+const { title, items, highlights = [], band = false } = Astro.props;
 ---
 
-<section class="sec rule-top" id="faq">
+<section class:list={["sec rule-top", { band }]} id="faq">
   <div class="wrap">
     {highlights.length > 0 && (
       <div class="fhl">

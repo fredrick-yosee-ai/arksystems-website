@@ -1,7 +1,9 @@
 ---
 /*
  * /quotes — the first job page. Built 4 Dec 2026 from docs/rebuild/quotes-page.md, then
- * reworked the same day on Fredrick's read: show, don't tell. The hero shows a quote
+ * reworked the same day on Fredrick's read: show, don't tell. Second pass the same day:
+ * clearer comparison heading, icons on every step, the confusing "5 apps + a tablet"
+ * tile removed and the arrows replaced by sentences, "where this works" section removed. The hero shows a quote
  * being prepared, section 2 compares three ways to quote, "How it works" is five drawn
  * screens, the rules are a compact grid, the proof figures are tiles, and the FAQ keeps
  * every question with the key answers pulled to the top.
@@ -17,7 +19,7 @@
  *  - No "agent" or "agentic". No product names. "Metro Vancouver" only about the client.
  *
  * Bands alternate: hero plain, compare tinted, walkthrough plain, rules tinted, proof
- * plain, fit tinted, FAQ plain, close tinted.
+ * plain, FAQ tinted, close plain.
  */
 import BaseLayout from "../layouts/BaseLayout.astro";
 import { SITE } from "../consts";
@@ -30,7 +32,6 @@ import HomeFooter from "../components/home/HomeFooter.astro";
 import ServiceHero from "../components/service/ServiceHero.astro";
 import RulesGrid from "../components/service/RulesGrid.astro";
 import ServiceProof from "../components/service/ServiceProof.astro";
-import ServiceFit from "../components/service/ServiceFit.astro";
 import ServiceFaq from "../components/service/ServiceFaq.astro";
 import ServiceClose from "../components/service/ServiceClose.astro";
 import QuoteDoc from "../components/service/quotes/QuoteDoc.astro";
@@ -124,31 +125,17 @@ const serviceSchema = {
       title="We built this first for a blinds company in Metro Vancouver."
       stats={[
         { big: "5 to 10", small: "inquiries a day, by email, text and photo" },
-        { big: "20–30 min → minutes", small: "for each quote, which used to be done by hand" },
-        { big: "5 apps + a tablet → 1 chat", small: "the business now runs on one chat on a phone" },
-        { big: "Evenings → about ½ hour", small: "a day of office work, across quotes, payments and receipts, spread through the day" },
+        { big: "Minutes", small: "for a quote that used to take 20 to 30 minutes by hand" },
+        { big: "About half an hour a day", small: "of office work, down from the evenings. Across quotes, payments and receipts, spread through the day." },
       ]}
       reposition="That's one business, in one trade. Your price list and your rules will be different, and the system is built around them."
       cta="quotes-proof"
     />
 
-    <ServiceFit
-      good={[
-        "You price from a list: quantities, rates, parts or packages.",
-        "You get several inquiries a week, by email or text.",
-        "Putting quotes together takes time you'd rather spend on the work.",
-      ]}
-      bad={[
-        "Every job is priced from scratch, with no list to start from.",
-        "You send a couple of quotes a month.",
-        "Your quoting already happens inside software you're happy with.",
-      ]}
-      closing="If it isn't worth building for you, we'll tell you when we reply."
-    />
-
-    <ServiceFaq title="What people ask about quotes." items={faq} highlights={highlights} />
+    <ServiceFaq title="What people ask about quotes." items={faq} highlights={highlights} band />
 
     <ServiceClose
+      band={false}
       title="Tell us how you quote today."
       body="Tell us how inquiries reach you and how a quote gets made. We'll show you how the system handles the same work in a business that already uses it, and tell you plainly whether it's worth building for you."
       cta="quotes-closing"
