@@ -11,7 +11,83 @@ no client framework is needed, and adding one is not an improvement.
 
 ArkSystems finds where AI is worth using in a small business, then builds that one
 thing. Metro Vancouver. Target businesses run roughly CAD $500k–$5M revenue.
-The page has exactly one job: get the visitor onto a 20-minute call.
+The page has exactly one job: get the visitor to get in touch (the contact form; see below:
+there are no calendar bookings since Dec 4 2026).
+
+## READ FIRST — the December 2026 redesign (branch `feat/redesign-home`)
+
+**This section overrides anything older in this file that contradicts it.** Much of what
+follows describes the August build (Lora / Source Sans, the old section components, the
+calendar). It is kept as history and for its reasoning, but the site no longer looks or
+works that way.
+
+**The design.** Every page except the three legal pages and the 404 is in the new design:
+`src/styles/redesign.css` (Geist and Geist Mono, self-hosted via `@fontsource-variable`),
+scoped under `.ark`, with `BaseLayout chrome={false}` and the page bringing its own header
+(`components/home/HomeHeader.astro`) and footer (`HomeFooter.astro`). The old section
+components for the homepage, `/workshop`, `/about`, `/contact` and `/accounting` were deleted
+(recoverable from git history). The legal pages and 404 still use the old chrome.
+
+**No calendar.** Calendar bookings stopped Dec 4 2026. `BOOKING_URL` in `consts.ts` is now
+`/contact` (the name was kept so imports did not change). The Cal.com embed is gone from
+`BaseLayout`; no page may promise "20 minutes" or "the free call". Every CTA reads "Get in
+touch". The conversion is now the contact form: `trackLead()` in `lib/analytics.ts` sends
+`generate_lead` (GA4) and `Lead` (Meta) with NO parameters, only after Netlify accepts the
+post. **Mark `generate_lead` as a key event in GA4** (account setting, not code).
+
+**Pages and where they live.**
+
+| Page | File | Notes |
+|---|---|---|
+| `/` | `pages/index.astro` + `components/home/*` | Hero "Run your business without doing the work twice."; the flow diagram (`FlowDiagram.astro`) second; problem, where the time goes, already built, how it works, founder, FAQ, close |
+| `/quotes` | `pages/quotes.astro` | **The layout model Fredrick likes most.** Quote being prepared (hero), three-way comparison, five drawn screens, rules grid, Now/Before proof (warm style), FAQ with short answers |
+| `/bookkeeping` | `pages/bookkeeping.astro` | Its own layout: month strip, tabs, the accountant's folder |
+| `/payment-tracking` | `pages/payment-tracking.astro` | Its own layout: scattered vs one board, timeline, numbered rules |
+| `/workshop` | `pages/workshop.astro` | Rebuilt; only the "free call" lines changed |
+| `/about` | `pages/about.astro` | Rebuilt; copy unchanged |
+| `/contact` | `pages/contact.astro` + `home/ContactForm.astro` | Rebuilt; same Netlify form contract; label says "your business" |
+| `/accounting` | `pages/accounting.astro` | Rebuilt; copy and its three page rules unchanged |
+
+Shared job-page pieces live in `components/service/` (`ServiceHero`, `ServiceCompare`,
+`ServiceWalk` with a `timeline` variant, `ServiceTabs`, `RulesGrid` with a `list` variant,
+`ServiceProof`, `ServiceStrip`, `ServiceFaq` with optional short answers, `ServiceClose`).
+**Do not make the job pages share one layout again** — Fredrick asked for variety so readers
+don't lose interest; each page has its own way of showing its idea.
+
+**Positioning and copy rules decided Dec 4 2026:**
+
+- **Quotes are priced automatically** from the business's own price list and margins; the
+  owner is asked only about exceptions. **Never "what do you want to charge?"** — that was the
+  first client's habit (he sets every price), not the product. Nothing is sent without the owner.
+- **Do not build the business on one client.** No trade words (sizes, install, bathroom, truck)
+  outside the blinds proof. Payments are matched to the right **invoice**, not "job".
+- **Not three products.** The header's "What we build" menu has "Built and running" (the three
+  pages) and "We also build" (general work, linking to the homepage list) plus "Something else?".
+- **Plain, non-technical, Punchcard-style authority** (punchcard.io was the reference for
+  spacing and calm). No "agent" on any page. Copy ideas came from client interviews, but are
+  never quoted or attributed.
+- **The blinds proof** uses only the approved figures, as written. "Five apps and a tablet" sits
+  only on the Before side. No badge beside real figures; every screen with sample names or
+  amounts carries "Working system · Sample data" on itself.
+- **Cookie banner slimmed** (copy version `2026-12-04.1`): same disclosures, much shorter.
+
+**Still open after Dec 4 2026:**
+
+- **Legal review.** `/privacy` and `/data-handling` had factual corrections (Cal.com no longer
+  loads; "the first conversation" replaces "the 20-minute call"); `/terms` section 3 changed
+  for no prices. All await the Canadian privacy practitioner.
+- **`/about`'s positioning** still reads "AI consulting firm… assessment first", older than the
+  homepage's "business systems for owner-run companies". Copy unchanged on purpose; a decision
+  for Fredrick.
+- **The legal pages and the 404** still use the old design and header.
+- **Videos** (a 30–45s screen recording of the system; a 45–60s founder clip): need recording.
+- **Netlify:** a real form submission, the honeypot and the Clarity masking can only be checked
+  on the deployed site (`astro preview` accepts any POST).
+
+**Workflow:** when Fredrick is home, preview on the LAN (`astro preview --host 0.0.0.0`,
+http://192.168.1.240:4321) and commit without pushing; push only when he is away (each push to a
+branch with a PR builds a Netlify preview, which costs credits). `main` deploys to production:
+merge only on his explicit word.
 
 ## Where the truth lives, in order
 

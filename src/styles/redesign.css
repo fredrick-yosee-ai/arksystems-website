@@ -879,7 +879,7 @@
 .labright { display: flex; flex-direction: column; gap: 28px; }
 .labfoot { display: flex; flex-direction: column; gap: 12px; align-items: flex-start; padding-top: 24px; border-top: 1px solid var(--line2); }
 .labfoot .closer { font-size: clamp(20px, 1.8vw, 24px); }
-.labsec { padding: 88px 0; } /* keeps the build lab shorter than sections 3 and 4; re-measure if anything is added */
+.labsec { padding: 88px 0; } /* keeps the build lab from being the tallest section (1120px against section 4's 1138 at 1440 wide); re-measure if anything is added */
 .labfoot .closer { margin-top: 0 !important; }
 
 /* homepage, 4 Dec 2026: links on the "Where the time goes" rows that have a page */

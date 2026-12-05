@@ -21,8 +21,8 @@
  *    sections 3 and 4 carry the argument.
  *  - Its foot (closing line, paragraph, button) sits under the steps in the right-hand
  *    column, about 700px wide, so nothing is squashed (the reason it once ran full
- *    width); the button is left-aligned. Moved there to keep this section shorter than
- *    sections 3 and 4.
+ *    width); the button is left-aligned. Moved there so this section is not the tallest
+ *    (measured at 1440: 1120px, against 946 / 1048 / 1138 for sections 2 to 4).
  *  - Eyebrows on the hero and the build lab only.
  *  - Section 2's closing callout runs the full width in two columns (diagnosis left, the
  *    question right); that is what fills the band, not a two-column head.
@@ -251,8 +251,8 @@ const serviceSchema = {
             </div>
             <p class="small" style="margin-top: 16px">This is one of six areas, not the offer. We built another for <a class="ilink" href="/bookkeeping">bookkeeping</a>.</p>
           </div>
-          {/* A compact 2x2 so this section stays shorter than sections 3 and 4, which
-              carry the argument. Re-measure if a block is ever added. */}
+          {/* A compact 2x2 so this section is never the tallest: sections 3 and 4 carry the
+              argument. Re-measure if a block is ever added. */}
           <div class="labright">
             <ol class="labsteps">
               {steps.map((s, i) => (
